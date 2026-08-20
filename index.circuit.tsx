@@ -13,7 +13,10 @@ import { KeyMatrix } from "@tsci/seveibar.keyboard-utils"
 
 
 export default () => (
-	<board autorouterEffortLevel="100x">
+	<board 
+	// minTraceToPadEdgeClearance="0.5mm"
+	autorouterEffortLevel='100x'
+	>
 	  <pcbnotetext
       pcbX={0}
       pcbY={-17}
@@ -25,8 +28,8 @@ export default () => (
 		<pinheader 
     name="J1"
     pinCount={8}
-    pcbX={-100}
-		pcbY={30}	
+    pcbX={-30}
+		pcbY={-20}	
     gender="male"
     pitch="2.54mm"
     footprint="pinrow8_rows1"
@@ -38,8 +41,8 @@ export default () => (
   <pinheader
     name="J2"
     pinCount={8}
-    pcbX={-100}
-		pcbY={45}	
+    pcbX={30}
+		pcbY={-20}	
     gender="male"
     pitch="2.54mm"
     // footprint="jlcpcb:C19711766" //:pinrow8_rows1
@@ -71,9 +74,11 @@ export default () => (
 	<trace from=".U1 > .GP17" to=".J2 > .UNUSED"/>
 
 	<keepout 
-		shape="rect"
-		width="3mm"
-		height="3mm"
+	
+		shape="circle"
+		// width="3mm"
+		radius= "3mm"
+		// height="3mm"
 		pcbX={-12} pcbY={14}
 		layers={["top", "bottom"]}
 	/>
