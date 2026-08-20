@@ -17,7 +17,7 @@ export default () => (
 	// minTraceToPadEdgeClearance="0.5mm"
 	autorouterEffortLevel='100x'
 	layers={2}
-	routingDisabled
+	// routingDisabled
 	>
 	  <pcbnotetext
       pcbX={0}
@@ -134,6 +134,7 @@ export default () => (
 				GP15: "net.ROW1",
 				GP16: "net.ROW2"
 			}}
+			doNotPlace
        
 		/>
 		<hole pcbX={60} pcbY={30} diameter="3mm" />
