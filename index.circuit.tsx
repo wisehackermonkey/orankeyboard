@@ -17,10 +17,12 @@ export default () => (
 	// minTraceToPadEdgeClearance="0.5mm"
 	autorouterEffortLevel='100x'
 	layers={2}
+	// routingDisabled
 	>
 	  <pcbnotetext
       pcbX={0}
       pcbY={-17}
+	
       text="orans autocomplete keyboard v1 20260816"
       fontSize={1.5}
       anchorAlignment="center"
@@ -29,8 +31,10 @@ export default () => (
 		<pinheader 
     name="J1"
     pinCount={8}
-    pcbX={-30}
-		pcbY={-20}	
+    pcbX={30}
+	pcbY={-40}	
+			pcbRotation="90deg"
+
     gender="male"
     pitch="2.54mm"
     footprint="pinrow8_rows1"
@@ -42,8 +46,9 @@ export default () => (
   <pinheader
     name="J2"
     pinCount={8}
-    pcbX={30}
-		pcbY={-20}	
+    pcbX={-30}
+		pcbY={-40}	
+		  pcbRotation="90deg"
     gender="male"
     pitch="2.54mm"
     // footprint="jlcpcb:C19711766" //:pinrow8_rows1
@@ -110,10 +115,10 @@ export default () => (
 		/>
 		<PICO
 			name="U1"
-			pcbRotation="180deg"
+			pcbRotation="270deg"
 			layer="bottom"
-			pcbX={-100}
-			pcbY={3}
+			pcbX={0}
+			pcbY={-40}
 			connections={{
 				GP0: "net.COL0",
 				GP1: "net.COL1",
@@ -131,10 +136,10 @@ export default () => (
 			}}
        
 		/>
-		<hole pcbX={-123} pcbY={18} diameter="3mm" />
 		<hole pcbX={60} pcbY={18} diameter="3mm" />
 		<hole pcbX={60} pcbY={-16} diameter="3mm" />
-		<hole pcbX={-123} pcbY={-16} diameter="3mm" />
+		<hole pcbX={-60} pcbY={18} diameter="3mm" />
+		<hole pcbX={-60} pcbY={-16} diameter="3mm" />
 
 	</board>
 )
