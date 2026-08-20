@@ -131,8 +131,8 @@ export default () => (
 			}}
        
 		/>
-		<hole pcbX={-123} pcbY={22} diameter="3mm" />
-		<hole pcbX={60} pcbY={22} diameter="3mm" />
+		<hole pcbX={-123} pcbY={18} diameter="3mm" />
+		<hole pcbX={60} pcbY={18} diameter="3mm" />
 		<hole pcbX={60} pcbY={-16} diameter="3mm" />
 		<hole pcbX={-123} pcbY={-16} diameter="3mm" />
 
