@@ -13,7 +13,7 @@ import { KeyMatrix } from "@tsci/seveibar.keyboard-utils"
 
 
 export default () => (
-	<board>
+	<board autorouterEffortLevel="100x">
 	  <pcbnotetext
       pcbX={0}
       pcbY={-17}
@@ -32,7 +32,7 @@ export default () => (
     footprint="pinrow8_rows1"
     doubleRow={true}
     showSilkscreenPinLabels={true}
-    pinLabels={["VCC", "GND", "BTN1", "BTN2", "BTN3", "BTN3", "BTN4","BTN5"]}
+    pinLabels={["VCC", "GND", "BTN1", "BTN2",  "BTN3", "BTN3", "BTN4","BTN5"]}
     doNotPlace 
   />
   <pinheader
@@ -47,27 +47,36 @@ export default () => (
 
     doubleRow={true}
     showSilkscreenPinLabels={true}
-    pinLabels={["BTN6","BTN7","BTN8","BTN9","BTN0","ROW1","ROW2","UNUSED"]}
+    pinLabels={["BTN6","BTN7","BTN8","BTN9", "BTN0","ROW1","ROW2","UNUSED"]}
     doNotPlace 
   />
 
-	<trace from=".U1 > .3V3_OUT" to=".J1 > .1"/>
+	<trace from=".U1 > .3V3_OUT" to=".J1 > .VCC"/>
 	<trace from=".U1 > .GND1" to=".J1 > .GND"/>
 	<trace from=".U1 > .GP1" to=".J1 > .BTN1"/>
 	<trace from=".U1 > .GP2" to=".J1 > .BTN2"/>
 	<trace from=".U1 > .GP3" to=".J1 > .BTN3"/>
 	<trace from=".U1 > .GP4" to=".J1 > .BTN4"/>
 	<trace from=".U1 > .GP5" to=".J1 > .BTN5"/>
-	<trace from=".U1 > .GP6" to=".J1 > .BTN6"/>
-	<trace from=".U1 > .GP7" to=".J1 > .BTN7"/>
 
+	<trace from=".U1 > .GP6" to=".J2 > .BTN6"/>
+
+	<trace from=".U1 > .GP7" to=".J2 > .BTN7"/>
 	<trace from=".U1 > .GP8" to=".J2 > .BTN8"/>
 	<trace from=".U1 > .GP9" to=".J2 > .BTN9"/>
-	<trace from=".U1 > .GP0" to=".J2 > .BTN0"/>
+
+	<trace from=".U1 > .GP10" to=".J2 > .BTN0"/>
 	<trace from=".U1 > .GP15" to=".J2 > .ROW1"/>
 	<trace from=".U1 > .GP16" to=".J2 > .ROW2"/>
 	<trace from=".U1 > .GP17" to=".J2 > .UNUSED"/>
 
+	<keepout 
+		shape="rect"
+		width="3mm"
+		height="3mm"
+		pcbX={-12} pcbY={14}
+		layers={["top", "bottom"]}
+	/>
 
 		<KeyMatrix
 			pcbX={9}
@@ -95,7 +104,7 @@ export default () => (
 		/>
 		<PICO
 			name="U1"
-			pcbRotation="0deg"
+			pcbRotation="180deg"
 			layer="bottom"
 			pcbX={-100}
 			pcbY={3}
@@ -114,7 +123,7 @@ export default () => (
 				GP15: "net.ROW1",
 				GP16: "net.ROW2"
 			}}
-      doNotPlace 
+       
 		/>
 		<hole pcbX={-123} pcbY={22} diameter="3mm" />
 		<hole pcbX={60} pcbY={22} diameter="3mm" />
