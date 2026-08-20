@@ -9,7 +9,7 @@
 // import { default60 } from "./keyboard-layouts/default60"
 import { PICO } from "@tsci/seveibar.PICO"
 import { KeyMatrix } from "@tsci/seveibar.keyboard-utils"
-import { SmdUsbC } from "@tsci/seveibar.smd-usb-c"
+// import { SmdUsbC } from "@tsci/seveibar.smd-usb-c"
 
 
 export default () => (
@@ -21,21 +21,37 @@ export default () => (
       fontSize={1.5}
       anchorAlignment="center"
     />
-		<pinheader
+
+		<pinheader 
     name="J1"
-    pinCount={16}
+    pinCount={8}
     pcbX={-100}
 		pcbY={30}	
     gender="male"
     pitch="2.54mm"
-    footprint="pinrow16_rows1"
+    footprint="pinrow8_rows1"
     doubleRow={true}
     showSilkscreenPinLabels={true}
-    pinLabels={["VCC", "GND", "BTN1", "BTN2", "BTN3", "BTN3", "BTN4","BTN5","BTN6","BTN7","BTN8","BTN9","BTN0","ROW1","ROW2","UNUSED"]}
-    
+    pinLabels={["VCC", "GND", "BTN1", "BTN2", "BTN3", "BTN3", "BTN4","BTN5"]}
+    doNotPlace 
+  />
+  <pinheader
+    name="J2"
+    pinCount={8}
+    pcbX={-100}
+		pcbY={45}	
+    gender="male"
+    pitch="2.54mm"
+    // footprint="jlcpcb:C19711766" //:pinrow8_rows1
+    footprint="pinrow8_rows1"
+
+    doubleRow={true}
+    showSilkscreenPinLabels={true}
+    pinLabels={["BTN6","BTN7","BTN8","BTN9","BTN0","ROW1","ROW2","UNUSED"]}
+    doNotPlace 
   />
 
-	<trace from=".U1 > .3V3_OUT" to=".J1 > .VCC"/>
+	<trace from=".U1 > .3V3_OUT" to=".J1 > .1"/>
 	<trace from=".U1 > .GND1" to=".J1 > .GND"/>
 	<trace from=".U1 > .GP1" to=".J1 > .BTN1"/>
 	<trace from=".U1 > .GP2" to=".J1 > .BTN2"/>
@@ -44,15 +60,13 @@ export default () => (
 	<trace from=".U1 > .GP5" to=".J1 > .BTN5"/>
 	<trace from=".U1 > .GP6" to=".J1 > .BTN6"/>
 	<trace from=".U1 > .GP7" to=".J1 > .BTN7"/>
-	<trace from=".U1 > .GP8" to=".J1 > .BTN8"/>
-	<trace from=".U1 > .GP9" to=".J1 > .BTN9"/>
-	<trace from=".U1 > .GP0" to=".J1 > .BTN0"/>
 
-
-	<trace from=".U1 > .GP15" to=".J1 > .ROW1"/>
-	<trace from=".U1 > .GP16" to=".J1 > .ROW2"/>
-
-	<trace from=".U1 > .GP17" to=".J1 > .UNUSED"/>
+	<trace from=".U1 > .GP8" to=".J2 > .BTN8"/>
+	<trace from=".U1 > .GP9" to=".J2 > .BTN9"/>
+	<trace from=".U1 > .GP0" to=".J2 > .BTN0"/>
+	<trace from=".U1 > .GP15" to=".J2 > .ROW1"/>
+	<trace from=".U1 > .GP16" to=".J2 > .ROW2"/>
+	<trace from=".U1 > .GP17" to=".J2 > .UNUSED"/>
 
 
 		<KeyMatrix
@@ -77,11 +91,12 @@ export default () => (
 				"net.ROW1",
 				"net.ROW2"
 			]}
+      
 		/>
 		<PICO
 			name="U1"
 			pcbRotation="0deg"
-			layer="top"
+			layer="bottom"
 			pcbX={-100}
 			pcbY={3}
 			connections={{
@@ -99,6 +114,7 @@ export default () => (
 				GP15: "net.ROW1",
 				GP16: "net.ROW2"
 			}}
+      doNotPlace 
 		/>
 		<hole pcbX={-123} pcbY={22} diameter="3mm" />
 		<hole pcbX={60} pcbY={22} diameter="3mm" />
