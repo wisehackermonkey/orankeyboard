@@ -16,6 +16,7 @@ export default () => (
 	<board 
 	// minTraceToPadEdgeClearance="0.5mm"
 	autorouterEffortLevel='100x'
+	layers={2}
 	>
 	  <pcbnotetext
       pcbX={0}
