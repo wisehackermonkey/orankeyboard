@@ -17,7 +17,7 @@ export default () => (
 	// minTraceToPadEdgeClearance="0.5mm"
 	autorouterEffortLevel='100x'
 	layers={2}
-	// routingDisabled
+	routingDisabled
 	>
 	  <pcbnotetext
       pcbX={0}
@@ -90,7 +90,7 @@ export default () => (
 	/>
 
 		<KeyMatrix
-			pcbX={9}
+			pcbX={8.9}
 			pcbY={15}
 			layout={[[{"y":-1,"a":7},"1","2","3","4","5","6"],
 ["7","8",{"x":2},"9","0"]]}
@@ -136,10 +136,10 @@ export default () => (
 			}}
        
 		/>
-		<hole pcbX={60} pcbY={18} diameter="3mm" />
-		<hole pcbX={60} pcbY={-16} diameter="3mm" />
-		<hole pcbX={-60} pcbY={18} diameter="3mm" />
-		<hole pcbX={-60} pcbY={-16} diameter="3mm" />
+		<hole pcbX={60} pcbY={30} diameter="3mm" />
+		<hole pcbX={60} pcbY={-60} diameter="3mm" />
+		<hole pcbX={-50} pcbY={30} diameter="3mm" />
+		<hole pcbX={-50} pcbY={-60} diameter="3mm" />
 
 	</board>
 )
