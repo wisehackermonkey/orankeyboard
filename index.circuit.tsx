@@ -9,19 +9,21 @@
 // import { default60 } from "./keyboard-layouts/default60"
 import { PICO } from "@tsci/seveibar.PICO"
 import { KeyMatrix } from "@tsci/seveibar.keyboard-utils"
+import { Board } from "tscircuit"
 // import { SmdUsbC } from "@tsci/seveibar.smd-usb-c"
 
 
 export default () => (
 	<board 
 	// minTraceToPadEdgeClearance="0.5mm"
-	autorouterEffortLevel='100x'
+	// autorouterEffortLevel='100x'
 	layers={2}
 	// routingDisabled
+	width={150}
 	>
-	  <pcbnotetext
+	  <silkscreentext
       pcbX={0}
-      pcbY={-17}
+      pcbY={15}
 	
       text="orans autocomplete keyboard v1 20260816"
       fontSize={1.5}
@@ -32,8 +34,8 @@ export default () => (
     name="J1"
     pinCount={8}
     pcbX={30}
-	pcbY={-40}	
-			pcbRotation="90deg"
+	pcbY={-15}	
+	pcbRotation="0deg"
 
     gender="male"
     pitch="2.54mm"
@@ -47,8 +49,8 @@ export default () => (
     name="J2"
     pinCount={8}
     pcbX={-30}
-		pcbY={-40}	
-		  pcbRotation="90deg"
+	pcbY={-15}	
+		pcbRotation="0deg"
     gender="male"
     pitch="2.54mm"
     // footprint="jlcpcb:C19711766" //:pinrow8_rows1
@@ -79,21 +81,11 @@ export default () => (
 	<trace from=".U1 > .GP16" to=".J2 > .ROW2"/>
 	<trace from=".U1 > .GP17" to=".J2 > .UNUSED"/>
 
-	<keepout 
-	
-		shape="circle"
-		// width="3mm"
-		radius= "3mm"
-		// height="3mm"
-		pcbX={-12} pcbY={14}
-		layers={["top", "bottom"]}
-	/>
 
 		<KeyMatrix
 			pcbX={8.9}
 			pcbY={15}
-			layout={[[{"y":-1,"a":7},"1","2","3","4","5","6"],
-["7","8",{"x":2},"9","0"]]}
+			layout={[[{"y":-1},"1","2","3",{"x":1.25},"4","5","6"]]}
 			colToMicroPin={[
 				"net.COL0",
 				"net.COL1",
@@ -118,7 +110,7 @@ export default () => (
 			pcbRotation="270deg"
 			layer="bottom"
 			pcbX={0}
-			pcbY={-40}
+			pcbY={-12}
 			connections={{
 				GP0: "net.COL0",
 				GP1: "net.COL1",
@@ -137,10 +129,10 @@ export default () => (
 			doNotPlace
        
 		/>
-		<hole pcbX={60} pcbY={30} diameter="3mm" />
-		<hole pcbX={60} pcbY={-60} diameter="3mm" />
-		<hole pcbX={-50} pcbY={30} diameter="3mm" />
-		<hole pcbX={-50} pcbY={-60} diameter="3mm" />
+		{/* <hole pcbX={60}  pcbY={16} diameter="3mm" />
+		<hole pcbX={60}  pcbY={-60} diameter="3mm" />
+		<hole pcbX={-70} pcbY={16} diameter="3mm" />
+		<hole pcbX={-70} pcbY={-60} diameter="3mm" /> */}
 
 	</board>
 )

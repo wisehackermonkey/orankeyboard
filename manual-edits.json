@@ -7,6 +7,22 @@
         "y": -1
       },
       "relative_to": "group_center"
+    },
+    {
+      "selector": "U1",
+      "center": {
+        "x": 13.64834751845274,
+        "y": 4.308144104226546
+      },
+      "relative_to": "group_center"
+    },
+    {
+      "selector": "J2",
+      "center": {
+        "x": -6.1,
+        "y": 0
+      },
+      "relative_to": "group_center"
     }
   ]
 }
