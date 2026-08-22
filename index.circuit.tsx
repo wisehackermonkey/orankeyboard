@@ -19,7 +19,6 @@ export default () => (
 	// autorouterEffortLevel='100x'
 	layers={2}
 	// routingDisabled
-	width={150}
 	>
 	  <silkscreentext
       pcbX={0}
@@ -33,7 +32,7 @@ export default () => (
 		<pinheader 
     name="J1"
     pinCount={8}
-    pcbX={30}
+    pcbX={0}
 	pcbY={-15}	
 	pcbRotation="0deg"
 
@@ -42,25 +41,10 @@ export default () => (
     footprint="pinrow8_rows1"
     doubleRow={true}
     showSilkscreenPinLabels={true}
-    pinLabels={["VCC", "GND", "BTN1", "BTN2",  "BTN3", "BTN3", "BTN4","BTN5"]}
+    pinLabels={["VCC", "GND", "BTN1", "BTN2",  "BTN3", "BTN4","BTN5","BTN6"]}
     doNotPlace 
   />
-  <pinheader
-    name="J2"
-    pinCount={8}
-    pcbX={-30}
-	pcbY={-15}	
-		pcbRotation="0deg"
-    gender="male"
-    pitch="2.54mm"
-    // footprint="jlcpcb:C19711766" //:pinrow8_rows1
-    footprint="pinrow8_rows1"
-
-    doubleRow={true}
-    showSilkscreenPinLabels={true}
-    pinLabels={["BTN6","BTN7","BTN8","BTN9", "BTN0","ROW1","ROW2","UNUSED"]}
-    doNotPlace 
-  />
+ 
 
 	<trace from=".U1 > .3V3_OUT" to=".J1 > .VCC"/>
 	<trace from=".U1 > .GND1" to=".J1 > .GND"/>
@@ -69,17 +53,8 @@ export default () => (
 	<trace from=".U1 > .GP3" to=".J1 > .BTN3"/>
 	<trace from=".U1 > .GP4" to=".J1 > .BTN4"/>
 	<trace from=".U1 > .GP5" to=".J1 > .BTN5"/>
+	<trace from=".U1 > .GP6" to=".J1 > .BTN6"/>
 
-	<trace from=".U1 > .GP6" to=".J2 > .BTN6"/>
-
-	<trace from=".U1 > .GP7" to=".J2 > .BTN7"/>
-	<trace from=".U1 > .GP8" to=".J2 > .BTN8"/>
-	<trace from=".U1 > .GP9" to=".J2 > .BTN9"/>
-
-	<trace from=".U1 > .GP10" to=".J2 > .BTN0"/>
-	<trace from=".U1 > .GP15" to=".J2 > .ROW1"/>
-	<trace from=".U1 > .GP16" to=".J2 > .ROW2"/>
-	<trace from=".U1 > .GP17" to=".J2 > .UNUSED"/>
 
 
 		<KeyMatrix
@@ -107,10 +82,10 @@ export default () => (
 		/>
 		<PICO
 			name="U1"
-			pcbRotation="270deg"
+			pcbRotation="180deg"
 			layer="bottom"
-			pcbX={0}
-			pcbY={-12}
+			pcbX={-100}
+			pcbY={0}
 			connections={{
 				GP0: "net.COL0",
 				GP1: "net.COL1",
@@ -126,7 +101,7 @@ export default () => (
 				GP15: "net.ROW1",
 				GP16: "net.ROW2"
 			}}
-			doNotPlace
+			// doNotPlace
        
 		/>
 		{/* <hole pcbX={60}  pcbY={16} diameter="3mm" />

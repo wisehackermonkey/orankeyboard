@@ -11,8 +11,8 @@
     {
       "selector": "U1",
       "center": {
-        "x": 13.64834751845274,
-        "y": 4.308144104226546
+        "x": 2.2,
+        "y": 6.7
       },
       "relative_to": "group_center"
     },
@@ -21,6 +21,14 @@
       "center": {
         "x": -6.1,
         "y": 0
+      },
+      "relative_to": "group_center"
+    },
+    {
+      "selector": "J1",
+      "center": {
+        "x": 9.5,
+        "y": 2.1
       },
       "relative_to": "group_center"
     }
