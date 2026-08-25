@@ -39,7 +39,7 @@ export default () => (
 	<trace name="trace_pad6_r" from=".K_N6_DIO > .pin1" to=".pad6_r > .pin1"/>
 {/* -58,-10   -42,-10   -39,-10   -23, -10,       -20, -10,    20,-10,        22.5,-10,  39, -10,   42,-10,   58,-10,      60,-10 */}
 	  <silkscreentext
-      pcbX={-30}
+      pcbX={5}
       pcbY={20}
 	
       text="orans autocomplete keyboard v1 20260825"
@@ -51,7 +51,7 @@ export default () => (
 		<pinheader 
     name="J1"
     pinCount={8}
-    pcbX={0}
+    pcbX={-50}
 	pcbY={-20}	
 	pcbRotation="0deg"
 
@@ -101,9 +101,9 @@ export default () => (
 		/>
 		<PICO
 			name="U1"
-			pcbRotation="180deg"
+			pcbRotation="270deg"
 			layer="bottom"
-			pcbX={-100}
+			pcbX={0}
 			pcbY={0}
 			connections={{
 				GP0: "net.COL0",
@@ -123,10 +123,10 @@ export default () => (
 			// doNotPlace
        
 		/>
-		<hole pcbX={-120}  pcbY={20} diameter="3mm" />
+		<hole pcbX={-64}  pcbY={20} diameter="3mm" />
 		<hole pcbX={70}  pcbY={20} diameter="3mm" />
-		<hole pcbX={70} pcbY={-14} diameter="3mm" />
-		<hole pcbX={ -120} pcbY={-15} diameter="3mm" />
+		<hole pcbX={70} pcbY={-22} diameter="3mm" />
+		<hole pcbX={ -64} pcbY={-22} diameter="3mm" />
 		
 		
 		<hole pcbX={-60} pcbY={-3} diameter="3.5mm" />
