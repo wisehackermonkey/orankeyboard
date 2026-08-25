@@ -1,16 +1,6 @@
-// export default () => (
-//   <board>
-//     <resistor resistance="1k" footprint="0402" name="R1" />
-//     <capacitor capacitance="1000pF" footprint="0402" name="C1" />
-//     <trace from=".R1 > .pin1" to=".C1 > .pin1" />
-//   </board>
-// )
-
-// import { default60 } from "./keyboard-layouts/default60"
 import { PICO } from "@tsci/seveibar.PICO"
 import { KeyMatrix } from "@tsci/seveibar.keyboard-utils"
 import { Board } from "tscircuit"
-// import { SmdUsbC } from "@tsci/seveibar.smd-usb-c"
 
 
 export default () => (
@@ -18,8 +8,23 @@ export default () => (
 	// minTraceToPadEdgeClearance="0.5mm"
 	// autorouterEffortLevel='100x'
 	layers={2}
-	// routingDisabled
+	// routingDisabled 
+	defaultTraceWidth="0.5m"
 	>
+<testpoint name="pad1_l"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={-61}pcbY={-10}layer="bottom"/>
+<testpoint name="pad1_r"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={-58}pcbY={-10}layer="bottom"/>
+<testpoint name="pad2_l"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={-42}pcbY={-10}layer="bottom"/>
+<testpoint name="pad2_r"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={-39}pcbY={-10}layer="bottom"/>
+<testpoint name="pad3_l"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={-23}pcbY={-10}layer="bottom"/>
+<testpoint name="pad3_r"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={-20}pcbY={-10}layer="bottom"/>
+<testpoint name="pad4_l"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={20}pcbY={-10}layer="bottom"/>
+<testpoint name="pad4_r"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={22.5}pcbY={-10}layer="bottom"/>
+<testpoint name="pad5_l"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={39}pcbY={-10}layer="bottom"/>
+<testpoint name="pad5_r"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={42}pcbY={-10}layer="bottom"/>
+<testpoint name="pad6_l"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={58}pcbY={-10}layer="bottom"/>
+<testpoint name="pad6_r"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={60}pcbY={-10}layer="bottom"/>
+
+{/* -58,-10   -42,-10   -39,-10   -23, -10,       -20, -10,    20,-10,        22.5,-10,  39, -10,   42,-10,   58,-10,      60,-10 */}
 	  <silkscreentext
       pcbX={0}
       pcbY={15}
@@ -104,10 +109,11 @@ export default () => (
 			// doNotPlace
        
 		/>
-		{/* <hole pcbX={60}  pcbY={16} diameter="3mm" />
-		<hole pcbX={60}  pcbY={-60} diameter="3mm" />
-		<hole pcbX={-70} pcbY={16} diameter="3mm" />
-		<hole pcbX={-70} pcbY={-60} diameter="3mm" /> */}
+		<hole pcbX={-120}  pcbY={20} diameter="3mm" />
+		<hole pcbX={70}  pcbY={20} diameter="3mm" />
+		<hole pcbX={70} pcbY={-14} diameter="3mm" />
+		<hole pcbX={ -120} pcbY={-15} diameter="3mm" />
 
 	</board>
 )
+// -120,20, 70,20,  70,-14,  -120,-15
