@@ -9,7 +9,7 @@ export default () => (
 	// autorouterEffortLevel='100x'
 	layers={2}
 	// routingDisabled 
-	defaultTraceWidth="0.5m"
+	minTraceWidth="0.5mm"
 	>
 <testpoint name="pad1_l"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={-61}pcbY={-10}layer="bottom"/>
 <testpoint name="pad1_r"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={-58}pcbY={-10}layer="bottom"/>
@@ -24,21 +24,35 @@ export default () => (
 <testpoint name="pad6_l"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={58}pcbY={-10}layer="bottom"/>
 <testpoint name="pad6_r"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={60}pcbY={-10}layer="bottom"/>
 
+
+	<trace name="trace_pad1_l" from=".K_N1_DIO > .pin2" to=".pad1_l > .pin1"/>
+	<trace name="trace_pad1_r" from=".K_N1_DIO > .pin1" to=".pad1_r > .pin1"/>
+	<trace name="trace_pad2_l" from=".K_N2_DIO > .pin2" to=".pad2_l > .pin1"/>
+	<trace name="trace_pad2_r" from=".K_N2_DIO > .pin1" to=".pad2_r > .pin1"/>
+	<trace name="trace_pad3_l" from=".K_N3_DIO > .pin2" to=".pad3_l > .pin1"/>
+	<trace name="trace_pad3_r" from=".K_N3_DIO > .pin1" to=".pad3_r > .pin1"/>
+	<trace name="trace_pad4_l" from=".K_N4_DIO > .pin2" to=".pad4_l > .pin1"/>
+	<trace name="trace_pad4_r" from=".K_N4_DIO > .pin1" to=".pad4_r > .pin1"/>
+	<trace name="trace_pad5_l" from=".K_N5_DIO > .pin2" to=".pad5_l > .pin1"/>
+	<trace name="trace_pad5_r" from=".K_N5_DIO > .pin1" to=".pad5_r > .pin1"/>
+	<trace name="trace_pad6_l" from=".K_N6_DIO > .pin2" to=".pad6_l > .pin1"/>
+	<trace name="trace_pad6_r" from=".K_N6_DIO > .pin1" to=".pad6_r > .pin1"/>
 {/* -58,-10   -42,-10   -39,-10   -23, -10,       -20, -10,    20,-10,        22.5,-10,  39, -10,   42,-10,   58,-10,      60,-10 */}
 	  <silkscreentext
-      pcbX={0}
-      pcbY={15}
+      pcbX={-30}
+      pcbY={20}
 	
-      text="orans autocomplete keyboard v1 20260816"
-      fontSize={1.5}
+      text="orans autocomplete keyboard v1 20260825"
+      fontSize={4}
       anchorAlignment="center"
+	  
     />
 
 		<pinheader 
     name="J1"
     pinCount={8}
     pcbX={0}
-	pcbY={-15}	
+	pcbY={-20}	
 	pcbRotation="0deg"
 
     gender="male"
@@ -113,7 +127,17 @@ export default () => (
 		<hole pcbX={70}  pcbY={20} diameter="3mm" />
 		<hole pcbX={70} pcbY={-14} diameter="3mm" />
 		<hole pcbX={ -120} pcbY={-15} diameter="3mm" />
-
+		
+		
+		<hole pcbX={-60} pcbY={-3} diameter="3.5mm" />
+		<hole pcbX={-40} pcbY={-3} diameter="3.5mm" />
+		<hole pcbX={-21} pcbY={-3} diameter="3.5mm" />
+ 		<hole pcbX={22}  pcbY={-3} diameter="3.5mm" />
+		<hole pcbX={41}  pcbY={-3} diameter="3.5mm" />
+		<hole pcbX={60}  pcbY={-3} diameter="3.5mm" />
 	</board>
 )
 // -120,20, 70,20,  70,-14,  -120,-15
+
+
+// -60,-3  -40,-3   -21,-3  21, -3,   40,-3,  60,-3
