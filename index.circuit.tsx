@@ -1,6 +1,8 @@
 import { PICO } from "@tsci/seveibar.PICO"
-import { KeyMatrix } from "@tsci/seveibar.keyboard-utils"
+// import { KeyMatrix } from "@tsci/seveibar.keyboard-utils"
 import { Board } from "tscircuit"
+import { layouts } from "lib/layouts"
+import { KeyMatrix } from "lib/KeyMatrix"
 
 
 export default () => (
@@ -11,6 +13,7 @@ export default () => (
 	// routingDisabled 
 	minTraceWidth="0.5mm"
 	>
+		
 <testpoint name="pad1_l"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={-61}pcbY={-10}layer="bottom"/>
 <testpoint name="pad1_r"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={-58}pcbY={-10}layer="bottom"/>
 <testpoint name="pad2_l"footprintVariant="pad"padShape="rect"width="1.5mm"height="0.8mm"pcbX={-42}pcbY={-10}layer="bottom"/>
@@ -87,11 +90,7 @@ export default () => (
 				"net.COL3",
 				"net.COL4",
 				"net.COL5",
-				"net.COL6",
-				"net.COL7",
-				"net.COL8",
-				"net.COL9",
-				"net.COL10"
+				"net.COL6"
 			]}
 			rowToMicroPin={[
 				"net.ROW1",
@@ -113,10 +112,6 @@ export default () => (
 				GP4: "net.COL4",
 				GP5: "net.COL5",
 				GP6: "net.COL6",
-				GP7: "net.COL7",
-				GP8: "net.COL8",
-				GP9: "net.COL9",
-				GP10: "net.COL10",
 				GP15: "net.ROW1",
 				GP16: "net.ROW2"
 			}}
