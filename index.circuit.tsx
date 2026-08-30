@@ -93,8 +93,7 @@ export default () => (
 				"net.COL6"
 			]}
 			rowToMicroPin={[
-				"net.ROW1",
-				"net.ROW2"
+				"net.ROW1"
 			]}
       
 		/>
@@ -112,8 +111,7 @@ export default () => (
 				GP4: "net.COL4",
 				GP5: "net.COL5",
 				GP6: "net.COL6",
-				GP15: "net.ROW1",
-				GP16: "net.ROW2"
+				GP15: "net.ROW1"
 			}}
 			// doNotPlace
        
