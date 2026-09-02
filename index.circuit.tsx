@@ -120,17 +120,17 @@ export default () => (
 		<hole pcbX={70}  pcbY={20} diameter="3mm" />
 		<hole pcbX={70} pcbY={-14} diameter="3mm" />
 		<hole pcbX={ -120} pcbY={-15} diameter="3mm" />
-		
-		
-		<hole pcbX={-60} pcbY={-3} diameter="3.5mm" />
-		<hole pcbX={-40} pcbY={-3} diameter="3.5mm" />
-		<hole pcbX={-21} pcbY={-3} diameter="3.5mm" />
- 		<hole pcbX={22}  pcbY={-3} diameter="3.5mm" />
-		<hole pcbX={41}  pcbY={-3} diameter="3.5mm" />
-		<hole pcbX={60}  pcbY={-3} diameter="3.5mm" />
 	</board>
 )
 // -120,20, 70,20,  70,-14,  -120,-15
+
+
+// <hole pcbX={-60} pcbY={-3} diameter="3.5mm" />
+// <hole pcbX={-40} pcbY={-3} diameter="3.5mm" />
+// <hole pcbX={-21} pcbY={-3} diameter="3.5mm" />
+//  <hole pcbX={22}  pcbY={-3} diameter="3.5mm" />
+// <hole pcbX={41}  pcbY={-3} diameter="3.5mm" />
+// <hole pcbX={60}  pcbY={-3} diameter="3.5mm" />
 
 
 // -60,-3  -40,-3   -21,-3  21, -3,   40,-3,  60,-3

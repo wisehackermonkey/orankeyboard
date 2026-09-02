@@ -17,6 +17,7 @@ export const KeyHotSocket = (props: Props) => {
     <pushbutton
       layer="bottom"
       {...props}
+      pcbRotation={180}
       footprint={
         <footprint>
           <hole
@@ -29,6 +30,7 @@ export const KeyHotSocket = (props: Props) => {
             pcbY="1.2700000000000955mm"
             diameter="2.9999939999999996mm"
           />
+
           <smtpad
             portHints={["2"]}
             pcbX="6.724904000000038mm"
@@ -106,7 +108,7 @@ export const KeyHotSocket = (props: Props) => {
       }}
       cadModel={{
         objUrl:
-          "https://modelcdn.tscircuit.com/easyeda_models/download?uuid=c886ec2b42464573a88fc1f647577a49&pn=C5184526",
+          "https://modelcdn.tscircuit.com/easyeda_models/download?uuid=5c2d585f6c544fcf92e7ed163bda57d3&pn=C41430893",
         rotationOffset: { x: 0, y: 0, z: 0 },
         positionOffset: { x: 0, y: 0, z: 0 },
       }}
