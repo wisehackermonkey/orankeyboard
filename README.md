@@ -1,0 +1,1 @@
+tsci export index.circuit.tsx -f pcb-svg -o my-pcb-layout.svg

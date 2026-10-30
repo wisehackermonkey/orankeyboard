@@ -19,7 +19,7 @@ export const KeyShaftForHotSocket = (props: Props) => {
       schWidth={0.1}
       schHeight={0.1}
       supplierPartNumbers={{
-        jlcpcb: ["C400227"],
+        jlcpcb: ["C49234237"],
       }}
       footprint={
         <footprint>
@@ -72,9 +72,13 @@ export const KeyShaftForHotSocket = (props: Props) => {
       }
       cadModel={{
         objUrl:
-          "https://modelcdn.tscircuit.com/easyeda_models/download?uuid=c00f29e7afb64c29bc388e168980ded2&pn=C400227",
-        rotationOffset: { x: 0, y: 0, z: 90 },
-        positionOffset: { x: 0, y: 0, z: 0 },
+          "https://modelcdn.tscircuit.com/easyeda_models/download?uuid=1a0be588a99a43879c4accba4eefcce2&pn=C49234237",
+        rotationOffset: { x: 0, y: 0, z: 0 },
+        positionOffset: { x: 0, y: 0.00012700000002041634-.1, z: 0 },
+                pcbRotationOffset: 0,
+
+        modelOriginPosition: { x: 0, y: 0, z: -6.000006 },
+
       }}
       pinLabels={pinLabels}
       schPinSpacing={0.75}
