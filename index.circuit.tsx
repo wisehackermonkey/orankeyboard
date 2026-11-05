@@ -4,20 +4,51 @@ import { Board } from "tscircuit"
 import { layouts } from "lib/layouts"
 import { KeyMatrix } from "lib/KeyMatrix"
 // import { ESP32_S3R8 } from "@tsci/iX315.C2913194"
-import { ESP32_S3R8 } from "lib/ESP32_S3R8"
+// import { ESP32_S3R8 } from "lib/ESP32_S3R8"
+import { ESP32_S3_WROOM_1_N16R8 } from "imports/ESP32_S3_WROOM_1_N16R8"
 
 import { sel } from "@tscircuit/core"
 
 
 export default () => (
 	<board>
-		  <ESP32_S3R8 name="U1" />
+		  <ESP32_S3_WROOM_1_N16R8 name="U1"
+		 connections={{
+			VDD3V3: "net.VCC",
+			GND1: "net.GND",
+			GPIO1: "net.COL1",
+			GPIO2: "net.COL2",
+			GPIO3: "net.COL3",
+			GPIO4: "net.COL4",
+			GPIO5: "net.COL5",
+			GPIO6: "net.COL6",
+			GPIO7: "net.COL7",
+			GPIO8: "net.COL8",
+			GPIO9: "net.COL9",
+			GPIO10: "net.COL10",
+			GPIO11: "net.COL11",
+			GPIO12: "net.COL12",
+			GPIO13: "net.COL13",
+			GPIO14: "net.COL14",
+			GPIO17: "net.COL17",
+			GPIO18: "net.COL18",
+			GPIO19: "net.ROW0",
+			GPIO20: "net.ROW1",
+			GPIO21: "net.ROW2",
+			GPIO35: "net.ROW3",
+			GPIO36: "net.ROW4",
+			GPIO37: "net.ROW5",
+			GPIO38: "net.ROW6",
+			GPIO39: "net.ROW7"
+
+		}} 
+		  />
     
     {/* Example connections */}
     <trace from={sel.U1.VDD3P31} to="net.VCC" />
     <trace from={sel.U1.GND} to="net.GND" />
 		<KeyMatrix
-			layout={layouts.default60}
+			layout={layouts.oranboard}
 			colToMicroPin={[
 				"net.COL0",
 				"net.COL1",
@@ -34,16 +65,23 @@ export default () => (
 				"net.COL12",
 				"net.COL13",
 				"net.COL14",
+				"net.COL15",
+				"net.COL16",
+				"net.COL17",
+				"net.COL18",
 			]}
 			rowToMicroPin={[
+				"net.ROW0",
 				"net.ROW1",
 				"net.ROW2",
 				"net.ROW3",
 				"net.ROW4",
 				"net.ROW5",
+				"net.ROW6",
+				"net.ROW7"
 			]}
 		/>
-		<PICO
+		{/* <PICO
 			name="U1"
 			pcbRotation="90deg"
 			layer="bottom"
@@ -65,13 +103,22 @@ export default () => (
 				GP12: "net.COL12",
 				GP13: "net.COL13",
 				GP14: "net.COL14",
-				GP15: "net.ROW1",
-				GP16: "net.ROW2",
-				GP17: "net.ROW3",
-				GP18: "net.ROW4",
-				GP19: "net.ROW5",
+				GP15: "net.COL15",
+				GP16: "net.COL16",
+				GP17: "net.COL17",
+				GP18: "net.COL18",
+				GP19: "net.ROW0",
+				GP20: "net.ROW1",
+				GP21: "net.ROW1",
+				GP22: "net.ROW2",
+				GP23: "net.ROW3",
+				GP24: "net.ROW4",
+				GP25: "net.ROW5",
+				GP26: "net.ROW6",
+				GP27: "net.ROW7"
+				
 			}}
-		/>
+		/> */}
 		<hole pcbX={-180} pcbY={-56} diameter="2.2mm" />
 		<hole pcbX={115} pcbY={-32} diameter="2.2mm" />
 		<hole pcbX={119} pcbY={26} diameter="2.2mm" />
