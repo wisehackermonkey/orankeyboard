@@ -9,18 +9,21 @@ import { ESP32_S3_WROOM_1_N16R8 } from "imports/ESP32_S3_WROOM_1_N16R8"
 
 import { sel } from "@tscircuit/core"
 
+import { TYPE_C_16PIN_2MD_073_ } from "./imports/TYPE_C_16PIN_2MD_073_"
+import { SY8088AAC } from "./imports/SY8088AAC"
+import { FXL0630_3R3_M } from "./imports/FXL0630_3R3_M"
 
 export default () => (
 	<board
 	// 325x186
 	pcbWidth={325}
-	pcbHeight={186}
+	pcbHeight={160}
 	>
 		
 		  <ESP32_S3_WROOM_1_N16R8 name="U1"
 		  layer="bottom"
 		  pcbX={100}
-		  pcbY={80}
+		  pcbY={60}
 		 connections={{
  
 	pin1:   "net.GND",
@@ -91,44 +94,83 @@ export default () => (
 				"net.ROW7"
 			]}
 		/>
-		{/* <PICO
-			name="U1"
-			pcbRotation="90deg"
-			layer="bottom"
-			pcbX={-175}
-			pcbY={7}
-			connections={{
-				GP0: "net.COL0",
-				GP1: "net.COL1",
-				GP2: "net.COL2",
-				GP3: "net.COL3",
-				GP4: "net.COL4",
-				GP5: "net.COL5",
-				GP6: "net.COL6",
-				GP7: "net.COL7",
-				GP8: "net.COL8",
-				GP9: "net.COL9",
-				GP10: "net.COL10",
-				GP11: "net.COL11",
-				GP12: "net.COL12",
-				GP13: "net.COL13",
-				GP14: "net.COL14",
-				GP15: "net.COL15",
-				GP16: "net.COL16",
-				GP17: "net.COL17",
-				GP18: "net.COL18",
-				GP19: "net.ROW0",
-				GP20: "net.ROW1",
-				GP21: "net.ROW1",
-				GP22: "net.ROW2",
-				GP23: "net.ROW3",
-				GP24: "net.ROW4",
-				GP25: "net.ROW5",
-				GP26: "net.ROW6",
-				GP27: "net.ROW7"
-				
-			}}
-		/> */}
+	<TYPE_C_16PIN_2MD_073_
+      name="USBPWR"
+	  layer="top"
+      pcbX={0}
+      pcbY={80}
+      pcbRotation="180deg"
+    />
+    <resistor
+      name="R_CC1"
+      resistance="5.1k"
+      footprint="0603"
+      supplierPartNumbers={{ jlcpcb: ["C125891"] }}
+      pcbX={-48}
+      pcbY={-10}
+    />
+    <resistor
+      name="R_CC2"
+      resistance="5.1k"
+      footprint="0603"
+      supplierPartNumbers={{ jlcpcb: ["C125891"] }}
+      pcbX={-44.5}
+      pcbY={-17}
+    />
+
+    {/* ================================================================ */}
+    {/* 5V -> 3.3V BUCK (SY8088AAC, 3.3uH, 100k/22k feedback)            */}
+    {/* ================================================================ */}
+    <SY8088AAC name="U_BUCK" pcbX={-36.5} pcbY={-4} />
+    <FXL0630_3R3_M name="L1" pcbX={-29} pcbY={-6} />
+    <capacitor
+      name="C_IN"
+      capacitance="10uF"
+      footprint="0805"
+      supplierPartNumbers={{ jlcpcb: ["C15850"] }}
+      pcbX={-41}
+      pcbY={-11}
+    />
+    <capacitor
+      name="C_OUT"
+      capacitance="22uF"
+      footprint="0805"
+      supplierPartNumbers={{ jlcpcb: ["C45783"] }}
+      pcbX={-27}
+      pcbY={-13}
+    />
+    <capacitor
+      name="C_OUT_HF"
+      capacitance="100nF"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C1525"] }}
+      pcbX={-31}
+      pcbY={-13}
+    />
+    <resistor
+      name="R_FB_TOP"
+      resistance="100k"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C25741"] }}
+      pcbX={-36}
+      pcbY={-13}
+    />
+    <resistor
+      name="R_FB_BOT"
+      resistance="22k"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C25768"] }}
+      pcbX={-36}
+      pcbY={-10}
+    />
+    <resistor
+      name="R_EN_BUCK"
+      resistance="100k"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C25741"] }}
+      pcbX={-34.5}
+      pcbY={-8}
+    />
 		<hole pcbX={-180} pcbY={-56} diameter="2.2mm" />
 		<hole pcbX={115} pcbY={-32} diameter="2.2mm" />
 		<hole pcbX={119} pcbY={26} diameter="2.2mm" />
