@@ -23,6 +23,7 @@
     "typescript": "^5.0.0"
   },
   "dependencies": {
+    "@tsci/iX315.ESP32-S3R8": "^0.1.0",
     "@tsci/imrishabh18.KeyHotSocket": "^0.1.0",
     "@tsci/seveibar.PICO": "npm:@tsci/seveibar.pico@^1.0.0",
     "@tsci/seveibar.keyboard-utils": "^0.0.19",

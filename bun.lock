@@ -5,6 +5,7 @@
     "": {
       "name": "orankeyboard",
       "dependencies": {
+        "@tsci/iX315.ESP32-S3R8": "^0.1.0",
         "@tsci/imrishabh18.KeyHotSocket": "^0.1.0",
         "@tsci/seveibar.PICO": "npm:@tsci/seveibar.pico@^1.0.0",
         "@tsci/seveibar.keyboard-utils": "^0.0.19",
@@ -159,6 +160,8 @@
     "@rollup/rollup-win32-x64-msvc": ["@rollup/rollup-win32-x64-msvc@4.62.4", "", { "os": "win32", "cpu": "x64" }, "sha512-zD6NdeWEByGE9QF9vCrlJ5YQB4oq9q91kPZS37Jwj5hOkvR1lTBSpsKhKDw4IJtbQ35LsTS1HD9DZYGKIshU1Q=="],
 
     "@thednp/dommatrix": ["@thednp/dommatrix@3.1.1", "", {}, "sha512-LQw9A56KeDYN9aPFGjad2xTpGNnsIsvq98k1l28HNsvi+SuRFY6M5ET3f0SFrtssOKOcvgqmObztR0/dc6kSZQ=="],
+
+    "@tsci/iX315.ESP32-S3R8": ["@tsci/iX315.ESP32-S3R8@0.1.0", "https://npm.tscircuit.com/package_files/download?package_name=ix315%2Fesp32-s3r8&package_file_id=3eeb8332-4d13-4644-8a7c-ed3ca4dc9f6a&package_release_version=0.1.0&file_path=dist%2Fpackage.tgz", {}, "sha512-O0/qwKSFCdP4ObgkKo8oghR4XEQJISElpJtRsqeKs/eL8CQFnbr/mGqwLd1p/Byovm0yjFL6fpfSpndbTvObUA=="],
 
     "@tsci/imrishabh18.KeyHotSocket": ["@tsci/imrishabh18.KeyHotSocket@0.1.0", "https://npm.tscircuit.com/package_files/download?package_name=imrishabh18%2Fkeyhotsocket&package_file_id=15bfd24a-0d57-4f8b-9a24-f5e569770820&package_release_version=0.1.0&file_path=dist%2Fpackage.tgz", {}, "sha512-WCUXZEhWXUNCN1yzRtpbbicP2u6jM24pvBVMmqPAZxFy7SH66VHbTMCCcA+nlNFFg318xW/ANhOVuy7b7C6nwA=="],
 
