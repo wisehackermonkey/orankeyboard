@@ -11,42 +11,52 @@ import { sel } from "@tscircuit/core"
 
 
 export default () => (
-	<board>
+	<board
+	// 325x186
+	pcbWidth={325}
+	pcbHeight={186}
+	>
+		
 		  <ESP32_S3_WROOM_1_N16R8 name="U1"
+		  layer="bottom"
+		  pcbX={100}
+		  pcbY={80}
 		 connections={{
-			VDD3V3: "net.VCC",
-			GND1: "net.GND",
-			GPIO1: "net.COL1",
-			GPIO2: "net.COL2",
-			GPIO3: "net.COL3",
-			GPIO4: "net.COL4",
-			GPIO5: "net.COL5",
-			GPIO6: "net.COL6",
-			GPIO7: "net.COL7",
-			GPIO8: "net.COL8",
-			GPIO9: "net.COL9",
-			GPIO10: "net.COL10",
-			GPIO11: "net.COL11",
-			GPIO12: "net.COL12",
-			GPIO13: "net.COL13",
-			GPIO14: "net.COL14",
-			GPIO17: "net.COL17",
-			GPIO18: "net.COL18",
-			GPIO19: "net.ROW0",
-			GPIO20: "net.ROW1",
-			GPIO21: "net.ROW2",
-			GPIO35: "net.ROW3",
-			GPIO36: "net.ROW4",
-			GPIO37: "net.ROW5",
-			GPIO38: "net.ROW6",
-			GPIO39: "net.ROW7"
-
+ 
+	pin1:   "net.GND",
+	pin2:   "net.VCC",
+  pin39: "net.COL1", //"GPIO1",
+  pin38: "net.COL2", //"GPIO2",
+  pin15: "net.COL3", //"GPIO3",
+  pin4:  "net.COL4", //"GPIO4",
+  pin5:  "net.COL5", //"GPIO5",
+  pin6:  "net.COL6", //"GPIO6",
+  pin7:  "net.COL7", //"GPIO7",
+  pin12: "net.COL8", //"GPIO8",
+  pin17: "net.COL9", //"GPIO9",
+  pin18: "net.COL10", //"GPIO10",
+  pin19: "net.COL11", //"GPIO11",
+  pin20: "net.COL12", //"GPIO12",
+  pin21: "net.COL13", //"GPIO13",
+  pin22: "net.COL14", //"GPIO14",
+  pin8:  "net.COL15", //"GPIO15",
+  pin9:  "net.COL16", //"GPIO16",
+  pin10: "net.COL17", //"GPIO17",
+  pin11: "net.COL18", //"GPIO18", 
+  pin28: "net.ROW0", //"GPIO35",
+  pin29: "net.ROW1", //"GPIO36",
+  pin30: "net.ROW2", //"GPIO37",
+  pin31: "net.ROW3", //"GPIO38",
+  pin24: "net.ROW4", //"GPIO47",
+  pin25: "net.ROW5", //"GPIO48"
+  pin23: "net.COL6" //"GPIO21",
+  
 		}} 
 		  />
     
     {/* Example connections */}
-    <trace from={sel.U1.VDD3P31} to="net.VCC" />
-    <trace from={sel.U1.GND} to="net.GND" />
+    <trace from={sel.U1.pin2} to="net.VCC" />
+    <trace from={sel.U1.pin1} to="net.GND" />
 		<KeyMatrix
 			layout={layouts.oranboard}
 			colToMicroPin={[

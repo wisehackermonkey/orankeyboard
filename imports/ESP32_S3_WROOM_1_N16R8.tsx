@@ -44,6 +44,52 @@ const pinLabels = {
   pin41: ["GND3"]
 } as const
 
+// const pinLabels = {
+//   // Power / control / non-GPIO
+//   pin1: ["GND1"],
+//   pin40: ["GND2"],
+//   pin41: ["GND3"],
+//   pin2: ["VDD3V3"],
+//   pin3: ["EN"],
+//   pin36: ["RXD0"],
+//   pin37: ["TXD0"],
+
+//   // GPIOs, ascending
+//   pin27: ["GPIO0"],
+//   pin39: ["GPIO1"],
+//   pin38: ["GPIO2"],
+//   pin15: ["GPIO3"],
+//   pin4: ["GPIO4"],
+//   pin5: ["GPIO5"],
+//   pin6: ["GPIO6"],
+//   pin7: ["GPIO7"],
+//   pin12: ["GPIO8"],
+//   pin17: ["GPIO9"],
+//   pin18: ["GPIO10"],
+//   pin19: ["GPIO11"],
+//   pin20: ["GPIO12"],
+//   pin21: ["GPIO13"],
+//   pin22: ["GPIO14"],
+//   pin8: ["GPIO15"],
+//   pin9: ["GPIO16"],
+//   pin10: ["GPIO17"],
+//   pin11: ["GPIO18"],
+//   pin13: ["GPIO19"],
+//   pin14: ["GPIO20"],
+//   pin23: ["GPIO21"],
+//   pin28: ["GPIO35"],
+//   pin29: ["GPIO36"],
+//   pin30: ["GPIO37"],
+//   pin31: ["GPIO38"],
+//   pin32: ["GPIO39"],
+//   pin33: ["GPIO40"],
+//   pin34: ["GPIO41"],
+//   pin35: ["GPIO42"],
+//   pin26: ["GPIO45"],
+//   pin16: ["GPIO46"],
+//   pin24: ["GPIO47"],
+//   pin25: ["GPIO48"]
+// } as const
 const pinAttributes = {
   pin1: {capabilities: [], requiresGround: true, requiresVoltage: 0, mustBeConnected: true},
   pin40: {capabilities: [], requiresGround: true, requiresVoltage: 0, mustBeConnected: true},

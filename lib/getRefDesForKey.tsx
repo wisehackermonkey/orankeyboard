@@ -22,6 +22,9 @@ const refDesMap = {
   ">": "K_GT",
   "?": "K_QUESTION",
   "/": "K_SLASH",
+  "=": "K_EQUALS",
+  "`": "K_BACKQUOTE",
+  underscore: "K_UNDERSCORE",
   windows: "K_WINDOWS",
   win: "K_WINDOWS",
   menu: "K_MENU",
@@ -57,8 +60,8 @@ const refDesMap = {
   semicolon: "K_SEMICOLON",
   comma: "K_COMMA",
   period: "K_PERIOD",
-  slash: "K_SLASH",
-  backslash: "K_BACKSLASH",
+  slash: "K_SLASH",// "/""
+  backslash: "K_BACKSLASH", // "\"
   bracketleft: "K_BRACKET_LEFT",
   bracketright: "K_BRACKET_RIGHT",
   a: "K_A",
