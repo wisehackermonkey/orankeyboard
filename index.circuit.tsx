@@ -71,7 +71,7 @@ export const RP2350Keyboard = () => (
     autorouterVersion="beta_pipeline9"
     schAutoLayoutEnabled
     placementDrcChecksDisabled
-    routingDisabled={true} 
+    // routingDisabled={false} 
   >
     <net name="GND" isGroundNet />
     <net name="VBUS" isPowerNet nominalTraceWidth="0.3mm" />
@@ -83,8 +83,8 @@ export const RP2350Keyboard = () => (
     <TYPE_C_16PIN_2MD_073_ 
     layer="bottom"
     name="J1" pcbX={-BOARD_W/2+5.5} pcbY={75} pcbRotation={270} />
-    <resistor layer="bottom" name="R23" resistance="5.1kohm" footprint="0402" pcbX={-186} pcbY={69} />
-    <resistor layer="bottom" name="R24" resistance="5.1kohm" footprint="0402" pcbX={-186} pcbY={79} />
+    <resistor layer="bottom" name="R23" resistance="5.1kohm" footprint="0402" pcbX={-157.83} pcbY={97.6} />
+    <resistor layer="bottom" name="R24" resistance="5.1kohm" footprint="0402" pcbX={-184.23} pcbY={90.8} />
     <trace from={`.J1 > .${USBC.vbus}`} to="net.VBUS" {...powerTrace} />
     <trace from={`.J1 > .${USBC.gnd}`} to="net.GND" {...powerTrace} />
     <trace from={`.J1 > .${USBC.shell}`} to="net.GND" {...sigTrace} />
@@ -108,16 +108,16 @@ export const RP2350Keyboard = () => (
         pin5: "EN",
         pin6: "VBST",
       }}
-      pcbX={-175}
-      pcbY={75}
+      pcbX={-175.53}
+      pcbY={82.9}
     />
-    <capacitor layer="bottom" name="C20" capacitance="10uF" footprint="0805" pcbX={-181} pcbY={82} />
-    <capacitor layer="bottom" name="C21" capacitance="100nF" footprint="0402" pcbX={-170} pcbY={82} />
-    <inductor layer="bottom" name="L2" inductance="2.2uH" footprint="1210" pcbX={-165} pcbY={75} />
-    <capacitor layer="bottom" name="C22" capacitance="22uF" footprint="0805" pcbX={-158} pcbY={81} />
-    <resistor layer="bottom" name="R20" resistance={R_TOP} footprint="0402" pcbX={-175} pcbY={69} />
-    <resistor layer="bottom" name="R21" resistance={R_BOT} footprint="0402" pcbX={-155} pcbY={69} />
-    <resistor layer="bottom" name="R22" resistance="100kohm" footprint="0402" pcbX={-181} pcbY={69} />
+    <capacitor layer="bottom" name="C20" capacitance="10uF" footprint="0805" pcbX={-184.23} pcbY={105.4} />
+    <capacitor layer="bottom" name="C21" capacitance="100nF" footprint="0402" pcbX={-175.53} pcbY={105.4} />
+    <inductor layer="bottom" name="L2" inductance="2.2uH" footprint="1210" pcbX={-157.83} pcbY={105.4} />
+    <capacitor layer="bottom" name="C22" capacitance="22uF" footprint="0805" pcbX={-166.83} pcbY={105.4} />
+    <resistor layer="bottom" name="R20" resistance={R_TOP} footprint="0402" pcbX={-184.23} pcbY={97.6} />
+    <resistor layer="bottom" name="R21" resistance={R_BOT} footprint="0402" pcbX={-175.53} pcbY={97.6} />
+    <resistor layer="bottom" name="R22" resistance="100kohm" footprint="0402" pcbX={-166.83} pcbY={97.6} />
 
     <trace from=".U2 > .VIN" to="net.VBUS" {...powerTrace} />
     <trace from=".C20 > .pin1" to="net.VBUS" {...powerTrace} />
@@ -138,12 +138,12 @@ export const RP2350Keyboard = () => (
 
     {/* ---------------- microSD (SPI mode) ---------------- */}
     <TF_01A name="J2" layer="bottom" pcbX={SD_X} pcbY={SD_Y} pcbRotation={SD_ROT} />
-    <capacitor layer="bottom" name="C30" capacitance="10uF" footprint="0805" pcbX={-176} pcbY={105} />
-    <capacitor layer="bottom" name="C31" capacitance="100nF" footprint="0402" pcbX={-170} pcbY={105} />
-    <resistor layer="bottom" name="R30" resistance="10kohm" footprint="0402" pcbX={-170} pcbY={79} />
-    <resistor layer="bottom" name="R31" resistance="10kohm" footprint="0402" pcbX={-172} pcbY={69} />
-    <resistor layer="bottom" name="R32" resistance="10kohm" footprint="0402" pcbX={-168} pcbY={69} />
-    <resistor layer="bottom" name="R33" resistance="10kohm" footprint="0402" pcbX={-164} pcbY={69} />
+    <capacitor layer="bottom" name="C30" capacitance="10uF" footprint="0805" pcbX={-143} pcbY={94} />
+    <capacitor layer="bottom" name="C31" capacitance="100nF" footprint="0402" pcbX={-138} pcbY={94} />
+    <resistor layer="bottom" name="R30" resistance="10kohm" footprint="0402" pcbX={-175.53} pcbY={90.8} />
+    <resistor layer="bottom" name="R31" resistance="10kohm" footprint="0402" pcbX={-166.83} pcbY={90.8} />
+    <resistor layer="bottom" name="R32" resistance="10kohm" footprint="0402" pcbX={-157.83} pcbY={90.8} />
+    <resistor layer="bottom" name="R33" resistance="10kohm" footprint="0402" pcbX={-184.23} pcbY={82.9} />
 
     <trace from=".J2 > .VDD" to="net.V3V3" {...sigTrace} />
     <trace from=".C30 > .pin1" to="net.V3V3" {...sigTrace} />
@@ -183,7 +183,7 @@ export const RP2350Keyboard = () => (
     {/* Keyboard to the right of the MCU */}
     <KeyMatrix
       pcbX={0}
-      pcbY={-30}
+      pcbY={0}
       layout={oranboard}
       colToMicroPin={Array.from({ length: NUM_COLS }, (_, i) => `net.COL${i}`)}
       rowToMicroPin={Array.from({ length: NUM_ROWS }, (_, i) => `net.ROW${i}`)}
