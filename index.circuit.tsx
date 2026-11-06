@@ -15,10 +15,15 @@ import { FXL0630_3R3_M } from "./imports/FXL0630_3R3_M"
 const offset = 144; //offset_usbc_componnents
 export default () => (
 	<board
-	// 325x186
-	pcbWidth={325}
-	pcbHeight={160}
-	>
+	
+	// pcbWidth={376.4+20}
+	// pcbHeight={164.1+10+30}
+
+		width="500mm"
+		height="200mm"
+		>
+
+    
 		    {/* <trace from="U_ESP.3V3" to="net.V3_3" /> */}
 {/* 
 		  <ESP32_S3_WROOM_1_N16R8 name="U1"
@@ -62,6 +67,8 @@ export default () => (
     {/* <trace from={sel.U1.pin2} to="net.VCC" />
     <trace from={sel.U1.pin1} to="net.GND" /> */}
 		<KeyMatrix
+    pcbX={60}
+    pcbY={0}
 			layout={layouts.oranboard}
 			colToMicroPin={[
 				"net.COL0",
@@ -96,13 +103,13 @@ export default () => (
 			]}
 		/>
     {/*
-	<TYPE_C_16PIN_2MD_073_
-      name="USBPWR"
-	  layer="bottom"
-      pcbX={144}
-      pcbY={80}
-      pcbRotation="180deg"
-    /> 
+	// <TYPE_C_16PIN_2MD_073_
+  //     name="USBPWR"
+	//   layer="bottom"
+  //     pcbX={144}
+  //     pcbY={80}
+  //     pcbRotation="180deg"
+  //   /> 
     
     
     CC pull-downs: directly under the USB-C CC pads */}
