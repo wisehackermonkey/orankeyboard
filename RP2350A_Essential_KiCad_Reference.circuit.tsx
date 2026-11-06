@@ -44,6 +44,44 @@ const unusedRp2350Pins = [
 	"QSPI_SS",
 ] as const;
 
+/** Center of the RP2350A (U1) inside the placement group, in mm. */
+const MCU_CENTER = { x: 0, y: -1.1 } as const;
+
+/** Distance every capacitor/resistor is pushed away from the MCU center, in mm. */
+const SPREAD = 5;
+
+/**
+ * Radial spread: take the original position (x, y), find the unit vector
+ * pointing from the MCU center to that position, and move the part
+ * SPREAD mm further along it:
+ *
+ *   d   = (x - cx, y - cy)
+ *   r   = sqrt(dx^2 + dy^2)
+ *   new = (x, y) + SPREAD * d / r
+ *
+ * Every part moves by exactly SPREAD mm, so the layout expands evenly.
+ */
+const at = (x: number, y: number) => {
+	const dx = x - MCU_CENTER.x;
+	const dy = y - MCU_CENTER.y;
+	const r = Math.hypot(dx, dy) || 1;
+	return {
+		pcbX: Number((x + (SPREAD * dx) / r).toFixed(3)),
+		pcbY: Number((y + (SPREAD * dy) / r).toFixed(3)),
+	};
+};
+
+// Passives are placed in one evenly spaced vertical line, LINE_HEIGHT mm tall,
+// offset LINE_X mm to the right of the group origin.
+const LINE_X = 10;
+const LINE_HEIGHT = 70;
+const linePartNames = ["R2", "R3", "R7", "R8", "C3", "C4", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C_IOVDD1"] as const;
+const linePos = (name: (typeof linePartNames)[number]) => {
+	const i = linePartNames.indexOf(name);
+	const step = LINE_HEIGHT / (linePartNames.length - 1);
+	return { pcbX:LINE_HEIGHT / 2 - i * step , pcbY: LINE_X };
+};
+
 export interface RP2350AEssentialKiCadReferenceProps {
 	name?: string;
 	pcbX?: number;
@@ -79,7 +117,7 @@ export const RP2350AEssentialKiCadReference = ({
 			pcbY={4.9}
 			width="3.2mm"
 			height="5mm"
-			layers={["bottom"]}
+			layers={["top"]}
 		/>
 		{/* Keep placement grouping, but route the MCU with the complete board.
 		    There is no separate breakout route to freeze before local signals. */}
@@ -89,13 +127,15 @@ export const RP2350AEssentialKiCadReference = ({
 			pcbY={0}
 		>
 			<RP2350A
+			layer="bottom"
 				name="U1"
-				pcbX={0}
-				pcbY={-1.1}
+				pcbX={MCU_CENTER.x}
+				pcbY={MCU_CENTER.y}
 				pcbRotation={0}
 				noConnect={noConnectUnusedPins ? [...unusedRp2350Pins] : undefined}
 			/>
 		<inductor
+		layer="bottom"
 			name="L1"
 			inductance="3.3uH"
 			maxCurrentRating="2.1A"
@@ -105,216 +145,206 @@ export const RP2350AEssentialKiCadReference = ({
 			pcbX={2}
 			pcbY={6.5}
 		/>
-		<ABM8_272_T3 name="X1" pcbX={0} pcbY={-12.4} />
+		<ABM8_272_T3 
+		layer="bottom"
+		name="X1" pcbX={0} pcbY={-12.4} />
 
 		<resistor
 			name="R2"
+			layer="bottom"
+			{...linePos("R2")}
 			resistance="1kohm"
 			footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C106235"] }}
 			tolerance="1%"
-			pcbX={0}
-			pcbY={-8}
-			pcbRotation={270}
 		/>
 		<resistor
 			name="R3"
+			layer="bottom"
+			{...linePos("R3")}
 			resistance="33ohm"
 			footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C138002"] }}
 			tolerance="1%"
-			pcbX={4.8}
-			pcbY={6.2}
-			pcbRotation={270}
 		/>
 		<resistor
 			name="R7"
+			layer="bottom"
+			{...linePos("R7")}
 			resistance="27ohm"
 			footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C138021"] }}
 			tolerance="1%"
-			pcbX={-1.6}
-			pcbY={8.3}
-			pcbRotation={90}
 		/>
 		<resistor
 			name="R8"
+			layer="bottom"
+			{...linePos("R8")}
 			resistance="27ohm"
 			footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C138021"] }}
 			tolerance="1%"
-			pcbX={-0.5}
-			pcbY={8.3}
-			pcbRotation={90}
 		/>
 
 		<capacitor
 			name="C3"
+			layer="bottom"
+			{...linePos("C3")}
 			capacitance="15pF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C76950"] }}
 			maxVoltageRating="50V"
-			pcbX={-1.4}
-			pcbY={-9}
-			pcbRotation={180}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C4"
+			{...linePos("C4")}
 			capacitance="15pF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C76950"] }}
 			maxVoltageRating="50V"
-			pcbX={1.58}
-			pcbY={-9}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C6"
+			{...linePos("C6")}
 			capacitance="4.7uF"
 			// Murata GRM15 reflow lands: a=0.5, b=0.4, c=0.54 mm (spec p27).
 			footprint="res_p0.9mm_pw0.4mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C82453"] }}
 			maxVoltageRating="6.3V"
 			maxDecouplingTraceLength={15}
-			pcbX={2+1}
-			pcbY={3.7+.4}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C7"
+			{...linePos("C7")}
 			capacitance="4.7uF"
 			footprint="res_p0.9mm_pw0.4mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C82453"] }}
 			maxVoltageRating="6.3V"
 			maxDecouplingTraceLength={15}
-			pcbX={2-1}
-			pcbY={3.7+.4}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C8"
+			{...linePos("C8")}
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={-5.9}
-			pcbY={-0.3}
-			pcbRotation={180}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C9"
+			{...linePos("C9")}
 			capacitance="4.7uF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C82453"] }}
 			maxVoltageRating="6.3V"
 			maxDecouplingTraceLength={15}
-			pcbX={4.8}
-			pcbY={4.4}
-			pcbRotation={270}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C10"
+			{...linePos("C10")}
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={2}
-			pcbY={-6.2-.5}
-			pcbRotation={270}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C11"
+			{...linePos("C11")}
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={5.8}
-			pcbY={-0.7}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C12"
+			{...linePos("C12")}
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={-1.8}
-			pcbY={4.3}
-			pcbRotation={180}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C13"
+			{...linePos("C13")}
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={-5.8}
-			pcbY={1.7}
-			pcbRotation={-180}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C14"
+			{...linePos("C14")}
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={5.8}
-			pcbY={-2.2}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C15"
+			{...linePos("C15")}
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={-5.8}
-			pcbY={-2.3}
-			pcbRotation={180}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C16"
+			{...linePos("C16")}
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={4.8}
-			pcbY={-5.9}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C17"
+			{...linePos("C17")}
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={6.485}
-			pcbY={3}
 		/>
 		<capacitor
+		layer="bottom"
 			name="C18"
+			{...linePos("C18")}
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={-1.2}
-			pcbY={-6.2-.2}
-			pcbRotation={270}
 		/>
 
 		<capacitor
+		layer="bottom"
 			name="C_IOVDD1"
+			{...linePos("C_IOVDD1")}
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={4.9+.35}
-			pcbY={1.7-.2}
 		/>
 			{/* Route the dense MCU rails with the pad escapes so pipeline9 can
 			    solve their shared channels instead of freezing the escapes first. */}
@@ -397,8 +427,9 @@ export const RP2350AEssentialKiCadReference = ({
 export default () => (
 	<board
 		title="RP2350A Essential Native TSX Reference"
-		width="22mm"
-		height="28mm"
+		// Outline widened so the passive line at x=+15mm sits on the board.
+		width="50mm"
+		height="70mm"
 		layers={2}
 		
 		minTraceWidth="0.1mm"
