@@ -12,14 +12,15 @@ import { sel } from "@tscircuit/core"
 import { TYPE_C_16PIN_2MD_073_ } from "./imports/TYPE_C_16PIN_2MD_073_"
 import { SY8088AAC } from "./imports/SY8088AAC"
 import { FXL0630_3R3_M } from "./imports/FXL0630_3R3_M"
-
+const offset = 144; //offset_usbc_componnents
 export default () => (
 	<board
 	// 325x186
 	pcbWidth={325}
 	pcbHeight={160}
 	>
-		
+		    {/* <trace from="U_ESP.3V3" to="net.V3_3" /> */}
+{/* 
 		  <ESP32_S3_WROOM_1_N16R8 name="U1"
 		  layer="bottom"
 		  pcbX={100}
@@ -56,10 +57,10 @@ export default () => (
   
 		}} 
 		  />
-    
+     */}
     {/* Example connections */}
-    <trace from={sel.U1.pin2} to="net.VCC" />
-    <trace from={sel.U1.pin1} to="net.GND" />
+    {/* <trace from={sel.U1.pin2} to="net.VCC" />
+    <trace from={sel.U1.pin1} to="net.GND" /> */}
 		<KeyMatrix
 			layout={layouts.oranboard}
 			colToMicroPin={[
@@ -94,86 +95,21 @@ export default () => (
 				"net.ROW7"
 			]}
 		/>
+    {/*
 	<TYPE_C_16PIN_2MD_073_
       name="USBPWR"
-	  layer="top"
-      pcbX={0}
+	  layer="bottom"
+      pcbX={144}
       pcbY={80}
       pcbRotation="180deg"
-    />
-    <resistor
-      name="R_CC1"
-      resistance="5.1k"
-      footprint="0603"
-      supplierPartNumbers={{ jlcpcb: ["C125891"] }}
-      pcbX={-48}
-      pcbY={-10}
-    />
-    <resistor
-      name="R_CC2"
-      resistance="5.1k"
-      footprint="0603"
-      supplierPartNumbers={{ jlcpcb: ["C125891"] }}
-      pcbX={-44.5}
-      pcbY={-17}
-    />
+    /> 
+    
+    
+    CC pull-downs: directly under the USB-C CC pads */}
 
-    {/* ================================================================ */}
-    {/* 5V -> 3.3V BUCK (SY8088AAC, 3.3uH, 100k/22k feedback)            */}
-    {/* ================================================================ */}
-    <SY8088AAC name="U_BUCK" pcbX={-36.5} pcbY={-4} />
-    <FXL0630_3R3_M name="L1" pcbX={-29} pcbY={-6} />
-    <capacitor
-      name="C_IN"
-      capacitance="10uF"
-      footprint="0805"
-      supplierPartNumbers={{ jlcpcb: ["C15850"] }}
-      pcbX={-41}
-      pcbY={-11}
-    />
-    <capacitor
-      name="C_OUT"
-      capacitance="22uF"
-      footprint="0805"
-      supplierPartNumbers={{ jlcpcb: ["C45783"] }}
-      pcbX={-27}
-      pcbY={-13}
-    />
-    <capacitor
-      name="C_OUT_HF"
-      capacitance="100nF"
-      footprint="0402"
-      supplierPartNumbers={{ jlcpcb: ["C1525"] }}
-      pcbX={-31}
-      pcbY={-13}
-    />
-    <resistor
-      name="R_FB_TOP"
-      resistance="100k"
-      footprint="0402"
-      supplierPartNumbers={{ jlcpcb: ["C25741"] }}
-      pcbX={-36}
-      pcbY={-13}
-    />
-    <resistor
-      name="R_FB_BOT"
-      resistance="22k"
-      footprint="0402"
-      supplierPartNumbers={{ jlcpcb: ["C25768"] }}
-      pcbX={-36}
-      pcbY={-10}
-    />
-    <resistor
-      name="R_EN_BUCK"
-      resistance="100k"
-      footprint="0402"
-      supplierPartNumbers={{ jlcpcb: ["C25741"] }}
-      pcbX={-34.5}
-      pcbY={-8}
-    />
-		<hole pcbX={-180} pcbY={-56} diameter="2.2mm" />
+		{/* <hole pcbX={-180} pcbY={-56} diameter="2.2mm" />
 		<hole pcbX={115} pcbY={-32} diameter="2.2mm" />
-		<hole pcbX={119} pcbY={26} diameter="2.2mm" />
+		<hole pcbX={119} pcbY={26} diameter="2.2mm" /> */}
 	</board>
 )
 // export default () => (

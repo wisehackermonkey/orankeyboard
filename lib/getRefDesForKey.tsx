@@ -64,6 +64,13 @@ const refDesMap = {
   backslash: "K_BACKSLASH", // "\"
   bracketleft: "K_BRACKET_LEFT",
   bracketright: "K_BRACKET_RIGHT",
+  mute: "KC_AUDIO_MUTE",
+  volumeup: "KC_AUDIO_VOL_UP",
+  volumedown: "KC_AUDIO_VOL_DOWN",
+  screenshot: "K_SCREENSHOT",
+  "⏪": "K_PREVIOUS_TRACK",
+  "⏯️": "K_PLAY_PAUSE",
+  "⏩": "K_NEXT_TRACK",
   a: "K_A",
   b: "K_B",
   c: "K_C",
