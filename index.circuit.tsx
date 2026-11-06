@@ -1,5 +1,6 @@
 import { KeyMatrix } from "lib/KeyMatrix"
 import { TYPE_C_16PIN_2MD_073_ } from "./imports/TYPE_C_16PIN_2MD_073_"
+import { TF_01A } from "./imports/TF_01A"
 import { RP2350AEssentialKiCadReference } from "./RP2350A_Essential_KiCad_Reference.circuit"
 
 const oranboard = [["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","screenshot",{"x":0.25},"mute",{"n":true},"volumeup","volumedown",{"x":0.25},"⏪",{"n":true},"⏯️","⏩"],
@@ -16,18 +17,29 @@ const NUM_COLS = 19
 
 // Pin assignment (RP2350A has GPIO0-29):
 //   rows    -> GPIO0  .. GPIO7
-//   columns -> GPIO8  .. GPIO26
-//   GPIO27-29 (ADC1-3) are left free on the headers.
+//   columns -> GPIO8  .. GPIO25, plus GPIO29
+//   SD card -> GPIO26 (SCK), GPIO27 (MOSI), GPIO28 (MISO)  [SPI1]
 // To target the RP2350B instead, just swap the component and (optionally)
 // spread these over its extra GPIO30-47.
 const rowGpios = Array.from({ length: NUM_ROWS }, (_, i) => i)
-const colGpios = Array.from({ length: NUM_COLS }, (_, i) => NUM_ROWS + i)
+const colGpios = [...Array.from({ length: NUM_COLS - 1 }, (_, i) => NUM_ROWS + i), 29]
 
 // The reference circuit names the chip "U1" (unique on the board) and
 // names GPIO26-29 with their ADC suffix.
 const MCU = ".U1"
 const adcSuffix: Record<number, string> = { 26: "_ADC0", 27: "_ADC1", 28: "_ADC2", 29: "_ADC3" }
 const gpioPin = (n: number) => `${MCU} > .GPIO${n}${adcSuffix[n] ?? ""}`
+
+const BOARD_W = 400
+const BOARD_H = 230
+
+const mcu_x = -(BOARD_W/2)+20+60
+const mcu_y = BOARD_H/2-30
+// SD card: top-left corner, slot  opening toward the top edge.
+// Rotate in 90-degree steps if the TF_01A footprint opens the wrong way.
+const SD_ROT = 180
+const SD_X = -BOARD_W / 2 +60 
+const SD_Y = BOARD_H / 2 - 10
 
 // ---- Power section --------------------------------------------------------
 // Pin names of the imported USB-C part. Adjust if your import labels differ.
@@ -43,13 +55,12 @@ const powerTrace = { thickness: "0.5mm" } as const
 const sigTrace = { thickness: "0.2mm" } as const
 
 const matrixTraceProps = { thickness: "0.15mm" } as const
-const width = 400;
-const height = 230;
+
 export const RP2350Keyboard = () => (
   <board
     title="RP2350A Keyboard"
- 	width={`${width}mm`}
-    height={`${height}mm`}
+    width={`${BOARD_W}mm`}
+    height={`${BOARD_H}mm`}
     layers={2}
     thickness="1.6mm"
     minTraceWidth="0.1mm"
@@ -60,6 +71,7 @@ export const RP2350Keyboard = () => (
     autorouterVersion="beta_pipeline9"
     schAutoLayoutEnabled
     placementDrcChecksDisabled
+    routingDisabled={true} 
   >
     <net name="GND" isGroundNet />
     <net name="VBUS" isPowerNet nominalTraceWidth="0.3mm" />
@@ -68,9 +80,11 @@ export const RP2350Keyboard = () => (
     <autoroutingphase minTraceWidth="0.12mm" />
 
     {/* ---------------- USB-C, power only ---------------- */}
-    <TYPE_C_16PIN_2MD_073_ name="J1" pcbX={-274} pcbY={60} pcbRotation={90} />
-    <resistor name="R23" resistance="5.1kohm" footprint="0402" pcbX={-266} pcbY={66} />
-    <resistor name="R24" resistance="5.1kohm" footprint="0402" pcbX={-266} pcbY={54} />
+    <TYPE_C_16PIN_2MD_073_ 
+    layer="bottom"
+    name="J1" pcbX={-BOARD_W/2+5.5} pcbY={75} pcbRotation={270} />
+    <resistor layer="bottom" name="R23" resistance="5.1kohm" footprint="0402" pcbX={-186} pcbY={69} />
+    <resistor layer="bottom" name="R24" resistance="5.1kohm" footprint="0402" pcbX={-186} pcbY={79} />
     <trace from={`.J1 > .${USBC.vbus}`} to="net.VBUS" {...powerTrace} />
     <trace from={`.J1 > .${USBC.gnd}`} to="net.GND" {...powerTrace} />
     <trace from={`.J1 > .${USBC.shell}`} to="net.GND" {...sigTrace} />
@@ -85,6 +99,7 @@ export const RP2350Keyboard = () => (
       name="U2"
       manufacturerPartNumber="TPS563201DDCR"
       footprint="sot23_6"
+      layer="bottom"
       pinLabels={{
         pin1: "GND",
         pin2: "SW",
@@ -93,16 +108,16 @@ export const RP2350Keyboard = () => (
         pin5: "EN",
         pin6: "VBST",
       }}
-      pcbX={-255}
-      pcbY={60}
+      pcbX={-175}
+      pcbY={75}
     />
-    <capacitor name="C20" capacitance="10uF" footprint="0805" pcbX={-261} pcbY={67} />
-    <capacitor name="C21" capacitance="100nF" footprint="0402" pcbX={-250} pcbY={67} />
-    <inductor name="L2" inductance="2.2uH" footprint="1210" pcbX={-245} pcbY={60} />
-    <capacitor name="C22" capacitance="22uF" footprint="0805" pcbX={-238} pcbY={66} />
-    <resistor name="R20" resistance={R_TOP} footprint="0402" pcbX={-255} pcbY={52} />
-    <resistor name="R21" resistance={R_BOT} footprint="0402" pcbX={-249} pcbY={52} />
-    <resistor name="R22" resistance="100kohm" footprint="0402" pcbX={-261} pcbY={54} />
+    <capacitor layer="bottom" name="C20" capacitance="10uF" footprint="0805" pcbX={-181} pcbY={82} />
+    <capacitor layer="bottom" name="C21" capacitance="100nF" footprint="0402" pcbX={-170} pcbY={82} />
+    <inductor layer="bottom" name="L2" inductance="2.2uH" footprint="1210" pcbX={-165} pcbY={75} />
+    <capacitor layer="bottom" name="C22" capacitance="22uF" footprint="0805" pcbX={-158} pcbY={81} />
+    <resistor layer="bottom" name="R20" resistance={R_TOP} footprint="0402" pcbX={-175} pcbY={69} />
+    <resistor layer="bottom" name="R21" resistance={R_BOT} footprint="0402" pcbX={-155} pcbY={69} />
+    <resistor layer="bottom" name="R22" resistance="100kohm" footprint="0402" pcbX={-181} pcbY={69} />
 
     <trace from=".U2 > .VIN" to="net.VBUS" {...powerTrace} />
     <trace from=".C20 > .pin1" to="net.VBUS" {...powerTrace} />
@@ -121,19 +136,54 @@ export const RP2350Keyboard = () => (
     <trace from=".R21 > .pin1" to=".U2 > .VFB" {...sigTrace} />
     <trace from=".R21 > .pin2" to="net.GND" {...sigTrace} />
 
+    {/* ---------------- microSD (SPI mode) ---------------- */}
+    <TF_01A name="J2" layer="bottom" pcbX={SD_X} pcbY={SD_Y} pcbRotation={SD_ROT} />
+    <capacitor layer="bottom" name="C30" capacitance="10uF" footprint="0805" pcbX={-176} pcbY={105} />
+    <capacitor layer="bottom" name="C31" capacitance="100nF" footprint="0402" pcbX={-170} pcbY={105} />
+    <resistor layer="bottom" name="R30" resistance="10kohm" footprint="0402" pcbX={-170} pcbY={79} />
+    <resistor layer="bottom" name="R31" resistance="10kohm" footprint="0402" pcbX={-172} pcbY={69} />
+    <resistor layer="bottom" name="R32" resistance="10kohm" footprint="0402" pcbX={-168} pcbY={69} />
+    <resistor layer="bottom" name="R33" resistance="10kohm" footprint="0402" pcbX={-164} pcbY={69} />
+
+    <trace from=".J2 > .VDD" to="net.V3V3" {...sigTrace} />
+    <trace from=".C30 > .pin1" to="net.V3V3" {...sigTrace} />
+    <trace from=".C30 > .pin2" to="net.GND" {...sigTrace} />
+    <trace from=".C31 > .pin1" to="net.V3V3" {...sigTrace} />
+    <trace from=".C31 > .pin2" to="net.GND" {...sigTrace} />
+    <trace from=".J2 > .VSS" to="net.GND" {...sigTrace} />
+    <trace from=".J2 > .GND1" to="net.GND" {...sigTrace} />
+    <trace from=".J2 > .GND2" to="net.GND" {...sigTrace} />
+    <trace from=".J2 > .GND3" to="net.GND" {...sigTrace} />
+    <trace from=".J2 > .GND4" to="net.GND" {...sigTrace} />
+    {/* SPI mode: chip-select (DAT3/CS) is tied low, see note in the reply */}
+    <trace from=".J2 > .CDDAT3_CS" to="net.GND" {...sigTrace} />
+    {/* SPI1: SCK=GPIO26, MOSI=GPIO27, MISO=GPIO28 */}
+    <trace from={gpioPin(26)} to=".J2 > .CLK_SCLK" {...matrixTraceProps} />
+    <trace from={gpioPin(27)} to=".J2 > .CMD_DI" {...matrixTraceProps} />
+    <trace from={gpioPin(28)} to=".J2 > .DAT0_D0" {...matrixTraceProps} />
+    {/* Pull-ups on DI, DO, DAT1, DAT2 */}
+    <trace from=".R30 > .pin1" to="net.V3V3" {...sigTrace} />
+    <trace from=".R30 > .pin2" to=".J2 > .CMD_DI" {...sigTrace} />
+    <trace from=".R31 > .pin1" to="net.V3V3" {...sigTrace} />
+    <trace from=".R31 > .pin2" to=".J2 > .DAT0_D0" {...sigTrace} />
+    <trace from=".R32 > .pin1" to="net.V3V3" {...sigTrace} />
+    <trace from=".R32 > .pin2" to=".J2 > .DAT1_RSV" {...sigTrace} />
+    <trace from=".R33 > .pin1" to="net.V3V3" {...sigTrace} />
+    <trace from=".R33 > .pin2" to=".J2 > .DAT2_RSV" {...sigTrace} />
+
     {/* MCU on the left edge, clear of the keyboard */}
     <RP2350AEssentialKiCadReference
       name="MCU_CORE"
-      pcbX={-(width/2)+20}
-      pcbY={height/2-20}
+    	pcbX={mcu_x}
+      pcbY={mcu_y}
       pcbRotation={180}
       noConnectUnusedPins={false}
     />
 
     {/* Keyboard to the right of the MCU */}
     <KeyMatrix
-      pcbX={19}
-      pcbY={0}
+      pcbX={0}
+      pcbY={-30}
       layout={oranboard}
       colToMicroPin={Array.from({ length: NUM_COLS }, (_, i) => `net.COL${i}`)}
       rowToMicroPin={Array.from({ length: NUM_ROWS }, (_, i) => `net.ROW${i}`)}
