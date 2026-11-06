@@ -1,64 +1,151 @@
-import { KeyMatrix } from "lib/KeyMatrix"
+﻿import { KeyMatrix, parseKLELayout } from "./lib/keyboard"
 import { TYPE_C_16PIN_2MD_073_ } from "./imports/TYPE_C_16PIN_2MD_073_"
 import { TF_01A } from "./imports/TF_01A"
-import { RP2350AEssentialKiCadReference } from "./RP2350A_Essential_KiCad_Reference.circuit"
+import { W25Q128JVSIQ } from "./imports/W25Q128JVSIQ"
+import { AP2112K_3_3 } from "./imports/AP2112K_3_3"
+import { SKRPACE010 } from "./imports/SKRPACE010"
+import { RP2350BEssential } from "./RP2350B_Essential.circuit"
+import { writerdeckLayout88 } from "./lib/writerdeckLayout88"
 
-const oranboard = [["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","screenshot",{"x":0.25},"mute",{"n":true},"volumeup","volumedown",{"x":0.25},"⏪",{"n":true},"⏯️","⏩"],
-[{"y":0.25,"w":2},"insert","1","2","3","4","5","6","7","8","9","0","interrobang",{"x":0.25},"7","8","9",{"x":0.25},"\n(","\n)",{"h":2},"delete"],
-[{"w":2},"delete","~","`","{",{"a":5},"}",{"a":4},"<",">","[","]","-","+","underscore",{"x":0.25},"4",{"n":true},"5","6",{"x":0.25},"*","/"],
-[{"w":2},"backspace","!","@","#","$","%","^","&","*","(",")","|",{"x":0.25},"1","2","3",{"x":0.25,"h":2},"+","-",{"h":2},"enter"],
-[{"w":2},"tab","Q","W","E","R","T","Y","U","I","O","P",":",{"x":0.25,"w":2},"0","period",{"x":1.25},"equals"],
-[{"w":2},"shift","A","S","D",{"n":true},"F","G","H",{"n":true},"J","K","L","?",";"],
-[{"w":2,"n":true},"Ctrl","Z","X","C","V","B","N","M","comma","","slash","backslash",{"x":0.25,"h":2},"arrowleft","arrowup",{"h":2},"arrowright",{"x":0.25,"h":2},"start",{"a":5},"scrollup",{"a":4,"h":2},"end"],
-["Esc","Win","Alt",{"w":6.25},"space","'","\"",{"w":1.75},"enter",{"x":1.25,"n":true},"arrowdown",{"x":2.25,"a":5,"n":true},"scrolldown"]]
+/**
+ * WRITERDECK â€” a single-board writing deck
+ * ========================================
+ *
+ * One 400 x 230 mm, 2-layer board that is the whole device:
+ *
+ *   centre/top   e-paper panel header (SPI) and the electronics bay
+ *   centre/bottom 88-key keyboard (hot-swap sockets, per-key diode)
+ *
+ * Blocks
+ * ------
+ *   power      USB-C (#1, power only) -> Schottky OR -> AP2112K 3.3 V LDO
+ *              USB-C (#2, data)         carries the RP2350 USB pair
+ *   mcu        RP2350B QFN-80 + 1.1 V core buck, 12 MHz crystal, decoupling
+ *   flash      W25Q128 128 Mbit QSPI boot flash
+ *   storage    microSD socket, SPI mode
+ *   display    8-pin 2.54 mm header for a 3.3 V SPI e-paper module
+ *   keyboard   88 keys, 6 rows x 20 columns, COL2ROW diodes
+ *
+ * Physical layout (board coords are mm, origin at the board centre)
+ * ----------------------------------------------------------------
+ *   y = +115  ......... top edge .........
+ *   y = +107..30   e-paper panel outline (mechanical), header at y = 24
+ *   y = +85..65    MCU bay (x = 108..129), flash at x = 142
+ *   y = +12..-107  keyboard deck: 18.25u x 6u = 352 x 114 mm
+ *   y = -115  ........ bottom edge ........
+ */
 
-const NUM_ROWS = 8
-const NUM_COLS = 19
-
-// Pin assignment (RP2350A has GPIO0-29):
-//   rows    -> GPIO0  .. GPIO7
-//   columns -> GPIO8  .. GPIO25, plus GPIO29
-//   SD card -> GPIO26 (SCK), GPIO27 (MOSI), GPIO28 (MISO)  [SPI1]
-// To target the RP2350B instead, just swap the component and (optionally)
-// spread these over its extra GPIO30-47.
-const rowGpios = Array.from({ length: NUM_ROWS }, (_, i) => i)
-const colGpios = [...Array.from({ length: NUM_COLS - 1 }, (_, i) => NUM_ROWS + i), 29]
-
-// The reference circuit names the chip "U1" (unique on the board) and
-// names GPIO26-29 with their ADC suffix.
-const MCU = ".U1"
-const adcSuffix: Record<number, string> = { 26: "_ADC0", 27: "_ADC1", 28: "_ADC2", 29: "_ADC3" }
-const gpioPin = (n: number) => `${MCU} > .GPIO${n}${adcSuffix[n] ?? ""}`
-
+// ---------------------------------------------------------------------------
+// mechanical
+// ---------------------------------------------------------------------------
 const BOARD_W = 400
 const BOARD_H = 230
+const MOUNT_HOLE_DIA = 3.2
+const MOUNT_INSET = 8
 
-const mcu_x = -(BOARD_W/2)+20+60
-const mcu_y = BOARD_H/2-30
-// SD card: top-left corner, slot  opening toward the top edge.
-// Rotate in 90-degree steps if the TF_01A footprint opens the wrong way.
-const SD_ROT = 180
-const SD_X = -BOARD_W / 2 +60 
-const SD_Y = BOARD_H / 2 - 10
+// ---------------------------------------------------------------------------
+// keyboard matrix
+// ---------------------------------------------------------------------------
+const LAYOUT = writerdeckLayout88
+const KEYS = parseKLELayout(LAYOUT)
 
-// ---- Power section --------------------------------------------------------
-// Pin names of the imported USB-C part. Adjust if your import labels differ.
-const USBC = { vbus: "VBUS", gnd: "GND", cc1: "CC1", cc2: "CC2", shell: "SHELL" } as const
+/** Deck is 6 rows x 20 columns; both numbers come from the layout itself. */
+const NUM_ROWS = Math.max(...KEYS.map((k) => k.row)) + 1
+const NUM_COLS = Math.max(...KEYS.map((k) => k.col)) + 1
 
-// Adjustable buck (TPS563201, 0.768 V feedback reference):
-//   Vout = 0.768 * (1 + R_TOP / R_BOT)   ->  33k / 10k = 3.30 V
-// Change R_TOP (or R_BOT) to change the output voltage.
-const R_TOP = "33kohm"
-const R_BOT = "10kohm"
+// A matrix needs every key on a unique (row, column) intersection - otherwise
+// two keys are indistinguishable when scanned. Fail the build loudly instead of
+// shipping a board with a dead key.
+{
+  const seen = new Set<string>()
+  for (const key of KEYS) {
+    const id = `${key.row},${key.col}`
+    if (seen.has(id)) {
+      throw new Error(
+        `Writerdeck matrix collision: ${key.name} and another key both sit on row ${key.row} / column ${key.col}. ` +
+          `Adjust the KLE layout in lib/writerdeckLayout88.ts (see the "Grid alignment" note there).`,
+      )
+    }
+    seen.add(id)
+  }
+}
 
+/**
+ * Deck position on the board.
+ *
+ * `KeyMatrix` centres the deck on the midpoint of its outermost key *centres*,
+ * which is not the midpoint of the deck outline, so the group origin ends up
+ * offset by half a key unit. The offsets below are calibrated against the
+ * rendered board (build output, measurement): they put the 352.4 x 114.3 mm
+ * deck outline dead centre in x and leave 9 mm below the bottom row's diodes.
+ */
+const KEY_X = 9.5
+const KEY_Y = -35
+
+// ---------------------------------------------------------------------------
+// GPIO map â€” the single source of truth for what is wired where
+// ---------------------------------------------------------------------------
+const GPIO = {
+  /** row drives, scanned low one at a time */
+  rows: Array.from({ length: NUM_ROWS }, (_, i) => i), // GPIO0..GPIO5
+  /** column reads, pull-ups enabled internally */
+  cols: Array.from({ length: NUM_COLS }, (_, i) => NUM_ROWS + i), // GPIO6..GPIO25
+  // microSD, SPI0
+  sdSck: 26,
+  sdMosi: 27,
+  sdMiso: 28,
+  sdCs: 29,
+  sdCd: 30,
+  // e-paper, SPI1
+  einkSck: 31,
+  einkMosi: 32,
+  einkCs: 33,
+  einkDc: 34,
+  einkRst: 35,
+  einkBusy: 36,
+} as const
+
+/** RP2350B pins GPIO40-47 are ADC channels and carry an extra label. */
+const adcSuffix: Record<number, string> = {
+  40: "_ADC0",
+  41: "_ADC1",
+  42: "_ADC2",
+  43: "_ADC3",
+  44: "_ADC4",
+  45: "_ADC5",
+  46: "_ADC6",
+  47: "_ADC7",
+}
+const gpio = (n: number) => `GPIO${n}${adcSuffix[n] ?? ""}`
+
+/** Every GPIO the deck does not use â€” keeps the netlist clean. */
+const UNUSED_GPIO = [37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47].map(gpio)
+
+// ---------------------------------------------------------------------------
+// trace styles
+// ---------------------------------------------------------------------------
 const powerTrace = { thickness: "0.5mm" } as const
 const sigTrace = { thickness: "0.2mm" } as const
+const matrixTrace = { thickness: "0.15mm" } as const
 
-const matrixTraceProps = { thickness: "0.15mm" } as const
+// ---------------------------------------------------------------------------
+// positions
+// ---------------------------------------------------------------------------
+const POS = {
+  usbPower: { x: -192, y: 82, rot: 270 },
+  usbData: { x: 192, y: 82, rot: 90 },
+  ldo: { x: -160, y: 84 },
+  sd: { x: -186, y: 55, rot: 270 },
+  mcu: { x: 120, y: 74 },
+  flash: { x: 142, y: 90 },
+  display: { x: 0, y: 24 },
+  run: { x: 168, y: 100 },
+  bootsel: { x: 178, y: 100 },
+} as const
 
-export const RP2350Keyboard = () => (
+export const Writerdeck = () => (
   <board
-    title="RP2350A Keyboard"
+    title="Writerdeck"
     width={`${BOARD_W}mm`}
     height={`${BOARD_H}mm`}
     layers={2}
@@ -66,149 +153,548 @@ export const RP2350Keyboard = () => (
     minTraceWidth="0.1mm"
     defaultTraceWidth="0.15mm"
     minViaHoleDiameter="0.3mm"
-    minViaHoleEdgeToViaHoleEdgeClearance="0.25mm"
     minViaPadDiameter="0.6mm"
-    autorouterVersion="beta_pipeline9"
+    minViaHoleEdgeToViaHoleEdgeClearance="0.25mm"
+    autorouterVersion="beta_pipeline1"
     schAutoLayoutEnabled
-    placementDrcChecksDisabled
-    // routingDisabled={false} 
   >
+    {/* ------------------------------------------------------------------ */}
+    {/* rails                                                              */}
+    {/* ------------------------------------------------------------------ */}
     <net name="GND" isGroundNet />
-    <net name="VBUS" isPowerNet nominalTraceWidth="0.3mm" />
-    <net name="V3V3" isPowerNet />
+    <net name="VBUS_A" isPowerNet nominalTraceWidth="0.5mm" />
+    <net name="VBUS_B" isPowerNet nominalTraceWidth="0.5mm" />
+    <net name="VBUS" isPowerNet nominalTraceWidth="0.5mm" />
+    <net name="V3V3" isPowerNet nominalTraceWidth="0.4mm" />
+    <net name="USB_DP_OUT" />
+    <net name="USB_DM_OUT" />
+    <net name="QSPI_SS" />
+    <net name="SD_SCK" />
+    <net name="SD_MOSI" />
+    <net name="SD_MISO" />
+    <net name="SD_CS" />
+    <net name="SD_CD" />
+    <net name="EINK_SCK" />
+    <net name="EINK_MOSI" />
+    <net name="EINK_CS" />
+    <net name="EINK_DC" />
+    <net name="EINK_RST" />
+    <net name="EINK_BUSY" />
+    {Array.from({ length: NUM_ROWS }, (_, r) => (
+      <net key={`ROW${r}`} name={`ROW${r}`} />
+    ))}
+    {Array.from({ length: NUM_COLS }, (_, c) => (
+      <net key={`COL${c}`} name={`COL${c}`} />
+    ))}
 
-    <autoroutingphase minTraceWidth="0.12mm" />
+    <schematicsection name="Power" displayName="Power" />
+    <schematicsection name="MCU" displayName="RP2350B core" />
+    <schematicsection name="Flash" displayName="QSPI flash" />
+    <schematicsection name="Storage" displayName="microSD" />
+    <schematicsection name="Display" displayName="e-paper" />
+    <schematicsection name="System" displayName="Run / boot" />
 
-    {/* ---------------- USB-C, power only ---------------- */}
-    <TYPE_C_16PIN_2MD_073_ 
-    layer="bottom"
-    name="J1" pcbX={-BOARD_W/2+5.5} pcbY={75} pcbRotation={270} />
-    <resistor layer="bottom" name="R23" resistance="5.1kohm" footprint="0402" pcbX={-157.83} pcbY={97.6} />
-    <resistor layer="bottom" name="R24" resistance="5.1kohm" footprint="0402" pcbX={-184.23} pcbY={90.8} />
-    <trace from={`.J1 > .${USBC.vbus}`} to="net.VBUS" {...powerTrace} />
-    <trace from={`.J1 > .${USBC.gnd}`} to="net.GND" {...powerTrace} />
-    <trace from={`.J1 > .${USBC.shell}`} to="net.GND" {...sigTrace} />
-    {/* 5.1k pull-downs on CC1/CC2 make the board a sink that requests 5 V */}
-    <trace from={`.J1 > .${USBC.cc1}`} to=".R23 > .pin1" {...sigTrace} />
-    <trace from=".R23 > .pin2" to="net.GND" {...sigTrace} />
-    <trace from={`.J1 > .${USBC.cc2}`} to=".R24 > .pin1" {...sigTrace} />
-    <trace from=".R24 > .pin2" to="net.GND" {...sigTrace} />
-
-    {/* ---------------- Adjustable buck: VBUS -> V3V3 ---------------- */}
-    <chip
-      name="U2"
-      manufacturerPartNumber="TPS563201DDCR"
-      footprint="sot23_6"
-      layer="bottom"
-      pinLabels={{
-        pin1: "GND",
-        pin2: "SW",
-        pin3: "VIN",
-        pin4: "VFB",
-        pin5: "EN",
-        pin6: "VBST",
-      }}
-      pcbX={-175.53}
-      pcbY={82.9}
-    />
-    <capacitor layer="bottom" name="C20" capacitance="10uF" footprint="0805" pcbX={-184.23} pcbY={105.4} />
-    <capacitor layer="bottom" name="C21" capacitance="100nF" footprint="0402" pcbX={-175.53} pcbY={105.4} />
-    <inductor layer="bottom" name="L2" inductance="2.2uH" footprint="1210" pcbX={-157.83} pcbY={105.4} />
-    <capacitor layer="bottom" name="C22" capacitance="22uF" footprint="0805" pcbX={-166.83} pcbY={105.4} />
-    <resistor layer="bottom" name="R20" resistance={R_TOP} footprint="0402" pcbX={-184.23} pcbY={97.6} />
-    <resistor layer="bottom" name="R21" resistance={R_BOT} footprint="0402" pcbX={-175.53} pcbY={97.6} />
-    <resistor layer="bottom" name="R22" resistance="100kohm" footprint="0402" pcbX={-166.83} pcbY={97.6} />
-
-    <trace from=".U2 > .VIN" to="net.VBUS" {...powerTrace} />
-    <trace from=".C20 > .pin1" to="net.VBUS" {...powerTrace} />
-    <trace from=".C20 > .pin2" to="net.GND" {...powerTrace} />
-    <trace from=".U2 > .GND" to="net.GND" {...powerTrace} />
-    <trace from=".R22 > .pin1" to="net.VBUS" {...sigTrace} />
-    <trace from=".R22 > .pin2" to=".U2 > .EN" {...sigTrace} />
-    <trace from=".U2 > .VBST" to=".C21 > .pin1" {...sigTrace} />
-    <trace from=".C21 > .pin2" to=".U2 > .SW" {...sigTrace} />
-    <trace from=".U2 > .SW" to=".L2 > .pin1" {...powerTrace} />
-    <trace from=".L2 > .pin2" to="net.V3V3" {...powerTrace} />
-    <trace from=".C22 > .pin1" to="net.V3V3" {...powerTrace} />
-    <trace from=".C22 > .pin2" to="net.GND" {...powerTrace} />
-    <trace from=".R20 > .pin1" to="net.V3V3" {...sigTrace} />
-    <trace from=".R20 > .pin2" to=".U2 > .VFB" {...sigTrace} />
-    <trace from=".R21 > .pin1" to=".U2 > .VFB" {...sigTrace} />
-    <trace from=".R21 > .pin2" to="net.GND" {...sigTrace} />
-
-    {/* ---------------- microSD (SPI mode) ---------------- */}
-    <TF_01A name="J2" layer="bottom" pcbX={SD_X} pcbY={SD_Y} pcbRotation={SD_ROT} />
-    <capacitor layer="bottom" name="C30" capacitance="10uF" footprint="0805" pcbX={-143} pcbY={94} />
-    <capacitor layer="bottom" name="C31" capacitance="100nF" footprint="0402" pcbX={-138} pcbY={94} />
-    <resistor layer="bottom" name="R30" resistance="10kohm" footprint="0402" pcbX={-175.53} pcbY={90.8} />
-    <resistor layer="bottom" name="R31" resistance="10kohm" footprint="0402" pcbX={-166.83} pcbY={90.8} />
-    <resistor layer="bottom" name="R32" resistance="10kohm" footprint="0402" pcbX={-157.83} pcbY={90.8} />
-    <resistor layer="bottom" name="R33" resistance="10kohm" footprint="0402" pcbX={-184.23} pcbY={82.9} />
-
-    <trace from=".J2 > .VDD" to="net.V3V3" {...sigTrace} />
-    <trace from=".C30 > .pin1" to="net.V3V3" {...sigTrace} />
-    <trace from=".C30 > .pin2" to="net.GND" {...sigTrace} />
-    <trace from=".C31 > .pin1" to="net.V3V3" {...sigTrace} />
-    <trace from=".C31 > .pin2" to="net.GND" {...sigTrace} />
-    <trace from=".J2 > .VSS" to="net.GND" {...sigTrace} />
-    <trace from=".J2 > .GND1" to="net.GND" {...sigTrace} />
-    <trace from=".J2 > .GND2" to="net.GND" {...sigTrace} />
-    <trace from=".J2 > .GND3" to="net.GND" {...sigTrace} />
-    <trace from=".J2 > .GND4" to="net.GND" {...sigTrace} />
-    {/* SPI mode: chip-select (DAT3/CS) is tied low, see note in the reply */}
-    <trace from=".J2 > .CDDAT3_CS" to="net.GND" {...sigTrace} />
-    {/* SPI1: SCK=GPIO26, MOSI=GPIO27, MISO=GPIO28 */}
-    <trace from={gpioPin(26)} to=".J2 > .CLK_SCLK" {...matrixTraceProps} />
-    <trace from={gpioPin(27)} to=".J2 > .CMD_DI" {...matrixTraceProps} />
-    <trace from={gpioPin(28)} to=".J2 > .DAT0_D0" {...matrixTraceProps} />
-    {/* Pull-ups on DI, DO, DAT1, DAT2 */}
-    <trace from=".R30 > .pin1" to="net.V3V3" {...sigTrace} />
-    <trace from=".R30 > .pin2" to=".J2 > .CMD_DI" {...sigTrace} />
-    <trace from=".R31 > .pin1" to="net.V3V3" {...sigTrace} />
-    <trace from=".R31 > .pin2" to=".J2 > .DAT0_D0" {...sigTrace} />
-    <trace from=".R32 > .pin1" to="net.V3V3" {...sigTrace} />
-    <trace from=".R32 > .pin2" to=".J2 > .DAT1_RSV" {...sigTrace} />
-    <trace from=".R33 > .pin1" to="net.V3V3" {...sigTrace} />
-    <trace from=".R33 > .pin2" to=".J2 > .DAT2_RSV" {...sigTrace} />
-
-    {/* MCU on the left edge, clear of the keyboard */}
-    <RP2350AEssentialKiCadReference
-      name="MCU_CORE"
-    	pcbX={mcu_x}
-      pcbY={mcu_y}
-      pcbRotation={180}
-      noConnectUnusedPins={false}
-    />
-
-    {/* Keyboard to the right of the MCU */}
-    <KeyMatrix
-      pcbX={0}
-      pcbY={0}
-      layout={oranboard}
-      colToMicroPin={Array.from({ length: NUM_COLS }, (_, i) => `net.COL${i}`)}
-      rowToMicroPin={Array.from({ length: NUM_ROWS }, (_, i) => `net.ROW${i}`)}
-    />
-
-    {/* Rows -> MCU */}
-    {rowGpios.map((gpio, r) => (
-      <trace
-        key={`row${r}`}
-        from={gpioPin(gpio)}
-        to={`net.ROW${r}`}
-        {...matrixTraceProps}
+    {/* ------------------------------------------------------------------ */}
+    {/* mechanical                                                         */}
+    {/* ------------------------------------------------------------------ */}
+    {[
+      [-BOARD_W / 2 + MOUNT_INSET, BOARD_H / 2 - MOUNT_INSET],
+      [BOARD_W / 2 - MOUNT_INSET, BOARD_H / 2 - MOUNT_INSET],
+      [-BOARD_W / 2 + MOUNT_INSET, -BOARD_H / 2 + MOUNT_INSET],
+      [BOARD_W / 2 - MOUNT_INSET, -BOARD_H / 2 + MOUNT_INSET],
+    ].map(([x, y], i) => (
+      <hole
+        key={`MH${i + 1}`}
+        name={`MH${i + 1}`}
+        diameter={`${MOUNT_HOLE_DIA}mm`}
+        pcbX={x}
+        pcbY={y}
       />
     ))}
 
-    {/* Columns -> MCU */}
-    {colGpios.map((gpio, c) => (
+    {/* ================================================================== */}
+    {/* POWER                                                              */}
+    {/* ================================================================== */}
+    {/* USB-C #1 â€” power only. Both CC pins get their own 5.1 k pull-down,
+        which is what tells a USB-C charger to supply 5 V. */}
+    <TYPE_C_16PIN_2MD_073_
+      name="J_USB"
+      layer="bottom"
+      pcbX={POS.usbPower.x}
+      pcbY={POS.usbPower.y}
+      pcbRotation={POS.usbPower.rot}
+      schSectionName="Power"
+    />
+    <trace name="J_USB_VBUS1" from=".J_USB > .VBUS1" to="net.VBUS_A" {...powerTrace} />
+    <trace name="J_USB_VBUS2" from=".J_USB > .VBUS2" to="net.VBUS_A" {...powerTrace} />
+    <trace name="J_USB_GND1" from=".J_USB > .GND1" to="net.GND" {...powerTrace} />
+    <trace name="J_USB_GND2" from=".J_USB > .GND2" to="net.GND" {...powerTrace} />
+    <trace name="J_USB_EH1" from=".J_USB > .EH1" to="net.GND" />
+    <trace name="J_USB_EH2" from=".J_USB > .EH2" to="net.GND" />
+
+    <resistor
+      name="R5"
+      layer="bottom"
+      resistance="5.1kohm"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C25905"] }}
+      pcbX={-186}
+      pcbY={96}
+      schSectionName="Power"
+    />
+    <resistor
+      name="R6"
+      layer="bottom"
+      resistance="5.1kohm"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C25905"] }}
+      pcbX={-181}
+      pcbY={96}
+      schSectionName="Power"
+    />
+    <trace name="J_USB_CC1" from=".J_USB > .CC1" to=".R5 > .pin1" />
+    <trace name="R5_GND" from=".R5 > .pin2" to="net.GND" />
+    <trace name="J_USB_CC2" from=".J_USB > .CC2" to=".R6 > .pin1" />
+    <trace name="R6_GND" from=".R6 > .pin2" to="net.GND" />
+
+    {/* USB-C #2 â€” data. Same CC sink resistors plus the USB 2.0 pair. */}
+    <TYPE_C_16PIN_2MD_073_
+      name="J_USB_DATA"
+      layer="bottom"
+      pcbX={POS.usbData.x}
+      pcbY={POS.usbData.y}
+      pcbRotation={POS.usbData.rot}
+      schSectionName="Power"
+    />
+    <trace name="J_USB_DATA_VBUS1" from=".J_USB_DATA > .VBUS1" to="net.VBUS_B" {...powerTrace} />
+    <trace name="J_USB_DATA_VBUS2" from=".J_USB_DATA > .VBUS2" to="net.VBUS_B" {...powerTrace} />
+    <trace name="J_USB_DATA_GND1" from=".J_USB_DATA > .GND1" to="net.GND" {...powerTrace} />
+    <trace name="J_USB_DATA_GND2" from=".J_USB_DATA > .GND2" to="net.GND" {...powerTrace} />
+    <trace name="J_USB_DATA_EH1" from=".J_USB_DATA > .EH1" to="net.GND" />
+    <trace name="J_USB_DATA_EH2" from=".J_USB_DATA > .EH2" to="net.GND" />
+    <resistor
+      name="R7"
+      layer="bottom"
+      resistance="5.1kohm"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C25905"] }}
+      pcbX={183}
+      pcbY={96}
+      schSectionName="Power"
+    />
+    <resistor
+      name="R8"
+      layer="bottom"
+      resistance="5.1kohm"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C25905"] }}
+      pcbX={188}
+      pcbY={96}
+      schSectionName="Power"
+    />
+    <trace name="J_USB_DATA_CC1" from=".J_USB_DATA > .CC1" to=".R7 > .pin1" />
+    <trace name="R7_GND" from=".R7 > .pin2" to="net.GND" />
+    <trace name="J_USB_DATA_CC2" from=".J_USB_DATA > .CC2" to=".R8 > .pin1" />
+    <trace name="R8_GND" from=".R8 > .pin2" to="net.GND" />
+    {/* D+/D- are duplicated on a USB-C receptacle (both orientations) */}
+    <trace name="J_USB_DATA_DP1" from=".J_USB_DATA > .Dp1" to="net.USB_DP_OUT" {...sigTrace} />
+    <trace name="J_USB_DATA_DP2" from=".J_USB_DATA > .Dp2" to="net.USB_DP_OUT" {...sigTrace} />
+    <trace name="J_USB_DATA_DN1" from=".J_USB_DATA > .Dn1" to="net.USB_DM_OUT" {...sigTrace} />
+    <trace name="J_USB_DATA_DN2" from=".J_USB_DATA > .Dn2" to="net.USB_DM_OUT" {...sigTrace} />
+
+    {/* Two sockets, one 5 V rail: Schottky-OR the two VBUS inputs so the deck
+        can be powered from either port (or both) without back-feeding. */}
+    <diode
+      name="D1"
+      layer="bottom"
+      footprint="sod323"
+      supplierPartNumbers={{ jlcpcb: ["C8492"] }}
+      manufacturerPartNumber="B5819W"
+      pcbX={-176}
+      pcbY={92}
+      schSectionName="Power"
+    />
+    <diode
+      name="D2"
+      layer="bottom"
+      footprint="sod323"
+      supplierPartNumbers={{ jlcpcb: ["C8492"] }}
+      manufacturerPartNumber="B5819W"
+      pcbX={176}
+      pcbY={92}
+      schSectionName="Power"
+    />
+    <trace name="D1_ANODE" from=".D1 > .anode" to="net.VBUS_A" {...powerTrace} />
+    <trace name="D1_CATHODE" from=".D1 > .cathode" to="net.VBUS" {...powerTrace} />
+    <trace name="D2_ANODE" from=".D2 > .anode" to="net.VBUS_B" {...powerTrace} />
+    <trace name="D2_CATHODE" from=".D2 > .cathode" to="net.VBUS" {...powerTrace} />
+
+    {/* bulk input capacitor on the ORed rail */}
+    <capacitor
+      name="C19"
+      layer="bottom"
+      capacitance="10uF"
+      footprint="0805"
+      supplierPartNumbers={{ jlcpcb: ["C15850"] }}
+      maxVoltageRating="10V"
+      pcbX={-176}
+      pcbY={86}
+      schSectionName="Power"
+      maxDecouplingTraceLength={15}
+    />
+    <trace name="C19_VBUS" from=".C19 > .pin1" to="net.VBUS" {...powerTrace} />
+    <trace name="C19_GND" from=".C19 > .pin2" to="net.GND" {...powerTrace} />
+
+    {/* 3.3 V regulator */}
+    <AP2112K_3_3
+      name="U_3V3"
+      layer="bottom"
+      pcbX={POS.ldo.x}
+      pcbY={POS.ldo.y}
+      schSectionName="Power"
+    />
+    <trace name="U_3V3_VIN" from=".U_3V3 > .VIN" to="net.VBUS" {...powerTrace} />
+    <trace name="U_3V3_EN" from=".U_3V3 > .EN" to="net.VBUS" />
+    <trace name="U_3V3_GND" from=".U_3V3 > .GND" to="net.GND" {...powerTrace} />
+    <trace name="U_3V3_VOUT" from=".U_3V3 > .VOUT" to="net.V3V3" {...powerTrace} />
+    <capacitor
+      name="C20"
+      layer="bottom"
+      capacitance="4.7uF"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C82453"] }}
+      maxVoltageRating="10V"
+      pcbX={-166}
+      pcbY={90}
+      schSectionName="Power"
+      maxDecouplingTraceLength={15}
+    />
+    <trace name="C20_VBUS" from=".C20 > .pin1" to="net.VBUS" />
+    <trace name="C20_GND" from=".C20 > .pin2" to="net.GND" />
+    <capacitor
+      name="C21"
+      layer="bottom"
+      capacitance="4.7uF"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C82453"] }}
+      maxVoltageRating="10V"
+      pcbX={-154}
+      pcbY={90}
+      schSectionName="Power"
+      maxDecouplingTraceLength={15}
+    />
+    <trace name="C21_V3V3" from=".C21 > .pin1" to="net.V3V3" />
+    <trace name="C21_GND" from=".C21 > .pin2" to="net.GND" />
+    <capacitor
+      name="C22"
+      layer="bottom"
+      capacitance="10uF"
+      footprint="0805"
+      supplierPartNumbers={{ jlcpcb: ["C15850"] }}
+      maxVoltageRating="10V"
+      pcbX={-147}
+      pcbY={84}
+      schSectionName="Power"
+      maxDecouplingTraceLength={15}
+    />
+    <trace name="C22_V3V3" from=".C22 > .pin1" to="net.V3V3" />
+    <trace name="C22_GND" from=".C22 > .pin2" to="net.GND" />
+
+    {/* power LED â€” 3.3 V rail present */}
+    <resistor
+      name="R9"
+      layer="bottom"
+      resistance="1kohm"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C106235"] }}
+      pcbX={-160}
+      pcbY={76}
+      schSectionName="Power"
+    />
+    <led
+      name="D_PWR"
+      layer="bottom"
+      color="red"
+      footprint="0603"
+      supplierPartNumbers={{ jlcpcb: ["C965799"] }}
+      manufacturerPartNumber="XL-1608SURC-06"
+      pcbX={-166}
+      pcbY={76}
+      schSectionName="Power"
+    />
+    <trace name="R9_V3V3" from=".R9 > .pin1" to="net.V3V3" />
+    <trace name="R9_LED" from=".R9 > .pin2" to=".D_PWR > .anode" />
+    <trace name="D_PWR_GND" from=".D_PWR > .cathode" to="net.GND" />
+
+    {/* ================================================================== */}
+    {/* MICROCONTROLLER                                                    */}
+    {/* ================================================================== */}
+    <RP2350BEssential
+      name="MCU_CORE"
+      pcbX={POS.mcu.x}
+      pcbY={POS.mcu.y}
+      noConnect={[...UNUSED_GPIO, "SWCLK", "SWDIO"]}
+    />
+
+    {/* ================================================================== */}
+    {/* QSPI BOOT FLASH                                                    */}
+    {/* ================================================================== */}
+    <W25Q128JVSIQ
+      name="U2"
+      layer="bottom"
+      pcbX={POS.flash.x}
+      pcbY={POS.flash.y}
+      schSectionName="Flash"
+    />
+    <trace name="QSPI_SD0_FLASH" from=".U1 > .QSPI_SD0" to=".U2 > .DI" {...sigTrace} />
+    <trace name="QSPI_SD1_FLASH" from=".U1 > .QSPI_SD1" to=".U2 > .DO" {...sigTrace} />
+    <trace name="QSPI_SD2_FLASH" from=".U1 > .QSPI_SD2" to=".U2 > .WP" {...sigTrace} />
+    <trace name="QSPI_SD3_FLASH" from=".U1 > .QSPI_SD3" to=".U2 > .HOLD" {...sigTrace} />
+    <trace name="QSPI_SCLK_FLASH" from=".U1 > .QSPI_SCLK" to=".U2 > .CLK" {...sigTrace} />
+    <trace name="QSPI_SS_FLASH" from=".U1 > .QSPI_SS" to="net.QSPI_SS" {...sigTrace} />
+    <trace name="QSPI_SS_FLASH_CS" from="net.QSPI_SS" to=".U2 > .CS" {...sigTrace} />
+    <trace name="U2_VCC" from=".U2 > .VCC" to="net.V3V3" />
+    <trace name="U2_GND" from=".U2 > .GND" to="net.GND" />
+    <capacitor
+      name="C23"
+      layer="bottom"
+      capacitance="100nF"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+      pcbX={135}
+      pcbY={92}
+      schSectionName="Flash"
+      maxDecouplingTraceLength={15}
+    />
+    <trace name="C23_V3V3" from=".C23 > .pin1" to="net.V3V3" />
+    <trace name="C23_GND" from=".C23 > .pin2" to="net.GND" />
+    {/* QSPI_SS is also the BOOTSEL strap: a pull-up keeps the flash deselected. */}
+    <resistor
+      name="R11"
+      layer="bottom"
+      resistance="10kohm"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C25744"] }}
+      pcbX={150}
+      pcbY={88}
+      schSectionName="Flash"
+    />
+    <trace name="R11_V3V3" from=".R11 > .pin1" to="net.V3V3" />
+    <trace name="R11_CS" from=".R11 > .pin2" to="net.QSPI_SS" />
+
+    {/* ================================================================== */}
+    {/* MICROSD (SPI mode)                                                 */}
+    {/* ================================================================== */}
+    <TF_01A
+      name="J_SD"
+      layer="bottom"
+      pcbX={POS.sd.x}
+      pcbY={POS.sd.y}
+      pcbRotation={POS.sd.rot}
+      schSectionName="Storage"
+    />
+    <trace name="SD_VDD" from=".J_SD > .VDD" to="net.V3V3" />
+    <trace name="SD_VSS" from=".J_SD > .VSS" to="net.GND" />
+    <trace name="SD_GND1" from=".J_SD > .GND1" to="net.GND" />
+    <trace name="SD_GND2" from=".J_SD > .GND2" to="net.GND" />
+    <trace name="SD_GND3" from=".J_SD > .GND3" to="net.GND" />
+    <trace name="SD_GND4" from=".J_SD > .GND4" to="net.GND" />
+    {/* SPI mode: DAT3 acts as chip select, CMD as MOSI, DAT0 as MISO */}
+    <trace name="J_SD_CS" from=".J_SD > .CDDAT3_CS" to="net.SD_CS" {...sigTrace} />
+    <trace name="J_SD_SCK" from=".J_SD > .CLK_SCLK" to="net.SD_SCK" {...sigTrace} />
+    <trace name="J_SD_MOSI" from=".J_SD > .CMD_DI" to="net.SD_MOSI" {...sigTrace} />
+    <trace name="J_SD_MISO" from=".J_SD > .DAT0_D0" to="net.SD_MISO" {...sigTrace} />
+    <trace name="J_SD_CD" from=".J_SD > .CD" to="net.SD_CD" {...sigTrace} />
+    <capacitor
+      name="C24"
+      layer="bottom"
+      capacitance="10uF"
+      footprint="0805"
+      supplierPartNumbers={{ jlcpcb: ["C15850"] }}
+      pcbX={-174}
+      pcbY={58}
+      schSectionName="Storage"
+      maxDecouplingTraceLength={15}
+    />
+    <trace name="C24_V3V3" from=".C24 > .pin1" to="net.V3V3" />
+    <trace name="C24_GND" from=".C24 > .pin2" to="net.GND" />
+    <capacitor
+      name="C25"
+      layer="bottom"
+      capacitance="100nF"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+      pcbX={-170}
+      pcbY={58}
+      schSectionName="Storage"
+      maxDecouplingTraceLength={15}
+    />
+    <trace name="C25_V3V3" from=".C25 > .pin1" to="net.V3V3" />
+    <trace name="C25_GND" from=".C25 > .pin2" to="net.GND" />
+    {/* pull-ups: CS stays deasserted while the MCU pin is an input at reset,
+        and DI/DO/CD have defined idle levels */}
+    {[
+      { name: "R13", x: -174, net: "SD_CS", signal: "SD_CS_PU" },
+      { name: "R14", x: -170, net: "SD_MOSI", signal: "SD_MOSI_PU" },
+      { name: "R15", x: -166, net: "SD_MISO", signal: "SD_MISO_PU" },
+      { name: "R16", x: -162, net: "SD_CD", signal: "SD_CD_PU" },
+    ].map((r) => (
+      <resistor
+        key={r.name}
+        name={r.name}
+        layer="bottom"
+        resistance="10kohm"
+        footprint="0402"
+        supplierPartNumbers={{ jlcpcb: ["C25744"] }}
+        pcbX={r.x}
+        pcbY={70}
+        schSectionName="Storage"
+      />
+    ))}
+    {[
+      ["R13", "SD_CS"],
+      ["R14", "SD_MOSI"],
+      ["R15", "SD_MISO"],
+      ["R16", "SD_CD"],
+    ].map(([ref, net]) => (
+      <trace key={`${ref}_pu`} name={`${ref}_PU`} from={`.${ref} > .pin1`} to="net.V3V3" />
+    ))}
+    {[
+      ["R13", "SD_CS"],
+      ["R14", "SD_MOSI"],
+      ["R15", "SD_MISO"],
+      ["R16", "SD_CD"],
+    ].map(([ref, net]) => (
+      <trace key={`${ref}_sig`} name={`${ref}_SIG`} from={`.${ref} > .pin2`} to={`net.${net}`} />
+    ))}
+
+    {/* ================================================================== */}
+    {/* E-PAPER DISPLAY                                                    */}
+    {/* ================================================================== */}
+    {/* 8-pin 2.54 mm header for a 3.3 V SPI e-paper module (the modules
+        sold with a 3.3 V / 5 V level-selector jumper work fine on 3.3 V). */}
+    <pinheader
+      name="J_DISP"      pinCount={8}
+      pitch="2.54mm"
+      footprint="pinrow8"
+      gender="male"
+      showSilkscreenPinLabels
+      pinLabels={["VCC", "GND", "DIN", "CLK", "CS", "DC", "RST", "BUSY"]}
+      pcbX={POS.display.x}
+      pcbY={POS.display.y}
+      schSectionName="Display"
+    />
+    <trace name="DISP_VCC" from=".J_DISP > .pin1" to="net.V3V3" />
+    <trace name="DISP_GND" from=".J_DISP > .pin2" to="net.GND" />
+    <trace name="DISP_DIN" from=".J_DISP > .pin3" to="net.EINK_MOSI" {...sigTrace} />
+    <trace name="DISP_CLK" from=".J_DISP > .pin4" to="net.EINK_SCK" {...sigTrace} />
+    <trace name="DISP_CS" from=".J_DISP > .pin5" to="net.EINK_CS" {...sigTrace} />
+    <trace name="DISP_DC" from=".J_DISP > .pin6" to="net.EINK_DC" {...sigTrace} />
+    <trace name="DISP_RST" from=".J_DISP > .pin7" to="net.EINK_RST" {...sigTrace} />
+    <trace name="DISP_BUSY" from=".J_DISP > .pin8" to="net.EINK_BUSY" {...sigTrace} />
+    <capacitor
+      name="C26"
+      layer="bottom"
+      capacitance="10uF"
+      footprint="0805"
+      supplierPartNumbers={{ jlcpcb: ["C15850"] }}
+      pcbX={-14}
+      pcbY={24}
+      schSectionName="Display"
+      maxDecouplingTraceLength={15}
+    />
+    <trace name="C26_V3V3" from=".C26 > .pin1" to="net.V3V3" />
+    <trace name="C26_GND" from=".C26 > .pin2" to="net.GND" />
+
+    {/* ================================================================== */}
+    {/* RUN / BOOTSEL                                                      */}
+    {/* ================================================================== */}
+    <SKRPACE010
+      name="U_RUN"
+      layer="bottom"
+      pcbX={POS.run.x}
+      pcbY={POS.run.y}
+      schSectionName="System"
+    />
+    <SKRPACE010
+      name="U_BOOTSEL"
+      layer="bottom"
+      pcbX={POS.bootsel.x}
+      pcbY={POS.bootsel.y}
+      schSectionName="System"
+    />
+    {/* RUN: 10 k pull-up to 3.3 V, button to ground = reset */}
+    <resistor
+      name="R10"
+      layer="bottom"
+      resistance="10kohm"
+      footprint="0402"
+      supplierPartNumbers={{ jlcpcb: ["C25744"] }}
+      pcbX={162}
+      pcbY={96}
+      schSectionName="System"
+    />
+    <trace name="R10_V3V3" from=".R10 > .pin1" to="net.V3V3" />
+    <trace name="R10_RUN" from=".R10 > .pin2" to=".U1 > .RUN" />
+    <trace name="RUN_BTN" from=".U_RUN > .pin1" to=".U1 > .RUN" />
+    <trace name="RUN_BTN_GND" from=".U_RUN > .pin2" to="net.GND" />
+    {/* BOOTSEL: pull QSPI_SS low at power-up to enter the USB bootloader */}
+    <trace name="BOOTSEL_QSPI_SS" from=".U_BOOTSEL > .pin1" to="net.QSPI_SS" />
+    <trace name="BOOTSEL_GND" from=".U_BOOTSEL > .pin2" to="net.GND" />
+
+    {/* ================================================================== */}
+    {/* MCU <-> BLOCK WIRING                                               */}
+    {/* ================================================================== */}
+    {/* microSD, SPI0 */}
+    <trace name="U1_SD_SCK" from={`.U1 > .${gpio(GPIO.sdSck)}`} to="net.SD_SCK" {...sigTrace} />
+    <trace name="U1_SD_MOSI" from={`.U1 > .${gpio(GPIO.sdMosi)}`} to="net.SD_MOSI" {...sigTrace} />
+    <trace name="U1_SD_MISO" from={`.U1 > .${gpio(GPIO.sdMiso)}`} to="net.SD_MISO" {...sigTrace} />
+    <trace name="U1_SD_CS" from={`.U1 > .${gpio(GPIO.sdCs)}`} to="net.SD_CS" {...sigTrace} />
+    <trace name="U1_SD_CD" from={`.U1 > .${gpio(GPIO.sdCd)}`} to="net.SD_CD" {...sigTrace} />
+    {/* e-paper, SPI1 */}
+    <trace name="U1_EINK_SCK" from={`.U1 > .${gpio(GPIO.einkSck)}`} to="net.EINK_SCK" {...sigTrace} />
+    <trace name="U1_EINK_MOSI" from={`.U1 > .${gpio(GPIO.einkMosi)}`} to="net.EINK_MOSI" {...sigTrace} />
+    <trace name="U1_EINK_CS" from={`.U1 > .${gpio(GPIO.einkCs)}`} to="net.EINK_CS" {...sigTrace} />
+    <trace name="U1_EINK_DC" from={`.U1 > .${gpio(GPIO.einkDc)}`} to="net.EINK_DC" {...sigTrace} />
+    <trace name="U1_EINK_RST" from={`.U1 > .${gpio(GPIO.einkRst)}`} to="net.EINK_RST" {...sigTrace} />
+    <trace name="U1_EINK_BUSY" from={`.U1 > .${gpio(GPIO.einkBusy)}`} to="net.EINK_BUSY" {...sigTrace} />
+
+    {/* ================================================================== */}
+    {/* KEYBOARD MATRIX                                                    */}
+    {/* ================================================================== */}
+    {/* 88 keys, each with its own 1N4148WS. The switch goes from its column
+        line to the diode anode; the diode cathode drives the row line, so a
+        key can never short two columns together (no ghosting). */}
+    <KeyMatrix
+      name="KB"
+      pcbX={KEY_X}
+      pcbY={KEY_Y}
+      layout={LAYOUT}
+      rowToMicroPin={Array.from({ length: NUM_ROWS }, (_, r) => `net.ROW${r}`)}
+      colToMicroPin={Array.from({ length: NUM_COLS }, (_, c) => `net.COL${c}`)}
+    />
+
+    {/* rows: driven by the MCU */}
+    {GPIO.rows.map((gpioPin, r) => (
+      <trace
+        key={`row${r}`}
+        name={`U1_ROW${r}`}
+        from={`.U1 > .${gpio(gpioPin)}`}
+        to={`net.ROW${r}`}
+        {...matrixTrace}
+      />
+    ))}
+    {/* columns: read by the MCU */}
+    {GPIO.cols.map((gpioPin, c) => (
       <trace
         key={`col${c}`}
-        from={gpioPin(gpio)}
+        name={`U1_COL${c}`}
+        from={`.U1 > .${gpio(gpioPin)}`}
         to={`net.COL${c}`}
-        {...matrixTraceProps}
+        {...matrixTrace}
       />
     ))}
   </board>
 )
 
-export default RP2350Keyboard
+export default Writerdeck
