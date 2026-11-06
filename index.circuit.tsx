@@ -1,4 +1,4 @@
-﻿import { KeyMatrix, parseKLELayout } from "./lib/keyboard"
+import { parseKLELayout } from "./lib/keyboard"
 import { TYPE_C_16PIN_2MD_073_ } from "./imports/TYPE_C_16PIN_2MD_073_"
 import { TF_01A } from "./imports/TF_01A"
 import { W25Q128JVSIQ } from "./imports/W25Q128JVSIQ"
@@ -6,6 +6,7 @@ import { AP2112K_3_3 } from "./imports/AP2112K_3_3"
 import { SKRPACE010 } from "./imports/SKRPACE010"
 import { RP2350BEssential } from "./RP2350B_Essential.circuit"
 import { writerdeckLayout88 } from "./lib/writerdeckLayout88"
+import { WriterdeckKeyboard } from "./WriterdeckKeyboard"
 
 /**
  * WRITERDECK â€” a single-board writing deck
@@ -105,28 +106,46 @@ const GPIO = {
   einkBusy: 36,
 } as const
 
-/** RP2350B pins GPIO40-47 are ADC channels and carry an extra label. */
-const adcSuffix: Record<number, string> = {
-  40: "_ADC0",
-  41: "_ADC1",
-  42: "_ADC2",
-  43: "_ADC3",
-  44: "_ADC4",
-  45: "_ADC5",
-  46: "_ADC6",
-  47: "_ADC7",
-}
-const gpio = (n: number) => `GPIO${n}${adcSuffix[n] ?? ""}`
+/**
+ * RP2350B pin label for a GPIO. GPIO40-47 also expose the ADC channels, but
+ * those are *separate aliases* on the same pin ("ADC0".."ADC7"), not part of
+ * the pin name, so `.U1 > .GPIO40` is the selector to use.
+ */
+const gpio = (n: number) => `GPIO${n}`
 
 /** Every GPIO the deck does not use â€” keeps the netlist clean. */
 const UNUSED_GPIO = [37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47].map(gpio)
+
+// ---------------------------------------------------------------------------
+// keyboard harness header
+// ---------------------------------------------------------------------------
+/**
+ * `J_EXP` - the 27-pin 2.54 mm header in the middle of the board, next to the
+ * e-paper connector, that carries the whole key matrix:
+ *
+ *     pin 1        GND
+ *     pins 2-7     ROW0..ROW5
+ *     pins 8-27    COL0..COL19
+ *
+ * Nothing in the matrix runs straight to the MCU. Each row/column line ends on
+ * this header, and a second trace picks it up from the header pin and runs to
+ * the matching RP2350B GPIO - so the deck is one connector away from the logic,
+ * can be buzzed out with a meter, or driven from a ribbon cable.
+ *
+ * `net` is the matrix net the deck wire terminates on, `gpio` the RP2350B pin
+ * the header pin is tied to (undefined for the ground pin).
+ */
+const EXP_PINS: { label: string; net: string; gpio?: number }[] = [
+  { label: "GND", net: "GND" },
+  ...GPIO.rows.map((gpio, r) => ({ label: `ROW${r}`, net: `ROW${r}`, gpio })),
+  ...GPIO.cols.map((gpio, c) => ({ label: `COL${c}`, net: `COL${c}`, gpio })),
+]
 
 // ---------------------------------------------------------------------------
 // trace styles
 // ---------------------------------------------------------------------------
 const powerTrace = { thickness: "0.5mm" } as const
 const sigTrace = { thickness: "0.2mm" } as const
-const matrixTrace = { thickness: "0.15mm" } as const
 
 // ---------------------------------------------------------------------------
 // positions
@@ -139,6 +158,7 @@ const POS = {
   mcu: { x: 120, y: 74 },
   flash: { x: 142, y: 90 },
   display: { x: 0, y: 24 },
+  expansion: { x: 0, y: 17 },
   run: { x: 168, y: 100 },
   bootsel: { x: 178, y: 100 },
 } as const
@@ -155,7 +175,7 @@ export const Writerdeck = () => (
     minViaHoleDiameter="0.3mm"
     minViaPadDiameter="0.6mm"
     minViaHoleEdgeToViaHoleEdgeClearance="0.25mm"
-    autorouterVersion="beta_pipeline1"
+    // autorouterVersion="beta_pipeline1"
     schAutoLayoutEnabled
   >
     {/* ------------------------------------------------------------------ */}
@@ -180,12 +200,26 @@ export const Writerdeck = () => (
     <net name="EINK_DC" />
     <net name="EINK_RST" />
     <net name="EINK_BUSY" />
+        {/* The 26 matrix nets are routed in their own autorouting phase (1), so
+        the deck's ~200 connections never compete with the rest of the board
+        for the router's capacity. See WriterdeckKeyboard.tsx. */}
     {Array.from({ length: NUM_ROWS }, (_, r) => (
-      <net key={`ROW${r}`} name={`ROW${r}`} />
+      <net key={`ROW${r}`} name={`ROW${r}`} routingPhaseIndex={1} />
     ))}
     {Array.from({ length: NUM_COLS }, (_, c) => (
-      <net key={`COL${c}`} name={`COL${c}`} />
+      <net key={`COL${c}`} name={`COL${c}`} routingPhaseIndex={1} />
     ))}
+
+    {/* Phase 1 = the keyboard deck: routed first, as its own problem, with
+        tolerances tuned for a 19.05 mm key grid. Everything else is left
+        unphased and routed afterwards against the finished matrix. */}
+    <autoroutingphase
+      phaseIndex={1}
+      minTraceWidth="0.2mm"
+      minTraceToPadEdgeClearance="0.10mm"
+      minPadEdgeToPadEdgeClearance="0.10mm"
+      minViaEdgeToPadEdgeClearance="0.10mm"
+    />
 
     <schematicsection name="Power" displayName="Power" />
     <schematicsection name="MCU" displayName="RP2350B core" />
@@ -193,6 +227,7 @@ export const Writerdeck = () => (
     <schematicsection name="Storage" displayName="microSD" />
     <schematicsection name="Display" displayName="e-paper" />
     <schematicsection name="System" displayName="Run / boot" />
+    <schematicsection name="Expansion" displayName="Expansion header" />
 
     {/* ------------------------------------------------------------------ */}
     {/* mechanical                                                         */}
@@ -607,6 +642,50 @@ export const Writerdeck = () => (
     <trace name="C26_GND" from=".C26 > .pin2" to="net.GND" />
 
     {/* ================================================================== */}
+    {/* EXPANSION HEADER                                                   */}
+    {/* ================================================================== */}
+    {/* 27 pins, 2.54 mm, in the middle of the board next to the e-paper
+        header, carrying the whole key matrix (see EXP_PINS above).
+        Every row/column line stops here: one trace brings it from the deck,
+        the next one takes it from this pad to the RP2350B. */}
+    <pinheader
+      name="J_EXP"
+      layer="bottom"
+      pinCount={27}
+      pitch="2.54mm"
+      footprint="pinrow27"
+      gender="male"
+      pinLabels={EXP_PINS.map((p) => p.label)}
+      pcbX={0}
+      pcbY={44 }
+      schSectionName="Expansion"
+    />
+    {/* deck -> header */}
+    {EXP_PINS.map((p, i) => (
+      <trace
+        key={`exp${i + 1}`}
+        name={`J_EXP_${i + 1}`}
+        from={`net.${p.net}`}
+        to={`.J_EXP > .pin${i + 1}`}
+        thickness="0.15mm"
+      />
+    ))}
+    {/* header -> MCU. These stay in the default routing pass: the keyboard
+        phase is the deck plus its stubs to J_EXP, and the 26 header-to-MCU
+        runs are routed with the rest of the board. */}
+    {EXP_PINS.map((p, i) =>
+      p.gpio === undefined ? null : (
+        <trace
+          key={`expmcu${i + 1}`}
+          name={`J_EXP_${i + 1}_MCU`}
+          from={`.J_EXP > .pin${i + 1}`}
+          to={`.U1 > .${gpio(p.gpio)}`}
+          thickness="0.15mm"
+        />
+      ),
+    )}
+
+    {/* ================================================================== */}
     {/* RUN / BOOTSEL                                                      */}
     {/* ================================================================== */}
     <SKRPACE010
@@ -664,36 +743,17 @@ export const Writerdeck = () => (
     {/* ================================================================== */}
     {/* 88 keys, each with its own 1N4148WS. The switch goes from its column
         line to the diode anode; the diode cathode drives the row line, so a
-        key can never short two columns together (no ghosting). */}
-    <KeyMatrix
-      name="KB"
+        key can never short two columns together (no ghosting).
+
+        The whole deck is one block (`WriterdeckKeyboard`) and one autorouting
+        phase: see `<autoroutingphase phaseIndex={1}>` above and the note in
+        WriterdeckKeyboard.tsx. */}
+    <WriterdeckKeyboard
       pcbX={KEY_X}
       pcbY={KEY_Y}
-      layout={LAYOUT}
-      rowToMicroPin={Array.from({ length: NUM_ROWS }, (_, r) => `net.ROW${r}`)}
-      colToMicroPin={Array.from({ length: NUM_COLS }, (_, c) => `net.COL${c}`)}
+      numRows={NUM_ROWS}
+      numCols={NUM_COLS}
     />
-
-    {/* rows: driven by the MCU */}
-    {GPIO.rows.map((gpioPin, r) => (
-      <trace
-        key={`row${r}`}
-        name={`U1_ROW${r}`}
-        from={`.U1 > .${gpio(gpioPin)}`}
-        to={`net.ROW${r}`}
-        {...matrixTrace}
-      />
-    ))}
-    {/* columns: read by the MCU */}
-    {GPIO.cols.map((gpioPin, c) => (
-      <trace
-        key={`col${c}`}
-        name={`U1_COL${c}`}
-        from={`.U1 > .${gpio(gpioPin)}`}
-        to={`net.COL${c}`}
-        {...matrixTrace}
-      />
-    ))}
   </board>
 )
 
