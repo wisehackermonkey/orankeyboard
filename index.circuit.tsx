@@ -1,6 +1,7 @@
 import { KeyMatrix } from "lib/KeyMatrix"
-const oranboard = 
-   [["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","screenshot",{"x":0.25},"mute",{"n":true},"volumeup","volumedown",{"x":0.25},"⏪",{"n":true},"⏯️","⏩"],
+import { RP2350AEssentialKiCadReference } from "./RP2350A_Essential_KiCad_Reference.circuit"
+
+const oranboard = [["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","screenshot",{"x":0.25},"mute",{"n":true},"volumeup","volumedown",{"x":0.25},"⏪",{"n":true},"⏯️","⏩"],
 [{"y":0.25,"w":2},"insert","1","2","3","4","5","6","7","8","9","0","interrobang",{"x":0.25},"7","8","9",{"x":0.25},"\n(","\n)",{"h":2},"delete"],
 [{"w":2},"delete","~","`","{",{"a":5},"}",{"a":4},"<",">","[","]","-","+","underscore",{"x":0.25},"4",{"n":true},"5","6",{"x":0.25},"*","/"],
 [{"w":2},"backspace","!","@","#","$","%","^","&","*","(",")","|",{"x":0.25},"1","2","3",{"x":0.25,"h":2},"+","-",{"h":2},"enter"],
@@ -9,47 +10,86 @@ const oranboard =
 [{"w":2,"n":true},"Ctrl","Z","X","C","V","B","N","M","comma","","slash","backslash",{"x":0.25,"h":2},"arrowleft","arrowup",{"h":2},"arrowright",{"x":0.25,"h":2},"start",{"a":5},"scrollup",{"a":4,"h":2},"end"],
 ["Esc","Win","Alt",{"w":6.25},"space","'","\"",{"w":1.75},"enter",{"x":1.25,"n":true},"arrowdown",{"x":2.25,"a":5,"n":true},"scrolldown"]]
 
-export default () => (
-	<board
-	width="500mm"
-	height="200mm"
-	>
+const NUM_ROWS = 8
+const NUM_COLS = 19
 
-		<KeyMatrix
-    pcbX={60}
-    pcbY={0}
-			layout={oranboard}
-			colToMicroPin={[
-				"net.COL0",
-				"net.COL1",
-				"net.COL2",
-				"net.COL3",
-				"net.COL4",
-				"net.COL5",
-				"net.COL6",
-				"net.COL7",
-				"net.COL8",
-				"net.COL9",
-				"net.COL10",
-				"net.COL11",
-				"net.COL12",
-				"net.COL13",
-				"net.COL14",
-				"net.COL15",
-				"net.COL16",
-				"net.COL17",
-				"net.COL18",
-			]}
-			rowToMicroPin={[
-				"net.ROW0",
-				"net.ROW1",
-				"net.ROW2",
-				"net.ROW3",
-				"net.ROW4",
-				"net.ROW5",
-				"net.ROW6",
-				"net.ROW7"
-			]}
-		/>
-	</board>
+// Pin assignment (RP2350A has GPIO0-29):
+//   rows    -> GPIO0  .. GPIO7
+//   columns -> GPIO8  .. GPIO26
+//   GPIO27-29 (ADC1-3) are left free on the headers.
+// To target the RP2350B instead, just swap the component and (optionally)
+// spread these over its extra GPIO30-47.
+const rowGpios = Array.from({ length: NUM_ROWS }, (_, i) => i)
+const colGpios = Array.from({ length: NUM_COLS }, (_, i) => NUM_ROWS + i)
+
+// Selector prefix for the MCU inside the reference subcircuit.
+// Adjust this if the reference circuit names its chip differently
+// (e.g. ".MCU_CORE > .U1" -> ".MCU_CORE > .RP2350A").
+const MCU = ".MCU_CORE > .U1"
+
+const matrixTraceProps = { thickness: "0.15mm" } as const
+
+export const RP2350Keyboard = () => (
+  <board
+    title="RP2350A Keyboard"
+    width="560mm"
+    height="200mm"
+    layers={2}
+    thickness="0.8mm"
+    // allowBlindAndBuriedVias={false}
+    minTraceWidth="0.1mm"
+    defaultTraceWidth="0.15mm"
+    minViaHoleDiameter="0.2mm"
+    minViaHoleEdgeToViaHoleEdgeClearance="0.2mm"
+    minViaPadDiameter="0.45mm"
+    autorouterVersion="beta_pipeline9"
+    schAutoLayoutEnabled
+    placementDrcChecksDisabled
+  >
+    <net name="GND" isGroundNet />
+    <net name="VBUS" isPowerNet nominalTraceWidth="0.3mm" />
+    <net name="V3V3" isPowerNet />
+
+    <autoroutingphase minTraceWidth="0.12mm" />
+
+    {/* MCU on the left edge, clear of the keyboard */}
+    <RP2350AEssentialKiCadReference
+      name="MCU_CORE"
+      pcbX={-250}
+      pcbY={0}
+      pcbRotation={180}
+      noConnectUnusedPins={false}
+    />
+
+    {/* Keyboard to the right of the MCU */}
+    <KeyMatrix
+      pcbX={40}
+      pcbY={0}
+      layout={oranboard}
+      colToMicroPin={Array.from({ length: NUM_COLS }, (_, i) => `net.COL${i}`)}
+      rowToMicroPin={Array.from({ length: NUM_ROWS }, (_, i) => `net.ROW${i}`)}
+    />
+
+    {/* Rows -> MCU */}
+    {rowGpios.map((gpio, r) => (
+      <trace
+        key={`row${r}`}
+        from={`${MCU} > .GPIO${gpio}`}
+        to={`net.ROW${r}`}
+        {...matrixTraceProps}
+      />
+    ))}
+
+    {/* Columns -> MCU */}
+    {colGpios.map((gpio, c) => (
+      <trace
+        key={`col${c}`}
+        from={`${MCU} > .GPIO${gpio}`}
+        to={`net.COL${c}`}
+        {...matrixTraceProps}
+      />
+    ))}
+  </board>
 )
+
+export default RP2350Keyboard
