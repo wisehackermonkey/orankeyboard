@@ -22,26 +22,28 @@ const NUM_COLS = 19
 const rowGpios = Array.from({ length: NUM_ROWS }, (_, i) => i)
 const colGpios = Array.from({ length: NUM_COLS }, (_, i) => NUM_ROWS + i)
 
-// Selector prefix for the MCU inside the reference subcircuit.
-// Adjust this if the reference circuit names its chip differently
-// (e.g. ".MCU_CORE > .U1" -> ".MCU_CORE > .RP2350A").
-const MCU = ".MCU_CORE > .U1"
+// The reference circuit names the chip "U1" (unique on the board) and
+// names GPIO26-29 with their ADC suffix.
+const MCU = ".U1"
+const adcSuffix: Record<number, string> = { 26: "_ADC0", 27: "_ADC1", 28: "_ADC2", 29: "_ADC3" }
+const gpioPin = (n: number) => `${MCU} > .GPIO${n}${adcSuffix[n] ?? ""}`
 
 const matrixTraceProps = { thickness: "0.15mm" } as const
-
+const width = 400;
+const height = 230;
 export const RP2350Keyboard = () => (
   <board
     title="RP2350A Keyboard"
-    width="560mm"
-    height="200mm"
+    width={`${width}mm`}
+    height={`${height}mm`}
     layers={2}
-    thickness="0.8mm"
+    thickness="1.6mm"
     // allowBlindAndBuriedVias={false}
     minTraceWidth="0.1mm"
     defaultTraceWidth="0.15mm"
-    minViaHoleDiameter="0.2mm"
-    minViaHoleEdgeToViaHoleEdgeClearance="0.2mm"
-    minViaPadDiameter="0.45mm"
+    minViaHoleDiameter="0.3mm"
+    minViaHoleEdgeToViaHoleEdgeClearance="0.25mm"
+    minViaPadDiameter="0.6mm"
     autorouterVersion="beta_pipeline9"
     schAutoLayoutEnabled
     placementDrcChecksDisabled
@@ -55,15 +57,15 @@ export const RP2350Keyboard = () => (
     {/* MCU on the left edge, clear of the keyboard */}
     <RP2350AEssentialKiCadReference
       name="MCU_CORE"
-      pcbX={-250}
-      pcbY={0}
+      pcbX={-(width/2)+20}
+      pcbY={height/2-20}
       pcbRotation={180}
       noConnectUnusedPins={false}
     />
 
     {/* Keyboard to the right of the MCU */}
     <KeyMatrix
-      pcbX={40}
+      pcbX={19}
       pcbY={0}
       layout={oranboard}
       colToMicroPin={Array.from({ length: NUM_COLS }, (_, i) => `net.COL${i}`)}
@@ -74,7 +76,7 @@ export const RP2350Keyboard = () => (
     {rowGpios.map((gpio, r) => (
       <trace
         key={`row${r}`}
-        from={`${MCU} > .GPIO${gpio}`}
+        from={gpioPin(gpio)}
         to={`net.ROW${r}`}
         {...matrixTraceProps}
       />
@@ -84,7 +86,7 @@ export const RP2350Keyboard = () => (
     {colGpios.map((gpio, c) => (
       <trace
         key={`col${c}`}
-        from={`${MCU} > .GPIO${gpio}`}
+        from={gpioPin(gpio)}
         to={`net.COL${c}`}
         {...matrixTraceProps}
       />
