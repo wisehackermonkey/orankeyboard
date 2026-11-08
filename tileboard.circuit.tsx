@@ -164,7 +164,7 @@ export default () => (
     <hole pcbX={29} pcbY={9.5} diameter="3mm" />
     <hole pcbX={29} pcbY={-9.5} diameter="3mm" />
     <pinheader
-      name="J_center_connector"
+      name="J_CENTER"
       pinCount={8}
       pitch="2.54mm"
       footprint="pinrow8"
@@ -175,7 +175,7 @@ export default () => (
        
       pcbX={14.52}
       pcbY={8.97}
-      schSectionName="J_center_connector"
+      schSectionName="J_CENTER"
    connections={{
        COL1: "net.COL1",
        COL2: "net.COL2",
@@ -205,15 +205,15 @@ export default () => (
       pcbY={27.4}
       schSectionName="J_center_top_connector"
    connections={{
-       COL1: "J_center_connector.COL1",
-       COL2: "J_center_connector.COL2",
-       COL3: "J_center_connector.COL3",
-       COL4: "J_center_connector.COL4",
-       COL5: "J_center_connector.COL5"
+       COL1: "J_CENTER.COL1",
+       COL2: "J_CENTER.COL2",
+       COL3: "J_CENTER.COL3",
+       COL4: "J_CENTER.COL4",
+       COL5: "J_CENTER.COL5"
     }}
     />
    <pinheader
-      name="J_bottom_connector"
+      name="J_BOTTOM"
       pinCount={5}
       pitch="2.54mm"
       footprint="pinrow5"
@@ -224,13 +224,13 @@ export default () => (
        
       pcbX={0}
       pcbY={-27}
-      schSectionName="J_bottom_connector"
+      schSectionName="J_BOTTOM"
    connections={{
-       COL1: "J_center_connector.COL1",
-       COL2: "J_center_connector.COL2",
-       COL3: "J_center_connector.COL3",
-       COL4: "J_center_connector.COL4",
-       COL5: "J_center_connector.COL5"
+       COL1: "J_CENTER.COL1",
+       COL2: "J_CENTER.COL2",
+       COL3: "J_CENTER.COL3",
+       COL4: "J_CENTER.COL4",
+       COL5: "J_CENTER.COL5"
     }}
     />
     
