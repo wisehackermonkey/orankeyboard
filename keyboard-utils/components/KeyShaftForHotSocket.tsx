@@ -28,13 +28,13 @@ export const KeyShaftForHotSocket = (props: Props) => {
             pcbY="-3.1149987999999666mm"
             diameter="4.1999916mm"
           />
-            <keepout
-    shape="circle"
-    pcbX="0.6349999999999909mm"
-    pcbY="-3.1149987999999666mm"
-    radius="2.5mm"
- layer={"bottom"}
-  />
+      <keepout
+      shape="circle"
+      pcbX="0.6349999999999909mm"
+      pcbY="-3.1149987999999666mm"
+      radius="2.5mm"
+      layer={"bottom"}
+      />
         <keepout
     shape="circle"
     pcbX="0.6349999999999909mm"

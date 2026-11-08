@@ -150,7 +150,7 @@ export default () => (
    height={"57mm"} 
    title="tileboard" layers={2}
   
-//    autorouterEffortLevel="100x"
+
   >
 
     <copperpour
@@ -173,8 +173,8 @@ export default () => (
       showSilkscreenPinLabels
       pinLabels={[ "COL1", "COL2", "COL3", "COL4", "COL5","ROW1", "ROW2","ROW3",]}
        
-      pcbX={0}
-      pcbY={9.1}
+      pcbX={14.52}
+      pcbY={8.97}
       schSectionName="J_center_connector"
    connections={{
        COL1: "net.COL1",
@@ -233,96 +233,50 @@ export default () => (
        COL5: "J_center_connector.COL5"
     }}
     />
-<pinheader
-      name="J_right_connector_top"
-      pinCount={4}
-      pitch="2.54mm"
-      footprint="pinrow4"
-      gender="male"
-    doNotPlace={true}
-
-      showSilkscreenPinLabels
-      pinLabels={[ "COL1", "COL2", "COL3", "COL4"]}
-      
-      pcbX={-46}
-      pcbY={11.2}
-      pcbRotation={270}
-      schSectionName="J_right_connector_top"
-   connections={{
-       COL1: "net.COL1",
-       COL2: "net.COL2",
-       COL3: "net.COL3",
-       COL4: "net.COL4",
-    }}/>
-
-
-
-      <pinheader
-      name="J_left_connector_top"
-      pinCount={4}
-      pitch="2.54mm"
-      footprint="pinrow4"
-      gender="male"
-    doNotPlace={true}
-
-      showSilkscreenPinLabels
-      pinLabels={[ "COL1", "COL2", "COL3", "COL4"]}
-      
-      pcbX={46}
-      pcbY={11.2}
-      pcbRotation={90}
-      schSectionName="J_left_connector_top"
-   connections={{
-       COL1: "net.COL1",
-       COL2: "net.COL2",
-       COL3: "net.COL3",
-       COL4: "net.COL4",
-    }}/>
-
-
+    
 
    <pinheader
-      name="J_right_connector_bottom"
-      pinCount={4}
+      name="J_RIGHT"
+      pinCount={3}
       pitch="2.54mm"
-      footprint="pinrow4"
+      footprint="pinrow3"
       gender="male"
     doNotPlace={true}
 
       showSilkscreenPinLabels
-      pinLabels={[ "COL5", "ROW1", "ROW2", "ROW3"]}
+      pinLabels={[  "ROW1", "ROW2", "ROW3"]}
       
       pcbX={-46}
       pcbY={-6.7}
       pcbRotation={270}
-      schSectionName="J_right_connector_bottom"
+      schSectionName="J_RIGHT"
    connections={{
-       COL5: "net.COL5",
        ROW1: "net.ROW1",
        ROW2: "net.ROW2",
        ROW3: "net.ROW3",
     }}/>
-   <pinheader
-      name="J_left_connector_bottom"
-      pinCount={4}
-      pitch="2.54mm"
-      footprint="pinrow4"
-      gender="male"
-            doNotPlace={true}
 
-      showSilkscreenPinLabels
-      pinLabels={[ "COL5", "ROW1", "ROW2", "ROW3"]}
-      
-      pcbX={46}
-      pcbY={-6.7}
-      pcbRotation={90}
-      schSectionName="J_left_connector_bottom"
-   connections={{
-       COL5: "net.COL5",
-       ROW1: "net.ROW1",
-       ROW2: "net.ROW2",
-       ROW3: "net.ROW3",
-    }}/>
+   <pinheader
+        name="J_LEFT"
+        pinCount={3}
+        pitch="2.54mm"
+        footprint="pinrow3"
+        gender="male"
+        doNotPlace={true}
+
+        showSilkscreenPinLabels
+        pinLabels={["ROW1", "ROW2", "ROW3"]}
+
+        pcbX={46}
+        pcbY={-6.7}
+        pcbRotation={90}
+        schSectionName="J_LEFT"
+        connections={{
+            ROW1: "net.ROW1",
+            ROW2: "net.ROW2",
+            ROW3: "net.ROW3",
+        }}
+    />
 
 
 
