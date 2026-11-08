@@ -1,5 +1,5 @@
-﻿/**
- * Writerdeck keyboard layout â€” 88 keys.
+/**
+ * Writerdeck keyboard layout — 88 keys.
  *
  * Serialized in the keyboard-layout-editor (KLE) data format
  * https://github.com/ijprest/keyboard-layout-editor/wiki/Serialized-Data-Format

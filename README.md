@@ -28,6 +28,7 @@ the board is flat for (in order) keycaps and the e-paper panel.
 | Boot flash | `U2`, `C23`, `R11` | W25Q128 128 Mbit on the QSPI bus; `QSPI_SS` doubles as the BOOTSEL strap (10 k pull-up). |
 | microSD | `J_SD`, `C24`, `C25`, `R13`-`R16` | SPI mode: DAT3 = CS, CMD = MOSI, DAT0 = MISO, CD = card detect. |
 | Display | `J_DISP`, `C26` | 8-pin 2.54 mm header: VCC, GND, DIN, CLK, CS, DC, RST, BUSY. |
+| Expansion | `J_EXP` | 27-pin 2.54 mm header next to `J_DISP` (pinout below). |
 | Run/boot | `U_RUN`, `U_BOOTSEL`, `R10` | `RUN` has a 10 k pull-up; `BOOTSEL` pulls `QSPI_SS` low at power-up. |
 | Keyboard | 88 x `K_*` + 88 x `K_*_DIO` | Hot-swap sockets, one 1N4148WS per key (COL2ROW), 6 rows x 20 columns. |
 
@@ -39,11 +40,41 @@ the board is flat for (in order) keycaps and the e-paper panel.
 | Matrix columns 0-19 | `GPIO6` - `GPIO25` |
 | microSD SCK / MOSI / MISO / CS / CD | `GPIO26` - `GPIO30` |
 | e-paper SCK / MOSI / CS / DC / RST / BUSY | `GPIO31` - `GPIO36` |
-| spare | `GPIO37` - `GPIO47` (ADC0-7), `SWCLK`, `SWDIO` |
+| `J_EXP` + debug | `GPIO37` - `GPIO47` (ADC0-7), `SWCLK`, `SWDIO` |
 
 Rows are scanned low, columns are read with the RP2350's internal pull-ups, and
 every key conducts column -> switch -> diode -> row, so a key can never short
 two columns together (no ghosting).
+
+## Expansion header `J_EXP` (27 pins, 2.54 mm)
+
+Pin 1 is on the left as you look at the bottom of the board.
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GND | 3V3 | 5V | GPIO37 | GPIO38 | GPIO39 | GPIO40/ADC0 | GPIO41/ADC1 | GPIO42/ADC2 |
+
+| 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GPIO43/ADC3 | GPIO44/ADC4 | GPIO45/ADC5 | GPIO46/ADC6 | GPIO47/ADC7 | SWCLK | SWDIO | RUN | GND |
+
+| 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| EINK_SCK | EINK_MOSI | EINK_CS | SD_SCK | SD_MOSI | SD_MISO | SD_CS | GND | GND |
+
+SWCLK / SWDIO are the RP2350 debug port - wire them to a CMSIS-DAP probe to
+debug or to un-brick a board whose USB bootloader is gone.
+
+## Autorouting scopes
+
+The deck is routed in two passes (`routingPhaseIndex` on the `ROW*`/`COL*` nets
+plus an `<autoroutingphase phaseIndex={1}>` in `index.circuit.tsx`):
+
+1. **Phase 1 - the keyboard.** 88 switches + 88 diodes, ~200 connections, its
+   own tolerances (0.2 mm traces). Solved as a self-contained problem.
+2. **Everything else** (power, QSPI, microSD, e-paper, expansion header), routed
+   afterwards against the finished matrix.
+
 
 ## Parts
 

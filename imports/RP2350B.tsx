@@ -1,10 +1,10 @@
 import type { ChipProps } from "@tscircuit/props"
 
 /**
- * RP2350B â€” 80-pin QFN, 10 x 10 mm, 0.4 mm pitch. JLCPCB C42415655.
+ * RP2350B — 80-pin QFN, 10 x 10 mm, 0.4 mm pitch. JLCPCB C42415655.
  *
  * ---------------------------------------------------------------------------
- * PACKAGE GEOMETRY vs. PIN NUMBERING â€” READ THIS BEFORE ORDERING BOARDS
+ * PACKAGE GEOMETRY vs. PIN NUMBERING — READ THIS BEFORE ORDERING BOARDS
  * ---------------------------------------------------------------------------
  * The *footprint* is a real QFN-80: 20 pads per side on a 0.4 mm pitch, a
  * 4.4 mm exposed ground pad and a pin-1 marker in the top-left corner, i.e.
@@ -18,7 +18,7 @@ import type { ChipProps } from "@tscircuit/props"
  * in the RP2350 datasheet (chapter 4) before fabrication.
  *
  * Reconciling it is a single edit: reorder / rewrite the entries of PIN_TABLE.
- * Nothing else in this repository addresses pins by number â€” every connection
+ * Nothing else in this repository addresses pins by number — every connection
  * uses the pin *labels* (`.U1 > .GPIO12`, `.U1 > .VREG_LX`, ...), and the
  * footprint pads are generated from the table, so a reordered table keeps the
  * whole design coherent.

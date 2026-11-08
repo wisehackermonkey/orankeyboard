@@ -656,8 +656,9 @@ export const Writerdeck = () => (
       footprint="pinrow27"
       gender="male"
       pinLabels={EXP_PINS.map((p) => p.label)}
-      pcbX={0}
-      pcbY={44 }
+      pcbX={POS.expansion.x}
+      pcbY={POS.expansion.y}
+      pcbRotation={0}
       schSectionName="Expansion"
     />
     {/* deck -> header */}
@@ -670,15 +671,17 @@ export const Writerdeck = () => (
         thickness="0.15mm"
       />
     ))}
-    {/* header -> MCU. These stay in the default routing pass: the keyboard
-        phase is the deck plus its stubs to J_EXP, and the 26 header-to-MCU
-        runs are routed with the rest of the board. */}
+    {/* header -> MCU. The MCU end joins the same net rather than the header
+        pad, so every header pad carries exactly one trace (two traces into one
+        2.54 mm pitch pad is what makes the autorouter choke); the copper still
+        runs deck -> J_EXP -> RP2350B because the header pin is the only node
+        between the two. */}
     {EXP_PINS.map((p, i) =>
       p.gpio === undefined ? null : (
         <trace
           key={`expmcu${i + 1}`}
           name={`J_EXP_${i + 1}_MCU`}
-          from={`.J_EXP > .pin${i + 1}`}
+          from={`net.${p.net}`}
           to={`.U1 > .${gpio(p.gpio)}`}
           thickness="0.15mm"
         />

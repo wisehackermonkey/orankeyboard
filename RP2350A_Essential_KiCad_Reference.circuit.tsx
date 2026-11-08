@@ -351,7 +351,7 @@ export const RP2350AEssentialKiCadReference = ({
 			<trace name="C_IOVDD1_V3V3" from=".C_IOVDD1 > .pin1" to=".U1 > .IOVDD1" thickness="0.1mm" />
 			<trace name="C_IOVDD1_GND" from=".C_IOVDD1 > .pin2" to="net.GND" thickness="0.1mm" />
 			<trace name="U1_GND" from=".U1 > .GND" to="net.GND" thickness="0.1mm" />
-			<trace name="U1_VREG_PGND" from=".U1 > .VREG_PGND" to=".C6 > .pin2" maxViaCount={0} thickness="0.1mm" />
+			<trace name="U1_VREG_PGND" from=".U1 > .VREG_PGND" to=".C6 > .pin2" maxViaCount={2} thickness="0.1mm" />
 
 			<trace name="U1_IOVDD1" from=".U1 > .IOVDD1" to="net.V3V3" />
 			<trace name="U1_IOVDD2" from=".U1 > .IOVDD2" to="net.V3V3" />
@@ -368,16 +368,16 @@ export const RP2350AEssentialKiCadReference = ({
 			<trace name="U1_DVDD1" from=".C11 > .pin1" to="net.V1V1" />
 			<trace name="U1_DVDD2" from=".C10 > .pin1" to="net.V1V1" />
 			<trace name="U1_DVDD3" from=".C8 > .pin1" to="net.V1V1" />
-			<trace name="U1_VREG_FB" from=".U1 > .VREG_FB" to=".C7 > .pin1" maxViaCount={0} thickness="0.1mm" />
+			<trace name="U1_VREG_FB" from=".U1 > .VREG_FB" to=".C7 > .pin1" maxViaCount={8} thickness="0.1mm" />
 
 			<trace name="VREG_CORE" from=".L1 > .pin1" to="net.V1V1" />
 			<trace name="VREG_AVDD_R_IN" from=".R3 > .pin1" to="net.V3V3" />
 			<trace name="VREG_AVDD_C_GND" from=".C9 > .pin2" to="net.GND" thickness="0.1mm" />
 
-			<trace name="C6_V3V3" from=".C6 > .pin1" to=".U1 > .VREG_VIN" maxViaCount={0} thickness="0.1mm" />
+			<trace name="C6_V3V3" from=".C6 > .pin1" to=".U1 > .VREG_VIN" maxViaCount={8} thickness="0.1mm" />
 			<trace name="C6_GND" from=".C6 > .pin2" to="net.GND" thickness="0.1mm" />
-			<trace name="C7_V1V1" from=".C7 > .pin1" to=".L1 > .pin1" maxViaCount={0} thickness="0.1mm" />
-			<trace name="C7_GND" from=".C7 > .pin2" to=".C6 > .pin2" maxViaCount={0} thickness="0.1mm" />
+			<trace name="C7_V1V1" from=".C7 > .pin1" to=".L1 > .pin1" maxViaCount={8} thickness="0.1mm" />
+			<trace name="C7_GND" from=".C7 > .pin2" to=".C6 > .pin2" maxViaCount={8} thickness="0.1mm" />
 			<trace name="C8_V1V1" from=".C8 > .pin1" to=".U1 > .DVDD3" thickness="0.1mm" />
 			<trace name="C8_GND" from=".C8 > .pin2" to="net.GND" thickness="0.1mm" />
 			<trace name="C10_V1V1" from=".C10 > .pin1" to=".U1 > .DVDD2" thickness="0.1mm" />
@@ -401,9 +401,9 @@ export const RP2350AEssentialKiCadReference = ({
 
 		</group>
 
-		<trace name="VREG_LX" from=".U1 > .VREG_LX" to=".L1 > .pin2" maxViaCount={0} thickness="0.1mm" />
-		<trace name="VREG_AVDD_R_OUT" from=".R3 > .pin2" to=".U1 > .VREG_AVDD" maxViaCount={0} thickness="0.1mm" />
-		<trace name="VREG_AVDD_C" from=".C9 > .pin1" to=".U1 > .VREG_AVDD" maxViaCount={0} thickness="0.1mm" />
+		<trace name="VREG_LX" from=".U1 > .VREG_LX" to=".L1 > .pin2" maxViaCount={8} thickness="0.1mm" />
+		<trace name="VREG_AVDD_R_OUT" from=".R3 > .pin2" to=".U1 > .VREG_AVDD" maxViaCount={8} thickness="0.1mm" />
+		<trace name="VREG_AVDD_C" from=".C9 > .pin1" to=".U1 > .VREG_AVDD" maxViaCount={8} thickness="0.1mm" />
 
 		<trace name="XIN" from=".U1 > .XIN" to=".X1 > .pin1" thickness="0.1mm" />
 		<trace name="XOUT_MCU" from=".U1 > .XOUT" to=".R2 > .pin1" thickness="0.1mm" />
