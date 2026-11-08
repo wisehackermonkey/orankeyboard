@@ -22,7 +22,9 @@ export const KeyShaftForHotSocket = (props: Props) => {
         jlcpcb: ["C49234237"],
       }}
       footprint={
-        <footprint>
+    
+      <footprint>
+          
           <hole
             pcbX="0.6349999999999909mm"
             pcbY="-3.1149987999999666mm"
@@ -35,6 +37,7 @@ export const KeyShaftForHotSocket = (props: Props) => {
       radius="2.5mm"
       layer={"bottom"}
       />
+
         <keepout
     shape="circle"
     pcbX="0.6349999999999909mm"
@@ -42,22 +45,7 @@ export const KeyShaftForHotSocket = (props: Props) => {
     radius="2.5mm"
  layer={"top"}
   />
-          {/* <platedhole
-            portHints={["1"]}
-            pcbX="-3.1749999999999545mm"
-            pcbY="-0.574998800000003mm"
-            outerDiameter="2.3999951999999998mm"
-            holeDiameter="1.5999967999999998mm"
-            shape="circle"
-          />
-          <platedhole
-            portHints={["2"]}
-            pcbX="3.1749999999999545mm"
-            pcbY="1.9650012000000743mm"
-            outerDiameter="2.3999951999999998mm"
-            holeDiameter="1.5999967999999998mm"
-            shape="circle"
-          /> */}
+          
           <silkscreenpath
             route={[
               { x: -7.165009800000007, y: 4.685011000000031 },

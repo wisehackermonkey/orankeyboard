@@ -5,145 +5,9 @@ import { A_1N4148WS } from "imports/A1N4148WS"
 import { Key } from "keyboard-utils/components/Key"
 import {FPC_05F_8PH20} from "imports/FPC_05F_8PH20"
 
-interface KeyMatrixProps {
-  layout: KLELayout
-  rowToMicroPin?: string[]
-  colToMicroPin?: string[]
-  name?: string
-  pcbX?: number
-  pcbY?: number
-  schX?: number
-  schY?: number
-}
+
 const KEYMATRIX_OFFSET_X =0
 const KEYMATRIX_OFFSET_Y =3.5
-const KeyMatrix = ({
-  layout,
-  rowToMicroPin,
-  colToMicroPin,
-  name = "net",
-  pcbX = 0,
-  pcbY = 0,
-  schX = 0,
-  schY = 0,
-}: KeyMatrixProps) => {
-  const keys = parseKLELayout(layout)
-
-  const renderMatrixConnections = (key: (typeof keys)[number]) => {
-    const rowPin = rowToMicroPin?.[key.row]
-    const colPin = colToMicroPin?.[key.col]
-
-    return (
-      <>
-        {rowPin !== undefined && (
-          <A_1N4148WS
-            name={`${key.name}_DIO`}
-            connections={{
-              A: `.${key.name} .pin1`,
-              C: rowPin,
-            }}
-            pcbX={5}
-            pcbY={-5}
-            pcbRotation={90}
-            schY={-1}
-            layer="bottom"
-          />
-          
-        )}
-        {colPin !== undefined && (
-          <trace from={`.${key.name} .pin2`} to={colPin} />
-        )}
-      </>
-    )
-  }
-
-  const minX = Math.min(...keys.map((k) => k.x))
-  const maxX = Math.max(...keys.map((k) => k.x + k.width))
-  const minY = Math.min(...keys.map((k) => k.y))
-  const maxY = Math.max(...keys.map((k) => k.y + k.height))
-
-  // Group keys by rotation and rotation center
-  const keyGroups = new Map<string, typeof keys>()
-
-  keys.forEach((key) => {
-    const groupKey = `${key.rotation}_${key.rotationX}_${key.rotationY}`
-    if (!keyGroups.has(groupKey)) {
-      keyGroups.set(groupKey, [])
-    }
-    keyGroups.get(groupKey)!.push(key)
-  })
-
-  return (
-    <group pcbX={pcbX} pcbY={pcbY} schX={schX} schY={schY}>
-      {Array.from(keyGroups.entries()).map(([groupKey, groupKeys]) => {
-        const firstKey = groupKeys[0]
-        if (!firstKey) return null
-
-        const hasRotation = firstKey.rotation !== 0
-
-        if (hasRotation) {
-          // For rotated key groups (thumb clusters), position at absolute rotation center
-          const keyboardCenterX = (minX + maxX) / 2
-          const keyboardCenterY = (minY + maxY) / 2
-          const rotationCenterX = firstKey.rotationX - keyboardCenterX
-          const rotationCenterY = firstKey.rotationY - keyboardCenterY
-
-          return (
-            <group
-              key={groupKey}
-              pcbX={rotationCenterX}
-              pcbY={rotationCenterY}
-              pcbRotation={firstKey.rotation}
-            >
-              {groupKeys.map((key) => {
-                // Position keys relative to their rotation center
-                const relX = key.x - key.rotationX
-                const relY = key.y - key.rotationY
-
-                return (
-                  <group
-                    key={key.name}
-                    pcbX={relX}
-                    pcbY={relY}
-                    schX={relX / 5}
-                    schY={relY / 7}
-                  >
-                    <Key name={key.name} />
-                    {renderMatrixConnections(key)}
-                  </group>
-                )
-              })}
-            </group>
-          )
-        } else {
-          // For non-rotated key groups, position relative to keyboard center
-          return (
-            <group key={groupKey}>
-              {groupKeys.map((key) => {
-             const relX = KEYMATRIX_OFFSET_X+key.x + key.width / 2 - (minX + maxX) / 2
-            const relY = KEYMATRIX_OFFSET_Y+key.y + key.height / 2 - (minY + maxY) / 2
-
-                return (
-                  <group
-                    key={key.name}
-                    pcbX={relX}
-                    pcbY={relY}
-                    schX={relX / 5}
-                    schY={relY / 7}
-                  >
-                    <Key name={key.name} />
-                    {renderMatrixConnections(key)}
-                  </group>
-                )
-              })}
-            </group>
-          )
-        }
-      })}
-    </group>
-  )
-}
-
 export default () => (
   <board 
   width={"95mm"}
@@ -152,7 +16,25 @@ export default () => (
   
 
   >
+<silkscreentext
+    text="ORANS KEYBOARD V2 20261108"
+    pcbX={-9}
+    pcbY={0 }
+    pcbRotation={90}
+    fontSize="1.5mm"
+    layers={["bottom","top"]}
+    isKnockout
+  />
 
+  <silkscreentext
+    text="oranbusinessATgmail.com"
+    pcbX={-9-14-2}
+    pcbY={0 }
+    pcbRotation={90}
+    fontSize="1.5mm"
+    layers={["top"]}
+    isKnockout
+  />
     <copperpour
     connectsTo="net.GND"
     layer="top"
@@ -301,5 +183,150 @@ export default () => (
         "net.ROW2", 
         "net.ROW3"]}
     />
+
+
+
+
+    
   </board>
 )
+
+
+
+interface KeyMatrixProps {
+  layout: KLELayout
+  rowToMicroPin?: string[]
+  colToMicroPin?: string[]
+  name?: string
+  pcbX?: number
+  pcbY?: number
+  schX?: number
+  schY?: number
+}
+const KeyMatrix = ({
+  layout,
+  rowToMicroPin,
+  colToMicroPin,
+  name = "net",
+  pcbX = 0,
+  pcbY = 0,
+  schX = 0,
+  schY = 0,
+}: KeyMatrixProps) => {
+  const keys = parseKLELayout(layout)
+
+  const renderMatrixConnections = (key: (typeof keys)[number]) => {
+    const rowPin = rowToMicroPin?.[key.row]
+    const colPin = colToMicroPin?.[key.col]
+
+    return (
+      <>
+        {rowPin !== undefined && (
+          <A_1N4148WS
+            name={`${key.name}_DIO`}
+            connections={{
+              A: `.${key.name} .pin1`,
+              C: rowPin,
+            }}
+            pcbX={5}
+            pcbY={-5}
+            pcbRotation={90}
+            schY={-1}
+            layer="bottom"
+          />
+          
+        )}
+        {colPin !== undefined && (
+          <trace from={`.${key.name} .pin2`} to={colPin} />
+        )}
+      </>
+    )
+  }
+
+  const minX = Math.min(...keys.map((k) => k.x))
+  const maxX = Math.max(...keys.map((k) => k.x + k.width))
+  const minY = Math.min(...keys.map((k) => k.y))
+  const maxY = Math.max(...keys.map((k) => k.y + k.height))
+
+  // Group keys by rotation and rotation center
+  const keyGroups = new Map<string, typeof keys>()
+
+  keys.forEach((key) => {
+    const groupKey = `${key.rotation}_${key.rotationX}_${key.rotationY}`
+    if (!keyGroups.has(groupKey)) {
+      keyGroups.set(groupKey, [])
+    }
+    keyGroups.get(groupKey)!.push(key)
+  })
+
+  return (
+    <group pcbX={pcbX} pcbY={pcbY} schX={schX} schY={schY}>
+      {Array.from(keyGroups.entries()).map(([groupKey, groupKeys]) => {
+        const firstKey = groupKeys[0]
+        if (!firstKey) return null
+
+        const hasRotation = firstKey.rotation !== 0
+
+        if (hasRotation) {
+          // For rotated key groups (thumb clusters), position at absolute rotation center
+          const keyboardCenterX = (minX + maxX) / 2
+          const keyboardCenterY = (minY + maxY) / 2
+          const rotationCenterX = firstKey.rotationX - keyboardCenterX
+          const rotationCenterY = firstKey.rotationY - keyboardCenterY
+
+          return (
+            <group
+              key={groupKey}
+              pcbX={rotationCenterX}
+              pcbY={rotationCenterY}
+              pcbRotation={firstKey.rotation}
+            >
+              {groupKeys.map((key) => {
+                // Position keys relative to their rotation center
+                const relX = key.x - key.rotationX
+                const relY = key.y - key.rotationY
+
+                return (
+                  <group
+                    key={key.name}
+                    pcbX={relX}
+                    pcbY={relY}
+                    schX={relX / 5}
+                    schY={relY / 7}
+                  >
+                    <Key name={key.name} />
+                    
+                    {renderMatrixConnections(key)}
+                  </group>
+                )
+              })}
+            </group>
+          )
+        } else {
+          // For non-rotated key groups, position relative to keyboard center
+          return (
+            <group key={groupKey}>
+              {groupKeys.map((key) => {
+             const relX = KEYMATRIX_OFFSET_X+key.x + key.width / 2 - (minX + maxX) / 2
+            const relY = KEYMATRIX_OFFSET_Y+key.y + key.height / 2 - (minY + maxY) / 2
+
+                return (
+                  <group
+                    key={key.name}
+                    pcbX={relX}
+                    pcbY={relY}
+                    schX={relX / 5}
+                    schY={relY / 7}
+                  >
+                    <Key name={key.name} />
+                    {renderMatrixConnections(key)}
+                  </group>
+                )
+              })}
+            </group>
+          )
+        }
+      })}
+    </group>
+  )
+}
