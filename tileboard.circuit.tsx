@@ -3,6 +3,7 @@ import { parseKLELayout } from "./lib/KLELayout"
 import type { KLELayout } from "./lib/KLELayout"
 import { A_1N4148WS } from "imports/A1N4148WS"
 import { Key } from "keyboard-utils/components/Key"
+import {FPC_05F_8PH20} from "imports/FPC_05F_8PH20"
 
 interface KeyMatrixProps {
   layout: KLELayout
@@ -266,6 +267,16 @@ export default () => (
        ROW2: "net.ROW2",
        ROW3: "net.ROW3",
     }}/>
+
+
+
+    {/* <FPC_05F_8PH20
+    name="fpc_edge_connector_flat"
+     pcbX={-42.8}
+      pcbY={-6.7}
+      pcbRotation={270}
+      layer={"bottom"}
+    /> */}
     <KeyMatrix
       layout={layouts.tileboard}
       colToMicroPin={[
