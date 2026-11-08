@@ -172,7 +172,7 @@ export default () => (
        ROW3: "net.ROW3",
     }}
     />
-  <connector name="J_USB" standard="usb_c" />
+
 
 
       <pinheader
