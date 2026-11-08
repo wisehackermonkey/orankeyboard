@@ -19,7 +19,7 @@ const KeyMatrix = ({
   layout,
   rowToMicroPin,
   colToMicroPin,
-  name = "KB",
+  name = "net",
   pcbX = 0,
   pcbY = 0,
   schX = 0,
@@ -160,42 +160,57 @@ export default () => (
       pcbY={6}
       schSectionName="keyheader"
    connections={{
-       col1: "KB.COL1",
-       col2: "KB.COL2",
-       col3: "KB.COL3",
-       col4: "KB.COL4",
-       col5: "KB.COL5",
-       row1: "KB.ROW1",
-       row2: "KB.ROW2",
-       row3: "KB.ROW3",
+       COL1: "net.COL1",
+       COL2: "net.COL2",
+       COL3: "net.COL3",
+       COL4: "net.COL4",
+       COL5: "net.COL5",
+       ROW1: "net.ROW1",
+       ROW2: "net.ROW2",
+       ROW3: "net.ROW3",
     }}
     />
+  <connector name="J_USB" standard="usb_c" />
 
 
       <pinheader
-      name="J_left_connector"
-      pinCount={8}
+      name="J_left_connector_top"
+      pinCount={4}
       pitch="2.54mm"
       footprint="pinrow4"
       gender="male"
       showSilkscreenPinLabels
       pinLabels={[ "COL1", "COL2", "COL3", "COL4"]}
-       
-      pcbX={41.82}
+      
+      pcbX={46}
       pcbY={8.63}
       pcbRotation={90}
       schSectionName="keyheader"
    connections={{
-       col1: "KB.COL1",
-       col2: "KB.COL2",
-       col3: "KB.COL3",
-       col4: "KB.COL4",
-       col5: "KB.COL5",
-       row1: "KB.ROW1",
-       row2: "KB.ROW2",
-       row3: "KB.ROW3",
+       COL1: "net.COL1",
+       COL2: "net.COL2",
+       COL3: "net.COL3",
+       COL4: "net.COL4",
     }}/>
- 
+   <pinheader
+      name="J_left_connector_bottom"
+      pinCount={4}
+      pitch="2.54mm"
+      footprint="pinrow4"
+      gender="female"
+      showSilkscreenPinLabels
+      pinLabels={[ "COL5", "ROW1", "ROW2", "ROW3"]}
+      
+      pcbX={46.6}
+      pcbY={-12}
+      pcbRotation={90}
+      schSectionName="J_left_connector_bottom"
+   connections={{
+       COL5: "net.COL5",
+       ROW1: "net.ROW1",
+       ROW2: "net.ROW2",
+       ROW3: "net.ROW3",
+    }}/>
     <KeyMatrix
       layout={layouts.tileboard}
       colToMicroPin={[
