@@ -23,12 +23,12 @@ export const KeyHotSocket = (props: Props) => {
           <hole
             pcbX="3.1749999999999545mm"
             pcbY="-1.2699999999999818mm"
-            diameter="2.9999939999999996mm"
+            diameter="3mm"
           />
           <hole
             pcbX="-3.1749999999999545mm"
             pcbY="1.2700000000000955mm"
-            diameter="2.9999939999999996mm"
+            diameter="3mm"
           />
 
           <smtpad

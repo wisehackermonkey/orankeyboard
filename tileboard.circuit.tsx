@@ -145,9 +145,20 @@ const KeyMatrix = ({
 }
 
 export default () => (
-  <board width={"95mm"} height={"57mm"} title="tileboard" layers={2}
+  <board 
+  width={"95mm"}
+   height={"57mm"} 
+   title="tileboard" layers={2}
   
+//    autorouterEffortLevel="100x"
   >
+
+    <copperpour
+    connectsTo="net.GND"
+    layer="top"
+    padMargin="0.45mm"
+    useThermalReliefs
+  />
     <hole pcbX={-28} pcbY={9.5} diameter="3mm" />
     <hole pcbX={-28} pcbY={-9.5} diameter="3mm" />
     <hole pcbX={29} pcbY={9.5} diameter="3mm" />
@@ -177,6 +188,51 @@ export default () => (
     }}
     />
 
+
+
+     <pinheader
+      name="J_center_top_connector"
+      pinCount={5}
+      pitch="2.54mm"
+      footprint="pinrow5"
+      gender="male"
+      pcbRotation={180}
+      doNotPlace={true}
+      showSilkscreenPinLabels
+      pinLabels={[ "COL1", "COL2", "COL3", "COL4", "COL5"]}
+       
+      pcbX={0}
+      pcbY={27.4}
+      schSectionName="J_center_top_connector"
+   connections={{
+       COL1: "J_center_connector.COL1",
+       COL2: "J_center_connector.COL2",
+       COL3: "J_center_connector.COL3",
+       COL4: "J_center_connector.COL4",
+       COL5: "J_center_connector.COL5"
+    }}
+    />
+   <pinheader
+      name="J_bottom_connector"
+      pinCount={5}
+      pitch="2.54mm"
+      footprint="pinrow5"
+      gender="male"
+      doNotPlace={true}
+      showSilkscreenPinLabels
+      pinLabels={[ "COL1", "COL2", "COL3", "COL4", "COL5"]}
+       
+      pcbX={0}
+      pcbY={-27}
+      schSectionName="J_bottom_connector"
+   connections={{
+       COL1: "J_center_connector.COL1",
+       COL2: "J_center_connector.COL2",
+       COL3: "J_center_connector.COL3",
+       COL4: "J_center_connector.COL4",
+       COL5: "J_center_connector.COL5"
+    }}
+    />
 <pinheader
       name="J_right_connector_top"
       pinCount={4}
