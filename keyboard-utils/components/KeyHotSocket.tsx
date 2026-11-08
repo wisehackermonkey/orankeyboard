@@ -49,29 +49,6 @@ export const KeyHotSocket = (props: Props) => {
           />
 
 
-               <testpoint
-          name={`${props.name}_t`}
-          footprintVariant="pad"
-          padShape="circle"
-          padDiameter="1mm"
-          layer="bottom"
-          pcbX={"6.7mm"}
-          pcbY={"-3.260mm"}
-          />
-
-          <testpoint
-          name={`${props.name}_t2`}
-          footprintVariant="pad"
-          padShape="circle"
-          padDiameter="1mm"
-          layer="bottom"
-          pcbX={"-6mm"}
-          pcbY={"-3.260mm"}
-
-          />
-          <trace from={`${props.name}_t`} to={`${props.name}.pin1`}/>
-          <trace from={`${props.name}_t2`} to={`${props.name}.pin2`}/>
-
           <silkscreenpath
             route={[
               { x: -5.461000000000013, y: -0.4611370000000079 },
