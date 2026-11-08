@@ -144,11 +144,13 @@ const KeyMatrix = ({
 }
 
 export default () => (
-  <board width={"95mm"} height={"57mm"} title="tileboard" layers={2}>
-    {/* <hole pcbX={-30} pcbY={10} diameter="3mm" />
-    <hole pcbX={-30} pcbY={-10} diameter="3mm" />
-    <hole pcbX={30} pcbY={10} diameter="3mm" />
-    <hole pcbX={30} pcbY={-10} diameter="3mm" /> */}
+  <board width={"95mm"} height={"57mm"} title="tileboard" layers={2}
+  
+  >
+    <hole pcbX={-28} pcbY={9.5} diameter="3mm" />
+    <hole pcbX={-28} pcbY={-9.5} diameter="3mm" />
+    <hole pcbX={29} pcbY={9.5} diameter="3mm" />
+    <hole pcbX={29} pcbY={-9.5} diameter="3mm" />
     <pinheader
       name="J_header"
       pinCount={8}
