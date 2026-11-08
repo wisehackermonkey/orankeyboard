@@ -115,7 +115,7 @@ const PIN_TABLE = [
   ["GND3"], // 80
 ] as const
 
-export type RP2350BPinLabel = (typeof PIN_TABLE)[number][number]
+export type RP2350B = (typeof PIN_TABLE)[number][number]
 
 const pinLabels: Record<string, readonly string[]> = Object.fromEntries([
   ...PIN_TABLE.map((labels, i) => [`pin${i + 1}`, labels]),
