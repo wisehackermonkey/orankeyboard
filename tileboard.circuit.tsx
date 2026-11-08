@@ -14,7 +14,8 @@ interface KeyMatrixProps {
   schX?: number
   schY?: number
 }
-
+const KEYMATRIX_OFFSET_X =0
+const KEYMATRIX_OFFSET_Y =3.5
 const KeyMatrix = ({
   layout,
   rowToMicroPin,
@@ -46,6 +47,7 @@ const KeyMatrix = ({
             schY={-1}
             layer="bottom"
           />
+          
         )}
         {colPin !== undefined && (
           <trace from={`.${key.name} .pin2`} to={colPin} />
@@ -117,8 +119,8 @@ const KeyMatrix = ({
           return (
             <group key={groupKey}>
               {groupKeys.map((key) => {
-             const relX = key.x + key.width / 2 - (minX + maxX) / 2
-const relY = key.y + key.height / 2 - (minY + maxY) / 2
+             const relX = KEYMATRIX_OFFSET_X+key.x + key.width / 2 - (minX + maxX) / 2
+            const relY = KEYMATRIX_OFFSET_Y+key.y + key.height / 2 - (minY + maxY) / 2
 
                 return (
                   <group
@@ -143,10 +145,10 @@ const relY = key.y + key.height / 2 - (minY + maxY) / 2
 
 export default () => (
   <board width={"95mm"} height={"57mm"} title="tileboard" layers={2}>
-    <hole pcbX={-30} pcbY={10} diameter="3mm" />
+    {/* <hole pcbX={-30} pcbY={10} diameter="3mm" />
     <hole pcbX={-30} pcbY={-10} diameter="3mm" />
     <hole pcbX={30} pcbY={10} diameter="3mm" />
-    <hole pcbX={30} pcbY={-10} diameter="3mm" />
+    <hole pcbX={30} pcbY={-10} diameter="3mm" /> */}
     <pinheader
       name="J_header"
       pinCount={8}
@@ -157,7 +159,7 @@ export default () => (
       pinLabels={[ "COL1", "COL2", "COL3", "COL4", "COL5","ROW1", "ROW2","ROW3",]}
        
       pcbX={0}
-      pcbY={6}
+      pcbY={9.1}
       schSectionName="keyheader"
    connections={{
        COL1: "net.COL1",
@@ -183,7 +185,7 @@ export default () => (
       pinLabels={[ "COL1", "COL2", "COL3", "COL4"]}
       
       pcbX={46}
-      pcbY={8.63}
+      pcbY={11.2}
       pcbRotation={90}
       schSectionName="keyheader"
    connections={{
@@ -201,8 +203,8 @@ export default () => (
       showSilkscreenPinLabels
       pinLabels={[ "COL5", "ROW1", "ROW2", "ROW3"]}
       
-      pcbX={46.6}
-      pcbY={-12}
+      pcbX={46}
+      pcbY={-6.7}
       pcbRotation={90}
       schSectionName="J_left_connector_bottom"
    connections={{
