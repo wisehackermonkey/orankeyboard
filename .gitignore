@@ -28,3 +28,6 @@ yarn-error.log*
 # tscircuit cache
 .tscircuit/
 tmp-*
+
+arduino/sketch/libraries/*
+!arduino/sketch/libraries/TFT_eSPI/User_Setup.h
