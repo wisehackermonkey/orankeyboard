@@ -37,20 +37,26 @@ TFT_eSPI tft = TFT_eSPI(320,480);
 void setup() {
   // Start the tft display and set it to black
   tft.init();
-  tft.setRotation(1); //This is the display in landscape
+  tft.setRotation(1); //This is the display in landscape options are 0,1,2,3
   
   // Clear the screen before writing to it
-  tft.fillScreen(TFT_BLACK);
+  // tft.fillScreen(TFT_BLACK);
+  tft.fillScreen(TFT_WHITE);
 
-  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.setTextColor( TFT_BLACK,TFT_WHITE);
   int x = 5;
   int y = 10;
   int fontNum = 2; 
-  tft.drawString("Hello", x, y, fontNum); // Left Aligned
-  x = 480 /2;
-  y += 16;
-  tft.setTextColor(TFT_BLUE, TFT_BLACK);
-  tft.drawCentreString("World", x, y, fontNum);
+  tft.drawString("Orans WriterDeck v1", x, y, fontNum); // Left Aligned
+  // x = 480 /2;
+  x = 10;
+  // y += 16;
+  y += 32;
+  
+  // tft.setTextColor(TFT_BLUE, TFT_WHITE);
+  tft.setTextColor(TFT_BLACK, TFT_WHITE);
+
+  tft.drawCentreString("in the beginning", x, y, fontNum);
 
 }
 
