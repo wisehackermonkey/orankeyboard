@@ -29,5 +29,5 @@ yarn-error.log*
 .tscircuit/
 tmp-*
 
-arduino/sketch/libraries/*
+# arduino/sketch/libraries/*
 !arduino/sketch/libraries/TFT_eSPI/User_Setup.h
