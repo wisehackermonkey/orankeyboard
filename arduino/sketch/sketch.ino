@@ -1,66 +1,80 @@
-/*******************************************************************
-    Hello World for the ESP32-035 Cheap Yellow Display.
-    https://github.com/littleCdev/ESP32-035
-
- *******************************************************************
-    Original by
-    https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display
-
-    If you find what I do useful and would like to support me,
-    please consider becoming a sponsor on Github
-    https://github.com/sponsors/witnessmenow/
-
-    Written by Brian Lough
-    YouTube: https://www.youtube.com/brianlough
-    Twitter: https://twitter.com/witnessmenow
- *******************************************************************/
-
-// Make sure to copy the UserSetup.h file into the library as
-// per the Github Instructions. The pins are defined in there.
-
-// Font 1. Original Adafruit 8 pixel font needs ~1820 bytes in FLASH
-// Font 2. Small 16 pixel high font, needs ~3534 bytes in FLASH, 96 characters
-// Font 4. Medium 26 pixel high font, needs ~5848 bytes in FLASH, 96 characters
-// Note the following larger fonts are primarily numeric only!
-// Font 6. Large 48 pixel font, needs ~2666 bytes in FLASH, only characters 1234567890:-.apm
-// Font 7. 7 segment 48 pixel font, needs ~2438 bytes in FLASH, only characters 1234567890:-.
-// Font 8. Large 75 pixel font needs ~3256 bytes in FLASH, only characters 1234567890:-.
-
+#include <NimBLEDevice.h>
 #include <TFT_eSPI.h>
-// A library for interfacing with LCD displays
-//
-// Can be installed from the library manager (Search for "TFT_eSPI")
-//https://github.com/Bodmer/TFT_eSPI
 
-TFT_eSPI tft = TFT_eSPI(320,480);
+TFT_eSPI tft;
+NimBLEUUID hidSvc((uint16_t)0x1812);
+NimBLEUUID reportChr((uint16_t)0x2A4D);
+NimBLEAdvertisedDevice* target = nullptr;
+uint8_t prev[8] = {0};
+
+char hidToAscii(uint8_t k, bool shift) {
+  if (k >= 0x04 && k <= 0x1D) return (shift ? 'A' : 'a') + (k - 0x04);
+  if (k >= 0x1E && k <= 0x26) return '1' + (k - 0x1E);
+  if (k == 0x27) return '0';
+  if (k == 0x28) return '\n';
+  if (k == 0x2A) return '\b';
+  if (k == 0x2C) return ' ';
+  return 0;
+}
+
+void onReport(NimBLERemoteCharacteristic* c, uint8_t* d, size_t len, bool notify) {
+  if (len < 8) return;
+  if (len > 8) { d += len - 8; }          // some keyboards prepend a report ID
+  bool shift = d[0] & 0x22;
+  for (int i = 2; i < 8; i++) {
+    if (!d[i]) continue;
+    bool wasDown = false;
+    for (int j = 2; j < 8; j++) if (prev[j] == d[i]) wasDown = true;
+    if (wasDown) continue;
+    char ch = hidToAscii(d[i], shift);
+    if (ch == '\b') tft.print(' ');
+    else if (ch) tft.print(ch);
+  }
+  memcpy(prev, d, 8);
+}
+
+// NimBLE-Arduino 2.x: NimBLEScanCallbacks replaces NimBLEAdvertisedDeviceCallbacks
+class ScanCB : public NimBLEScanCallbacks {
+  void onResult(const NimBLEAdvertisedDevice* dev) override {
+    if (!target && dev->isAdvertisingService(hidSvc)) {
+      target = new NimBLEAdvertisedDevice(*dev);
+      NimBLEDevice::getScan()->stop();
+    }
+  }
+};
 
 void setup() {
-  // Start the tft display and set it to black
-  tft.init();
-  tft.setRotation(1); //This is the display in landscape options are 0,1,2,3
-  
-  // Clear the screen before writing to it
-  // tft.fillScreen(TFT_BLACK);
-  tft.fillScreen(TFT_WHITE);
+  Serial.begin(115200);
+  tft.init(); tft.setRotation(1); tft.fillScreen(TFT_BLACK);
+  tft.setTextColor(TFT_YELLOW); tft.setTextSize(2);
+  pinMode(21, OUTPUT); digitalWrite(21, HIGH);   // CYD backlight
 
-  tft.setTextColor( TFT_BLACK,TFT_WHITE);
-  int x = 5;
-  int y = 10;
-  int fontNum = 2; 
-  tft.drawString("Orans WriterDeck v1", x, y, fontNum); // Left Aligned
-  // x = 480 /2;
-  x = 10;
-  // y += 16;
-  y += 32;
-  
-  // tft.setTextColor(TFT_BLUE, TFT_WHITE);
-  tft.setTextColor(TFT_BLACK, TFT_WHITE);
+  NimBLEDevice::init("");
+  NimBLEDevice::setSecurityAuth(true, true, true);
 
-  tft.drawCentreString("in the beginning", x, y, fontNum);
+  NimBLEScan* scan = NimBLEDevice::getScan();
+  scan->setScanCallbacks(new ScanCB(), false);
+  scan->setActiveScan(true);
+  tft.println("Put keyboard in pairing mode...");
+  scan->start(30000, false);                     // 2.x: duration is in milliseconds, non-blocking
+  while (!target && scan->isScanning()) delay(100);
 
+  if (!target) { tft.println("No keyboard found"); return; }
+  tft.println("Found, connecting...");
+
+  NimBLEClient* client = NimBLEDevice::createClient();
+  if (!client->connect(target)) { tft.println("Connect failed"); return; }
+  client->secureConnection();
+
+  NimBLERemoteService* svc = client->getService(hidSvc);
+  if (!svc) { tft.println("No HID service"); return; }
+
+  // 2.x: returns a const vector reference, so no dereference
+  for (auto chr : svc->getCharacteristics(true)) {
+    if (chr->getUUID() == reportChr && chr->canNotify())
+      chr->subscribe(true, onReport);
+  }
+  tft.fillScreen(TFT_BLACK); tft.setCursor(0, 0);
 }
 
-void loop() {
-  // put your main code here, to run repeatedly:
-
-}
+void loop() { delay(100); }
