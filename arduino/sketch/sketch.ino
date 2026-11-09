@@ -1,29 +1,60 @@
-/*
- * This Arduino UNO R4 code was developed by newbiely.com
- *
- * This Arduino UNO R4 code is made available for public use without any restriction
- *
- * For comprehensive instructions and wiring diagrams, please visit:
- * https://newbiely.com/tutorials/arduino-uno-r4/arduino-uno-r4-servo-motor
- */
+/*******************************************************************
+    Hello World for the ESP32-035 Cheap Yellow Display.
+    https://github.com/littleCdev/ESP32-035
 
-#include <Servo.h>
+ *******************************************************************
+    Original by
+    https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display
 
-Servo servo;  // Initialize a Servo object to manage a servo
+    If you find what I do useful and would like to support me,
+    please consider becoming a sponsor on Github
+    https://github.com/sponsors/witnessmenow/
+
+    Written by Brian Lough
+    YouTube: https://www.youtube.com/brianlough
+    Twitter: https://twitter.com/witnessmenow
+ *******************************************************************/
+
+// Make sure to copy the UserSetup.h file into the library as
+// per the Github Instructions. The pins are defined in there.
+
+// Font 1. Original Adafruit 8 pixel font needs ~1820 bytes in FLASH
+// Font 2. Small 16 pixel high font, needs ~3534 bytes in FLASH, 96 characters
+// Font 4. Medium 26 pixel high font, needs ~5848 bytes in FLASH, 96 characters
+// Note the following larger fonts are primarily numeric only!
+// Font 6. Large 48 pixel font, needs ~2666 bytes in FLASH, only characters 1234567890:-.apm
+// Font 7. 7 segment 48 pixel font, needs ~2438 bytes in FLASH, only characters 1234567890:-.
+// Font 8. Large 75 pixel font needs ~3256 bytes in FLASH, only characters 1234567890:-.
+
+#include <TFT_eSPI.h>
+// A library for interfacing with LCD displays
+//
+// Can be installed from the library manager (Search for "TFT_eSPI")
+//https://github.com/Bodmer/TFT_eSPI
+
+TFT_eSPI tft = TFT_eSPI(320,480);
 
 void setup() {
-  servo.attach(9);  // Connects the servo on pin 9 to the servo object
-  servo.write(0);   // Moves the servo to 0 degrees immediately upon startup
+  // Start the tft display and set it to black
+  tft.init();
+  tft.setRotation(1); //This is the display in landscape
+  
+  // Clear the screen before writing to it
+  tft.fillScreen(TFT_BLACK);
+
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  int x = 5;
+  int y = 10;
+  int fontNum = 2; 
+  tft.drawString("Hello", x, y, fontNum); // Left Aligned
+  x = 480 /2;
+  y += 16;
+  tft.setTextColor(TFT_BLUE, TFT_BLACK);
+  tft.drawCentreString("World", x, y, fontNum);
+
 }
 
 void loop() {
-  for (int pos = 0; pos <= 180; pos += 1) {  // Gradually move the servo from 0 to 180 degrees
-    servo.write(pos);  // Set servo position to 'pos' degrees
-    delay(10);         // Delay 10ms to allow the servo to reach the new position
-  }
+  // put your main code here, to run repeatedly:
 
-  for (int pos = 180; pos >= 0; pos -= 1) {  // Gradually move the servo from 180 back to 0 degrees
-    servo.write(pos);                        // Set servo position to 'pos' degrees
-    delay(10);                               // Delay 10ms to allow the servo to reach the new position
-  }
 }

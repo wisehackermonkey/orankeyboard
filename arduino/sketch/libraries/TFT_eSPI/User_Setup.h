@@ -128,7 +128,7 @@
 // driven with a PWM signal or turned OFF/ON then this must be handled by the user
 // sketch. e.g. with digitalWrite(TFT_BL, LOW);
 
-#define TFT_BL   21            // LED back-light control pin
+#define TFT_BL   27            // LED back-light control pin, fixed from standard CYD
 #define TFT_BACKLIGHT_ON HIGH  // Level to turn ON back-light (HIGH or LOW)
 
 
@@ -205,8 +205,8 @@
 
 #define TFT_MISO 12
 #define TFT_MOSI 13
-#define TFT_SCLK 14
-#define TFT_CS   15  // Chip select control pin
+#define TFT_SCLK 14 
+#define TFT_CS   15  // Chip select control pin 
 #define TFT_DC    2  // Data Command control pin
 //#define TFT_RST   4  // Reset pin (could connect to RST pin)
 #define TFT_RST  -1  // Set TFT_RST to -1 if display RESET is connected to ESP32 board RST
