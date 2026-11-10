@@ -1,7 +1,7 @@
 #include <NimBLEDevice.h>
 #include <TFT_eSPI.h>
 
-TFT_eSPI tft;
+TFT_eSPI tft = TFT_eSPI(320,480);
 NimBLEUUID hidSvc((uint16_t)0x1812);
 NimBLEUUID reportChr((uint16_t)0x2A4D);
 NimBLEAdvertisedDevice* target = nullptr;
@@ -44,6 +44,8 @@ class ScanCB : public NimBLEScanCallbacks {
 };
 
 void setup() {
+  pinMode(TFT_BL, OUTPUT);
+  analogWrite(TFT_BL, 100); // Lower brightness (0-255)
   Serial.begin(115200);
   tft.init(); tft.setRotation(1); tft.fillScreen(TFT_BLACK);
   tft.setTextColor(TFT_YELLOW); tft.setTextSize(2);
@@ -78,3 +80,4 @@ void setup() {
 }
 
 void loop() { delay(100); }
+
