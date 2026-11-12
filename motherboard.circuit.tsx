@@ -47,6 +47,11 @@ export const Motherboard = () => (
     layer={"bottom"}
     connectsTo="net.GND"
     />
+    <net name="V1V1" isPowerNet />
+    <net name="GND" isGroundNet />
+    <net name="VBUS" isPowerNet nominalTraceWidth="0.3mm" />
+    <net name="V3V3" isPowerNet />
+
     {/* mcu */}
     <RP2350B
     name="U1"
@@ -55,19 +60,54 @@ export const Motherboard = () => (
     />
         <group>
 
+            <group
+                //voltage regulator group
+                pcbX={2.2}
+            >
+                {/* RP2350 datasheet 6.3.8.1: clear copper immediately below LX and the
+		    inductor on layer 2; retain the other layers for return connectivity. */}
+                <keepout
+                    shape="rect"
+                    pcbX={2+OFFSET_X_RIGHT+OSSILATOR_OFFSET_X}
+                    pcbY={4.9+OFFSET_Y_UP+OSSILATOR_OFFSET_Y}
+                    width="3.2mm"
+                    height="5mm"
+                    layers={["bottom"]}
+                />
+                <inductor
+                //voltage regulator group
+                name="L1"
+                inductance="3.3uH"
+                maxCurrentRating="2.1A"
+                footprint="res_p1.999996mm_pw0.999998mm_ph1.5999968mm"
+                supplierPartNumbers={{ jlcpcb: ["C42411119"] }}
+                manufacturerPartNumber="AOTA-B201610S3R3-101-T"
+                pcbX={2+OFFSET_X_RIGHT+OSSILATOR_OFFSET_X}
+                pcbY={3.7+OFFSET_Y_UP+OSSILATOR_OFFSET_Y+1.4+1.4+1}
+                />
+                <capacitor
+                    name="C6"
+                    capacitance="4.7uF"
+                    // Murata GRM15 reflow lands: a=0.5, b=0.4, c=0.54 mm (spec p27).
+                    footprint="res_p0.9mm_pw0.4mm_ph0.54mm"
+                    supplierPartNumbers={{ jlcpcb: ["C82453"] }}
+                    maxVoltageRating="6.3V"
+                    maxDecouplingTraceLength={15}
+                    pcbX={2+OFFSET_X_RIGHT+OSSILATOR_OFFSET_X}
+                    pcbY={3.7+.5+OFFSET_Y_UP+OSSILATOR_OFFSET_Y}
+                />
+                <capacitor
+                    name="C7"
+                    capacitance="4.7uF"
+                    footprint="res_p0.9mm_pw0.4mm_ph0.54mm"
+                    supplierPartNumbers={{ jlcpcb: ["C82453"] }}
+                    maxVoltageRating="6.3V"
+                    maxDecouplingTraceLength={15}
+                    pcbX={2+OFFSET_X_RIGHT+OSSILATOR_OFFSET_X}
+                    pcbY={3.7+.5+OFFSET_Y_UP+OSSILATOR_OFFSET_Y+1.4}
+                />
+            </group>
             {/* 12MHz crystal ossilator for the raspbery pi 2350B    */}
-            <inductor
-			name="L1"
-			inductance="3.3uH"
-			maxCurrentRating="2.1A"
-			footprint="res_p1.999996mm_pw0.999998mm_ph1.5999968mm"
-			supplierPartNumbers={{ jlcpcb: ["C42411119"] }}
-			manufacturerPartNumber="AOTA-B201610S3R3-101-T"
-			pcbX={2+OFFSET_X_RIGHT+OSSILATOR_OFFSET_X}
-			pcbY={6.5+OFFSET_Y_UP+OSSILATOR_OFFSET_Y}
-		/>
-
-
 		<ABM8_272_T3 name="X1" pcbX={0} pcbY={-12.4+OFFSET_Y_DOWN} />
 
 		<resistor
@@ -90,14 +130,16 @@ export const Motherboard = () => (
 			pcbY={6.2+OFFSET_Y_UP}
 			pcbRotation={270}
 		/>
+        
 		<resistor
-			name="R7"
+		    //USB RESISTOR
+            name="R7"
 			resistance="27ohm"
 			footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C138021"] }}
 			tolerance="1%"
-			pcbX={-1.6+OFFSET_X_LEFT}
-			pcbY={8.3+OFFSET_Y_UP}
+			pcbX={2+OFFSET_X_LEFT-1.6-1.6-1.6}
+			pcbY={6.5+OFFSET_Y_UP}
 			pcbRotation={90}
 		/>
 		<resistor
@@ -106,8 +148,8 @@ export const Motherboard = () => (
 			footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C138021"] }}
 			tolerance="1%"
-			pcbX={-0.5+OFFSET_X_LEFT}
-			pcbY={8.3+OFFSET_Y_UP}
+			pcbX={2+OFFSET_X_LEFT-1.6-1.6}
+			pcbY={6.5+OFFSET_Y_UP}
 			pcbRotation={90}
 		/>
 
@@ -130,27 +172,7 @@ export const Motherboard = () => (
 			pcbX={1.58+OFFSET_X_RIGHT}
 			pcbY={-9+OFFSET_Y_DOWN}
 		/>
-		<capacitor
-			name="C6"
-			capacitance="4.7uF"
-			// Murata GRM15 reflow lands: a=0.5, b=0.4, c=0.54 mm (spec p27).
-			footprint="res_p0.9mm_pw0.4mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C82453"] }}
-			maxVoltageRating="6.3V"
-			maxDecouplingTraceLength={15}
-			pcbX={2+1+OFFSET_X_RIGHT+OSSILATOR_OFFSET_X}
-			pcbY={3.7+.4+OFFSET_Y_UP+OSSILATOR_OFFSET_Y}
-		/>
-		<capacitor
-			name="C7"
-			capacitance="4.7uF"
-			footprint="res_p0.9mm_pw0.4mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C82453"] }}
-			maxVoltageRating="6.3V"
-			maxDecouplingTraceLength={15}
-			pcbX={2-1+OFFSET_X_RIGHT+OSSILATOR_OFFSET_X}
-			pcbY={3.7+.4+OFFSET_Y_UP+OSSILATOR_OFFSET_Y}
-		/>
+		
 		<capacitor
 			name="C8"
 			capacitance="100nF"
@@ -201,9 +223,10 @@ export const Motherboard = () => (
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={-1.8+OFFSET_X_LEFT}
-			pcbY={4.3+OFFSET_Y_UP}
-			pcbRotation={180}
+			pcbX={2+OFFSET_X_LEFT-1.6-1.6-1.6-1.6}
+			pcbY={6.5+OFFSET_Y_UP}
+ 
+			pcbRotation={90}
 		/>
 		<capacitor
 			name="C13"
@@ -254,7 +277,7 @@ export const Motherboard = () => (
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={6.485+OFFSET_X_RIGHT}
+			pcbX={5.8+OFFSET_X_RIGHT}
 			pcbY={3+OFFSET_Y_UP}
 		/>
 		<capacitor
@@ -276,34 +299,62 @@ export const Motherboard = () => (
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={4.9+.35+OFFSET_X_RIGHT}
+			pcbX={5.8+OFFSET_X_RIGHT}
 			pcbY={1.7-.2+OFFSET_Y_UP}
 		/>
-		<trace name="VREG_LX" from=".U1 > .VREG_LX" to=".L1 > .pin2" maxViaCount={0} thickness="0.1mm" />
-        <trace name="U1_VREG_FB" from=".U1 > .VREG_FB" to=".C7 > .pin1" maxViaCount={0} thickness="0.1mm" />
+            <trace name="U1_IOVDD1" from=".U1 > .IOVDD1" to="net.V3V3" />
+			<trace name="U1_IOVDD2" from=".U1 > .IOVDD2" to="net.V3V3" />
+			<trace name="U1_IOVDD3" from=".U1 > .IOVDD3" to="net.V3V3" />
+			<trace name="U1_IOVDD4" from=".U1 > .IOVDD4" to="net.V3V3" />
+			<trace name="U1_IOVDD5" from=".U1 > .IOVDD5" to="net.V3V3" />
+			<trace name="U1_IOVDD6" from=".U1 > .IOVDD6" to="net.V3V3" />
+			<trace name="U1_IOVDD7" from=".U1 > .IOVDD7" to="net.V3V3" />
+			<trace name="U1_IOVDD8" from=".U1 > .IOVDD8" to="net.V3V3" />
+{/* Complete core-voltage distribution after local decoupling routes. */}
+			<trace name="U1_DVDD1" from=".C11 > .pin1" to="net.V1V1" />
+			<trace name="U1_DVDD2" from=".C10 > .pin1" to="net.V1V1" />
+			<trace name="U1_DVDD3" from=".C8 > .pin1" to="net.V1V1" />
+			<trace name="U1_VREG_FB" from=".U1 > .VREG_FB" to=".C7 > .pin1" maxViaCount={0} thickness="0.1mm" />
 
-            {/* just c3 */}
-            {/*
-             <trace from={"C3.pin1"} to={"X1.pin1"}
-            //todo add length constraint
-            />
-            <trace from={"C3.pin1"} to={"net.GND"}
-            //todo add length constraint
-            />
-            <trace from={"X1.pin1"} to={"U1.XIN"}
-            //todo add length constraint
-            />
-            <trace from={"X1.pin2"} to={"net.GND"}
-            //todo add length constraint
-            />
-            
-            <trace from={"X1.pin4"} to={"net.GND"}
-            //todo add length constraint
-            />
+			<trace name="VREG_CORE" from=".L1 > .pin1" to="net.V1V1" />
+			{/* <trace name="VREG_AVDD_R_IN" from=".R3 > .pin1" to="net.V3V3" />
+			<trace name="VREG_AVDD_C_GND" from=".C9 > .pin2" to="net.GND" thickness="0.1mm" /> */}
 
-            {/* <trace from={"X1.pin3"} to={"C4"}
-            //todo add length constraint
-            /> */}
+			<trace name="C6_V3V3" from=".C6 > .pin1" to=".U1 > .VREG_VIN" maxViaCount={0} thickness="0.1mm" />
+			<trace name="C6_GND" from=".C6 > .pin2" to="net.GND" thickness="0.1mm" />
+			<trace name="C7_V1V1" from=".C7 > .pin1" to=".L1 > .pin1" maxViaCount={0} thickness="0.1mm" />
+			<trace name="C7_GND" from=".C7 > .pin2" to=".C6 > .pin2" maxViaCount={0} thickness="0.1mm" />
+			<trace name="C8_V1V1" from=".C8 > .pin1" to=".U1 > .DVDD3" thickness="0.1mm" />
+			<trace name="C8_GND" from=".C8 > .pin2" to="net.GND" thickness="0.1mm" />
+			<trace name="C10_V1V1" from=".C10 > .pin1" to=".U1 > .DVDD2" thickness="0.1mm" />
+			<trace name="C10_GND" from=".C10 > .pin2" to="net.GND" thickness="0.1mm" />
+			<trace name="C11_V1V1" from=".C11 > .pin1" to=".U1 > .DVDD1" thickness="0.1mm" />
+			<trace name="C11_GND" from=".C11 > .pin2" to="net.GND" thickness="0.1mm" />
+			<trace name="C12_V3V3" from=".C12 > .pin1" to=".U1 > .USB_OTP_VDD" thickness="0.1mm" />
+			<trace name="C12_GND" from=".C12 > .pin2" to="net.GND" thickness="0.1mm" />
+			<trace name="C13_V3V3" from=".C13 > .pin1" to=".U1 > .IOVDD6" thickness="0.1mm" />
+			<trace name="C13_GND" from=".C13 > .pin2" to="net.GND" thickness="0.1mm" />
+			<trace name="C14_V3V3" from=".C14 > .pin1" to=".U1 > .IOVDD2" thickness="0.1mm" />
+			<trace name="C14_GND" from=".C14 > .pin2" to="net.GND" thickness="0.1mm" />
+			<trace name="C15_V3V3" from=".C15 > .pin1" to=".U1 > .IOVDD5" thickness="0.1mm" />
+			<trace name="C15_GND" from=".C15 > .pin2" to="net.GND" thickness="0.1mm" />
+			<trace name="C16_V3V3" from=".C16 > .pin1" to=".U1 > .IOVDD3" thickness="0.1mm" />
+			<trace name="C16_GND" from=".C16 > .pin2" to="net.GND" thickness="0.1mm" />
+			<trace name="C17_V3V3" from=".C17 > .pin1" to=".U1 > .ADC_AVDD" thickness="0.1mm" />
+			<trace name="C17_GND" from=".C17 > .pin2" to="net.GND" thickness="0.1mm" />
+			<trace name="C18_V3V3" from=".C18 > .pin1" to=".U1 > .IOVDD4" thickness="0.1mm" />
+			<trace name="C18_GND" from=".C18 > .pin2" to="net.GND" thickness="0.1mm" />
+
+ 			<trace name="U1_VREG_PGND" from=".U1 > .VREG_PGND" to="net.GND" maxViaCount={0} thickness="0.1mm" />
+
+            <trace name="U1_GND" from=".U1 > .GND" to="net.GND" thickness="0.1mm" />
+
+			<trace name="U1_VREG_VIN" from=".U1 > .VREG_VIN" to=".C6 > .pin1" maxViaCount={0} thickness="0.1mm" />
+            <trace name="U1_VREG_AVDD" from=".U1 > .VREG_AVDD" to=".C9 > .pin1"/>
+    
+            <trace name="VREG_AVDD_C_GND" from=".C9 > .pin2" to="net.GND" thickness="0.1mm" />
+			<trace name="U1_QSPI_IOVDD" from=".U1 > .QSPI_IOVDD" to="net.V3V3" />
+
         </group>
 
     {/* SD CARD  */}
