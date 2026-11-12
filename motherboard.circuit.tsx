@@ -47,9 +47,11 @@ const USB_GROUP_OFFSET_Y = 7.5;
 
 export const Motherboard = () => (
   <board
-  width="95mm"
-  height="57mm"
-//   routingDisabled
+    width="95mm"
+    height="57mm"
+    minTraceWidth="0.1mm"
+    defaultTraceWidth="0.15mm"
+    //   routingDisabled
   >
     {/* setup  */}
     <copperpour
