@@ -35,7 +35,7 @@ const VOLT_REG_OFFSET_Y = 6;
 
 
 const OSILATOR_OFFSET_X = 0;//mm as a group X1, r2,c3,c4,c10,c18
-const OSILATOR_OFFSET_Y = -10;
+const OSILATOR_OFFSET_Y = -9;
 
 
 const MCU_OFFSET_X = 0;
@@ -396,6 +396,17 @@ export const Motherboard = () => (
             
             <trace name="U1_VREG_FB" from=".U1 > .VREG_FB" to=".C7 > .pin1" maxViaCount={0} thickness="0.1mm" />
 		    <trace name="VREG_LX" from=".U1 > .VREG_LX" to=".L1 > .pin2" maxViaCount={0} thickness="0.1mm" />
+
+        <trace name="XIN" from=".U1 > .XIN" to=".X1 > .pin1" thickness="0.1mm" />
+        <trace name="XOUT_MCU" from=".U1 > .XOUT" to=".R2 > .pin1" thickness="0.1mm" />
+        <trace name="XOUT_CRYSTAL" from=".R2 > .pin2" to=".X1 > .pin3" thickness="0.1mm" />
+        <trace name="C3_XIN" from=".C3 > .pin1" to=".U1 > .XIN" thickness="0.1mm" />
+        <trace name="C3_GND" from=".C3 > .pin2" to=".X1 > .pin4" thickness="0.1mm" />
+        <trace name="C4_XOUT" from=".C4 > .pin1" to=".X1 > .pin3" thickness="0.1mm" />
+        <trace name="C4_GND" from=".C4 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="X1_GND1" from=".X1 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="X1_GND2" from=".X1 > .pin4" to="net.GND" thickness="0.1mm" />
+
 
 			<trace name="VREG_CORE" from=".L1 > .pin1" to="net.V1V1" />
 			{/* <trace name="VREG_AVDD_R_IN" from=".R3 > .pin1" to="net.V3V3" />
