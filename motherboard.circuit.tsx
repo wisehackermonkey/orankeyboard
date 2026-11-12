@@ -58,6 +58,8 @@ export const Motherboard = () => (
         connectsTo="net.GND"
         clearance="0.2mm"
         boardEdgeMargin="0.3mm"
+        padMargin="0.45mm"      
+
         useThermalReliefs
     />
     <net name="V1V1" isPowerNet />
@@ -302,7 +304,7 @@ export const Motherboard = () => (
                 maxDecouplingTraceLength={15}
                 pcbX={10}
                 pcbY={-10}
-                pcbRotation={270}
+                pcbRotation={90}
             />  
 		  <capacitor
 			name="C21"
@@ -354,19 +356,19 @@ export const Motherboard = () => (
 			pcbX={5.8+OFFSET_X_RIGHT}
 			pcbY={OFFSET_Y_DOWN}
 		/>
-	    <capacitor
+	    
+       
+        */}
+        <capacitor
 			name="C20"
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={5.8+OFFSET_X_RIGHT}
-			pcbY={OFFSET_Y_DOWN}
+			pcbX={9}
+			pcbY={4}
 		/>
-       
-        */}
-        
           <capacitor
                 name="C17"
                 capacitance="100nF"
@@ -423,6 +425,12 @@ export const Motherboard = () => (
 			<trace name="C17_GND" from=".C17 > .pin2" to="net.GND" thickness="0.1mm" />
 			<trace name="C18_V3V3" from=".C18 > .pin1" to=".U1 > .IOVDD4" thickness="0.1mm" />
 			<trace name="C18_GND" from=".C18 > .pin2" to="net.GND" thickness="0.1mm" />
+
+	        <trace name="C20_V3V3" from=".C20 > .pin1" to=".U1 > .IOVDD6" thickness="0.1mm" />
+			<trace name="C20_GND" from=".C20 > .pin2" to="net.GND" thickness="0.1mm" />
+
+	        <trace name="C21_V3V3" from=".C21 > .pin1" to=".U1 > .IOVDD2" thickness="0.1mm" />
+			<trace name="C21_GND" from=".C21 > .pin2" to="net.GND" thickness="0.1mm" />
 
  			<trace name="U1_VREG_PGND" from=".U1 > .VREG_PGND" to="net.GND" maxViaCount={0} thickness="0.1mm" />
 
