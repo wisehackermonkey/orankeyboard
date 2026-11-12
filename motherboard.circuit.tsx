@@ -408,10 +408,7 @@ export const Motherboard = () => (
         <trace name="X1_GND2" from=".X1 > .pin4" to="net.GND" thickness="0.1mm" />
 
 
-			<trace name="VREG_CORE" from=".L1 > .pin1" to="net.V1V1" />
-			{/* <trace name="VREG_AVDD_R_IN" from=".R3 > .pin1" to="net.V3V3" />
-			<trace name="VREG_AVDD_C_GND" from=".C9 > .pin2" to="net.GND" thickness="0.1mm" /> */}
-
+	
 			<trace name="C6_V3V3" from=".C6 > .pin1" to=".U1 > .VREG_VIN" maxViaCount={0} thickness="0.1mm" />
 			<trace name="C6_GND" from=".C6 > .pin2" to="net.GND" thickness="0.1mm" />
 			<trace name="C7_V1V1" from=".C7 > .pin1" to=".L1 > .pin1" maxViaCount={0} thickness="0.1mm" />
@@ -447,12 +444,32 @@ export const Motherboard = () => (
 
             <trace name="U1_GND" from=".U1 > .GND" to="net.GND" thickness="0.1mm" />
 
+    		<trace name="VREG_CORE" from=".L1 > .pin1" to="net.V1V1" />
 			<trace name="U1_VREG_VIN" from=".U1 > .VREG_VIN" to=".C6 > .pin1" maxViaCount={0} thickness="0.1mm" />
             <trace name="U1_VREG_AVDD" from=".U1 > .VREG_AVDD" to=".C9 > .pin1"/>
-    
+			<trace name="VREG_AVDD_R_IN" from=".R3 > .pin1" to="net.V3V3" />
+            <trace name="VREG_AVDD_R_OUT" from=".R3 > .pin2" to=".U1 > .VREG_AVDD" maxViaCount={0} thickness="0.1mm" />
+
+			<trace name="VREG_AVDD_C_GND" from=".C9 > .pin2" to="net.GND" thickness="0.1mm" />
+
             <trace name="VREG_AVDD_C_GND" from=".C9 > .pin2" to="net.GND" thickness="0.1mm" />
 			<trace name="U1_QSPI_IOVDD" from=".U1 > .QSPI_IOVDD" to="net.V3V3" />
 
+            <trace name="U1_IOVDD7" from=".U1 > .IOVDD7" to="net.V3V3" />
+            <trace name="U1_IOVDD8" from=".U1 > .IOVDD8" to="net.V3V3" />
+            <trace name="C20_V3V3" from=".C20 > .pin1" to=".U1 > .IOVDD6" thickness="0.1mm" />
+            <trace name="C20_GND" from=".C20 > .pin2" to="net.GND" thickness="0.1mm" />
+            <trace name="C21_V3V3" from=".C21 > .pin1" to=".U1 > .IOVDD2" thickness="0.1mm" />
+            <trace name="C21_GND" from=".C21 > .pin2" to="net.GND" thickness="0.1mm" />
+            <trace name="U1_VREG_AVDD" from=".U1 > .VREG_AVDD" to=".C9 > .pin1"/>
+
+
+
+                        
+            <trace name="USB_DP_MCU" from=".U1 > .USB_DP" to=".R7 > .pin1" />
+            <trace name="USB_DP_OUTPUT" from=".R7 > .pin2" to="net.USB_DP_OUT" />
+            <trace name="USB_DM_MCU" from=".U1 > .USB_DM" to=".R8 > .pin1" />
+            <trace name="USB_DM_OUTPUT" from=".R8 > .pin2" to="net.USB_DM_OUT" />
         </group>
 
     {/* SD CARD  */}
