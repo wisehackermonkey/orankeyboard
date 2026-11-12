@@ -49,7 +49,7 @@ export const Motherboard = () => (
   <board
   width="95mm"
   height="57mm"
-  routingDisabled
+//   routingDisabled
   >
     {/* setup  */}
     <copperpour
