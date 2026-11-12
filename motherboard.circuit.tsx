@@ -1,3 +1,4 @@
+//motherboard.circuit.tsx
 // need sd card
 // usb c data
 // usb c power
@@ -29,18 +30,26 @@ const OFFSET_Y_UP = 1; //mm
 const OFFSET_Y_DOWN = -1; //mm  
 
 
-const OSSILATOR_OFFSET_X = 2.9;//mm as a group L1,C7,C6
-const OSSILATOR_OFFSET_Y = 5;
+const VOLT_REG_OFFSET_X = 2.9;//mm as a group L1,C7,C6
+const VOLT_REG_OFFSET_Y = 6;
+
+
+const OSILATOR_OFFSET_X = 0;//mm as a group X1, r2,c3,c4,c10,c18
+const OSILATOR_OFFSET_Y = -10;
+
 
 const MCU_OFFSET_X = 0;
 const MCU_OFFSET_Y = 0;
+
+const USB_GROUP_OFFSET_X = 2.5;
+const USB_GROUP_OFFSET_Y = 7.5;
 
 
 export const Motherboard = () => (
   <board
   width="95mm"
   height="57mm"
-//   routingDisabled
+  routingDisabled
   >
     {/* setup  */}
     <copperpour
@@ -62,122 +71,253 @@ export const Motherboard = () => (
     pcbX={0+MCU_OFFSET_X}
     pcbY={-1.1+MCU_OFFSET_Y}
     />
-        <group>
-
-            <group
-                //voltage regulator group
-                pcbX={OSSILATOR_OFFSET_X}
-                pcbY={OSSILATOR_OFFSET_Y}
-            >
-                {/* RP2350 datasheet 6.3.8.1: clear copper immediately below LX and the
-		    inductor on layer 2; retain the other layers for return connectivity. */}
-                <keepout
-                    shape="rect"
-                    pcbX={0}
-                    pcbY={1.7}
-                    width="3.2mm"
-                    height="5mm"
-                    layers={["bottom"]}
-                />
-                <inductor
-                //voltage regulator group
-                name="L1"
-                inductance="3.3uH"
-                maxCurrentRating="2.1A"
-                footprint="res_p1.999996mm_pw0.999998mm_ph1.5999968mm"
-                supplierPartNumbers={{ jlcpcb: ["C42411119"] }}
-                manufacturerPartNumber="AOTA-B201610S3R3-101-T"
+    <group>
+        
+        <group
+            //voltage regulator group
+            pcbX={VOLT_REG_OFFSET_X}
+            pcbY={VOLT_REG_OFFSET_Y}
+        >
+            {/* RP2350 datasheet 6.3.8.1: clear copper immediately below LX and the
+        inductor on layer 2; retain the other layers for return connectivity. */}
+            <keepout
+                shape="rect"
                 pcbX={0}
-                pcbY={1.4+1.4+.5}
-                />
-                <capacitor
-                    name="C6"
-                    capacitance="4.7uF"
-                    // Murata GRM15 reflow lands: a=0.5, b=0.4, c=0.54 mm (spec p27).
-                    footprint="res_p0.9mm_pw0.4mm_ph0.54mm"
-                    supplierPartNumbers={{ jlcpcb: ["C82453"] }}
-                    maxVoltageRating="6.3V"
-                    maxDecouplingTraceLength={15}
-                    pcbX={0}
-                    pcbY={0}
-                />
-                <capacitor
-                    name="C7"
-                    capacitance="4.7uF"
-                    footprint="res_p0.9mm_pw0.4mm_ph0.54mm"
-                    supplierPartNumbers={{ jlcpcb: ["C82453"] }}
-                    maxVoltageRating="6.3V"
-                    maxDecouplingTraceLength={15}
-                    pcbX={0}
-                    pcbY={0+1.4}
-                />
-            </group>
-            {/* 12MHz crystal ossilator for the raspbery pi 2350B    */}
-		<ABM8_272_T3 name="X1" pcbX={0} pcbY={-12.4+OFFSET_Y_DOWN} />
+                pcbY={1.7}
+                width="3.2mm"
+                height="5mm"
+                layers={["bottom"]}
+            />
+            <inductor
+            //voltage regulator group
+            name="L1"
+            inductance="3.3uH"
+            maxCurrentRating="2.1A"
+            footprint="res_p1.999996mm_pw0.999998mm_ph1.5999968mm"
+            supplierPartNumbers={{ jlcpcb: ["C42411119"] }}
+            manufacturerPartNumber="AOTA-B201610S3R3-101-T"
+            pcbX={0}
+            pcbY={1.4+1.4+.5}
+            />
+            <capacitor
+                name="C6"
+                capacitance="4.7uF"
+                // Murata GRM15 reflow lands: a=0.5, b=0.4, c=0.54 mm (spec p27).
+                footprint="res_p0.9mm_pw0.4mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C82453"] }}
+                maxVoltageRating="6.3V"
+                maxDecouplingTraceLength={15}
+                pcbX={0}
+                pcbY={0}
+            />
+            <capacitor
+                name="C7"
+                capacitance="4.7uF"
+                footprint="res_p0.9mm_pw0.4mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C82453"] }}
+                maxVoltageRating="6.3V"
+                maxDecouplingTraceLength={15}
+                pcbX={0}
+                pcbY={0+1.4}
+            />
 
-		<resistor
-			name="R2"
-			resistance="1kohm"
-			footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C106235"] }}
-			tolerance="1%"
-			pcbX={0}
-			pcbY={-8+OFFSET_Y_DOWN}
-			pcbRotation={270}
-		/>
+            
 		<resistor
 			name="R3"
 			resistance="33ohm"
 			footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C138002"] }}
 			tolerance="1%"
-			pcbX={4.8+OFFSET_X_RIGHT}
-			pcbY={6.2+OFFSET_Y_UP}
+			pcbX={1.8*2}
+			pcbY={1.8*0}
 			pcbRotation={270}
 		/>
         
-		<resistor
-		    //USB RESISTOR
-            name="R7"
-			resistance="27ohm"
-			footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C138021"] }}
-			tolerance="1%"
-			pcbX={2+OFFSET_X_LEFT-1.6-1.6-1.6}
-			pcbY={6.5+OFFSET_Y_UP}
-			pcbRotation={90}
-		/>
-		<resistor
-			name="R8"
-			resistance="27ohm"
-			footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C138021"] }}
-			tolerance="1%"
-			pcbX={2+OFFSET_X_LEFT-1.6-1.6}
-			pcbY={6.5+OFFSET_Y_UP}
-			pcbRotation={90}
-		/>
 
 		<capacitor
-			name="C3"
-			capacitance="15pF"
+			name="C9"
+			capacitance="4.7uF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C76950"] }}
-			maxVoltageRating="50V"
-			pcbX={-1.4+OFFSET_X_LEFT}
-			pcbY={-9+OFFSET_Y_DOWN}
-			pcbRotation={180}
+			supplierPartNumbers={{ jlcpcb: ["C82453"] }}
+			maxVoltageRating="6.3V"
+			maxDecouplingTraceLength={15}
+			pcbX={1.8*2}
+			pcbY={1.8*1}
+			pcbRotation={270}
 		/>
-		<capacitor
-			name="C4"
-			capacitance="15pF"
+	
+        </group>    
+
+        <group //12MHz crystal ossilator for the raspbery pi 2350B 0,-12.4+
+            pcbX={OSILATOR_OFFSET_X}
+            pcbY={OSILATOR_OFFSET_Y}
+        >
+            <ABM8_272_T3 name="X1" pcbX={0} pcbY={-6} />
+            
+            <resistor
+                name="R2"
+                resistance="1kohm"
+                footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C106235"] }}
+                tolerance="1%"
+                pcbX={0}
+                pcbY={0}
+                pcbRotation={270}
+            />
+
+            <capacitor
+                name="C3"
+                capacitance="15pF"
+                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C76950"] }}
+                maxVoltageRating="50V"
+                pcbX={-1.8}
+                pcbY={-2}
+                pcbRotation={0}
+            />
+            
+            <capacitor
+                name="C4"
+                capacitance="15pF"
+                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C76950"] }}
+                maxVoltageRating="50V"
+                pcbX={1.8}
+                pcbY={-2}
+                pcbRotation={0}
+            />
+            
+            <capacitor
+                name="C10"
+                capacitance="100nF"
+                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+                maxVoltageRating="25V"
+                maxDecouplingTraceLength={15}
+                pcbX={2}
+                pcbY={0}
+                pcbRotation={270}
+            />
+            <capacitor
+                name="C13"
+                capacitance="100nF"
+                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+                maxVoltageRating="25V"
+                maxDecouplingTraceLength={15}
+                pcbX={-3 }
+                pcbY={0}
+                pcbRotation={270}
+            />
+            
+        </group>
+        <group //usb cap/resistors c12,r7,r8, c14(not 100% sure related to usb but is close on the board so its in the club 😎)
+        
+            pcbX={USB_GROUP_OFFSET_X}
+            pcbY={USB_GROUP_OFFSET_Y}
+        >
+            <resistor
+                name="R8"
+                resistance="27ohm"
+                footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C138021"] }}
+                tolerance="1%"
+                pcbX={-1.6*2}
+                pcbY={0}
+                pcbRotation={90}
+            />
+            <resistor
+            //USB RESISTOR
+                name="R7"
+                resistance="27ohm"
+                footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C138021"] }}
+                tolerance="1%"
+                pcbX={-1.6*3}
+                pcbY={0}
+                pcbRotation={90}
+            />
+            
+            <capacitor
+                name="C12"
+                capacitance="100nF"
+                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+                maxVoltageRating="25V"
+                maxDecouplingTraceLength={15}
+                pcbX={-1.6*4}
+                pcbY={0}
+
+                pcbRotation={90}
+            />
+            <capacitor
+                name="C14"
+                capacitance="100nF"
+                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+                maxVoltageRating="25V"
+                maxDecouplingTraceLength={15}
+                pcbX={-1.6*7}
+                pcbY={0}
+                pcbRotation={0}
+            />
+
+        </group>
+ 
+        <group //3v3 mcu voltage sag protection caps C12-C21
+        //C12,C13 was left in usb group for easer placement
+        >
+
+            
+            <capacitor
+                name="C15"
+                capacitance="100nF"
+                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+                maxVoltageRating="25V"
+                maxDecouplingTraceLength={15}
+                pcbX={-5.8+OFFSET_X_LEFT}
+                pcbY={-2.3+OFFSET_Y_DOWN}
+                pcbRotation={0}
+            />
+
+            
+            <capacitor
+                name="C16"
+                capacitance="100nF"
+                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+                maxVoltageRating="25V"
+                maxDecouplingTraceLength={15}
+                pcbX={5.9+OFFSET_X_RIGHT}
+                pcbY={-3}
+            />
+          
+            <capacitor
+                name="C18"
+                capacitance="100nF"
+                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+                maxVoltageRating="25V"
+                maxDecouplingTraceLength={15}
+                pcbX={10}
+                pcbY={-10}
+                pcbRotation={270}
+            />  
+		  <capacitor
+			name="C21"
+			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C76950"] }}
-			maxVoltageRating="50V"
-			pcbX={1.58+OFFSET_X_RIGHT}
-			pcbY={-9+OFFSET_Y_DOWN}
+			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+			maxVoltageRating="25V"
+			maxDecouplingTraceLength={15}
+			pcbX={-7.5}
+			pcbY={-9}
 		/>
-		
+        </group>
+
+        
+            
 		<capacitor
 			name="C8"
 			capacitance="100nF"
@@ -186,33 +326,36 @@ export const Motherboard = () => (
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
 			pcbX={-5.9+OFFSET_X_LEFT}
-			pcbY={-0.3+OFFSET_Y_DOWN}
-			pcbRotation={180}
+			pcbY={1+OFFSET_Y_DOWN}
+			pcbRotation={0}
 		/>
-		<capacitor
-			name="C9"
-			capacitance="4.7uF"
-			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C82453"] }}
-			maxVoltageRating="6.3V"
-			maxDecouplingTraceLength={15}
-			pcbX={4.8+OFFSET_X_RIGHT}
-			pcbY={4.4+OFFSET_Y_UP}
-			pcbRotation={270}
-		/>
-		<capacitor
-			name="C10"
+
+        {/* i left C10 in the crystal ossilator group because it made more sense for placement */}
+        <capacitor
+			name="C11"
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
-			pcbX={2+OFFSET_X_RIGHT}
-			pcbY={-6.2-.5+OFFSET_Y_DOWN}
-			pcbRotation={270}
+			pcbX={5.9+OFFSET_X_RIGHT}
+			pcbY={OFFSET_Y_DOWN}
 		/>
-		<capacitor
-			name="C11"
+	 
+		
+		{/* 
+        <capacitor
+			name="C19"
+			//capacitance="10uF"
+			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+			maxVoltageRating="25V"
+			maxDecouplingTraceLength={15}
+			pcbX={5.8+OFFSET_X_RIGHT}
+			pcbY={OFFSET_Y_DOWN}
+		/>
+	    <capacitor
+			name="C20"
 			capacitance="100nF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
 			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
@@ -221,92 +364,21 @@ export const Motherboard = () => (
 			pcbX={5.8+OFFSET_X_RIGHT}
 			pcbY={OFFSET_Y_DOWN}
 		/>
-		<capacitor
-			name="C12"
-			capacitance="100nF"
-			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-			maxVoltageRating="25V"
-			maxDecouplingTraceLength={15}
-			pcbX={2+OFFSET_X_LEFT-1.6-1.6-1.6-1.6}
-			pcbY={6.5+OFFSET_Y_UP}
- 
-			pcbRotation={90}
-		/>
-		<capacitor
-			name="C13"
-			capacitance="100nF"
-			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-			maxVoltageRating="25V"
-			maxDecouplingTraceLength={15}
-			pcbX={-5.8+OFFSET_X_LEFT}
-			pcbY={1.7+OFFSET_Y_UP}
-			pcbRotation={-180}
-		/>
-		<capacitor
-			name="C14"
-			capacitance="100nF"
-			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-			maxVoltageRating="25V"
-			maxDecouplingTraceLength={15}
-			pcbX={5.8+OFFSET_X_RIGHT}
-			pcbY={-2.2+OFFSET_Y_DOWN}
-		/>
-		<capacitor
-			name="C15"
-			capacitance="100nF"
-			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-			maxVoltageRating="25V"
-			maxDecouplingTraceLength={15}
-			pcbX={-5.8+OFFSET_X_LEFT}
-			pcbY={-2.3+OFFSET_Y_DOWN}
-			pcbRotation={180}
-		/>
-		<capacitor
-			name="C16"
-			capacitance="100nF"
-			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-			maxVoltageRating="25V"
-			maxDecouplingTraceLength={15}
-			pcbX={4.8+OFFSET_X_RIGHT}
-			pcbY={-5.9+OFFSET_Y_DOWN}
-		/>
-		<capacitor
-			name="C17"
-			capacitance="100nF"
-			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-			maxVoltageRating="25V"
-			maxDecouplingTraceLength={15}
-			pcbX={5.8+OFFSET_X_RIGHT}
-			pcbY={3+OFFSET_Y_UP}
-		/>
-		<capacitor
-			name="C18"
-			capacitance="100nF"
-			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-			maxVoltageRating="25V"
-			maxDecouplingTraceLength={15}
-			pcbX={-1.2+OFFSET_X_LEFT}
-			pcbY={-6.2-.2+OFFSET_Y_DOWN}
-			pcbRotation={270}
-		/>
+       
+        */}
+        
+          <capacitor
+                name="C17"
+                capacitance="100nF"
+                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+                supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+                maxVoltageRating="25V"
+                maxDecouplingTraceLength={15}
+                pcbX={-5.9+OFFSET_X_LEFT}
+                pcbY={3+OFFSET_Y_UP}
+            />
 
-		<capacitor
-			name="C_IOVDD1"
-			capacitance="100nF"
-			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-			maxVoltageRating="25V"
-			maxDecouplingTraceLength={15}
-			pcbX={5.8+OFFSET_X_RIGHT}
-			pcbY={1.7-.2+OFFSET_Y_UP}
-		/>
+        
             <trace name="U1_IOVDD1" from=".U1 > .IOVDD1" to="net.V3V3" />
 			<trace name="U1_IOVDD2" from=".U1 > .IOVDD2" to="net.V3V3" />
 			<trace name="U1_IOVDD3" from=".U1 > .IOVDD3" to="net.V3V3" />
