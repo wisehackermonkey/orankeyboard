@@ -22,7 +22,7 @@ const pinAttributes = {
   pin14: {isPassive: true}
 } satisfies NonNullable<ChipProps["pinAttributes"]>
 
-export const TYPE_C_16PIN_2MD_073_ = (props: ChipProps<typeof pinLabels>) => {
+export const TYPE_C_16PIN_2MD_073 = (props: ChipProps<typeof pinLabels>) => {
   return (
     <chip
       pinLabels={pinLabels}
