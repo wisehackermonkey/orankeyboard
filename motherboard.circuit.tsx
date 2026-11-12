@@ -28,6 +28,11 @@ import { ABM8_272_T3 } from "imports/ABM8_272_T3";
 //button
 import {SKRPACE010} from "imports/SKRPACE010"
 
+
+//sd card
+import {TYPE_C_16PIN_2MD_073} from "imports/TYPE_C_16PIN_2MD_073";
+// sd card push twice and click kind the good ones
+import {TF_01A} from "imports/TF_01A"
 const OFFSET_X_LEFT = -1; //mm left
 const OFFSET_X_RIGHT = 1; //mm right
 
@@ -51,8 +56,8 @@ const USB_GROUP_OFFSET_Y = 7.5;
 
 
 
-const WIDTH = 95;//mm
-const HIGHT = 57;//mm
+const WIDTH = 57;//mm
+const HIGHT = 95;//mm
 const HORIZONTAL_EDGE = WIDTH/2;
 const VERTICAL_EDGE = HIGHT/2;
 
@@ -494,8 +499,30 @@ export const Motherboard = () => (
 
 
     {/* SD CARD  */}
+    <TF_01A
+    name="SD"
+    pcbX={0}
+    pcbY={VERTICAL_EDGE-(15.6)+(15.6/2)}
+    pcbRotation={180}
+    />
     {/* USB C data only */}
+    <TYPE_C_16PIN_2MD_073
+    name="J_USB_C_DATA"
+    
+    pcbX={-20}
+    pcbY={VERTICAL_EDGE-5}
+        pcbRotation={180}
+    />
+
     {/* USB C power */}
+    <TYPE_C_16PIN_2MD_073
+    name="J_USB_C_PWR"
+    
+    pcbX={HORIZONTAL_EDGE-5}
+    pcbY={0}
+    pcbRotation={90}
+    />
+    
     {/* Buttons */}
 {/*     
         <SKRPACE010 //button RUN
