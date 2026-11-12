@@ -20,8 +20,13 @@
 // c15 to he left + 
 
 
-import { RP2350B } from "imports/RP2350B";
+//raspberry pi brain chip, no need for flash because it has 2mb of onboard flash
+import { RP2354B } from "imports/RP2354B";
+//12mghz christal ossilator
 import { ABM8_272_T3 } from "imports/ABM8_272_T3";
+
+//button
+import {SKRPACE010} from "imports/SKRPACE010"
 
 const OFFSET_X_LEFT = -1; //mm left
 const OFFSET_X_RIGHT = 1; //mm right
@@ -45,14 +50,26 @@ const USB_GROUP_OFFSET_X = 2.5;
 const USB_GROUP_OFFSET_Y = 7.5;
 
 
+
+const WIDTH = 95;//mm
+const HIGHT = 57;//mm
+const HORIZONTAL_EDGE = WIDTH/2;
+const VERTICAL_EDGE = HIGHT/2;
+
 export const Motherboard = () => (
   <board
-    width="95mm"
-    height="57mm"
+    width={`${WIDTH}mm`}
+    height={`${HIGHT}mm`}
     minTraceWidth="0.1mm"
     defaultTraceWidth="0.15mm"
     //   routingDisabled
   >
+
+    <group
+    name="mcu_core"
+    >
+
+        
     {/* setup  */}
     <copperpour
         // shared ground layer
@@ -70,10 +87,11 @@ export const Motherboard = () => (
     <net name="V3V3" isPowerNet />
 
     {/* mcu */}
-    <RP2350B
+    <RP2354B
     name="U1"
     pcbX={0+MCU_OFFSET_X}
     pcbY={-1.1+MCU_OFFSET_Y}
+    //need to add boot select and reset buttons correct diagram
     />
     <group>
         
@@ -272,42 +290,42 @@ export const Motherboard = () => (
         //C12,C13 was left in usb group for easer placement
         >
 
-            
-            <capacitor
-                name="C15"
-                capacitance="100nF"
-                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-                supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-                maxVoltageRating="25V"
-                maxDecouplingTraceLength={15}
-                pcbX={-5.8+OFFSET_X_LEFT}
-                pcbY={-2.3+OFFSET_Y_DOWN}
-                pcbRotation={0}
-            />
+        
+        <capacitor
+            name="C15"
+            capacitance="100nF"
+            footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+            supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+            maxVoltageRating="25V"
+            maxDecouplingTraceLength={15}
+            pcbX={-5.8+OFFSET_X_LEFT}
+            pcbY={-2.3+OFFSET_Y_DOWN}
+            pcbRotation={0}
+        />
 
-            
-            <capacitor
-                name="C16"
-                capacitance="100nF"
-                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-                supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-                maxVoltageRating="25V"
-                maxDecouplingTraceLength={15}
-                pcbX={5.9+OFFSET_X_RIGHT}
-                pcbY={-3}
-            />
-          
-            <capacitor
-                name="C18"
-                capacitance="100nF"
-                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-                supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-                maxVoltageRating="25V"
-                maxDecouplingTraceLength={15}
-                pcbX={10}
-                pcbY={-10}
-                pcbRotation={90}
-            />  
+        
+        <capacitor
+            name="C16"
+            capacitance="100nF"
+            footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+            supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+            maxVoltageRating="25V"
+            maxDecouplingTraceLength={15}
+            pcbX={5.9+OFFSET_X_RIGHT}
+            pcbY={-3}
+        />
+        
+        <capacitor
+            name="C18"
+            capacitance="100nF"
+            footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+            supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+            maxVoltageRating="25V"
+            maxDecouplingTraceLength={15}
+            pcbX={10}
+            pcbY={-10}
+            pcbRotation={90}
+        />  
 		  <capacitor
 			name="C21"
 			capacitance="100nF"
@@ -347,57 +365,44 @@ export const Motherboard = () => (
 		/>
 	 
 		
-		{/* 
+		 
         <capacitor
-			name="C19"
-			//capacitance="10uF"
-			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-			maxVoltageRating="25V"
-			maxDecouplingTraceLength={15}
-			pcbX={5.8+OFFSET_X_RIGHT}
-			pcbY={OFFSET_Y_DOWN}
-		/>
-	    
-       
-        */}
+        name="C20"
+        capacitance="100nF"
+        footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+        supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+        maxVoltageRating="25V"
+        maxDecouplingTraceLength={15}
+        pcbX={9}
+        pcbY={4}
+        />
         <capacitor
-			name="C20"
-			capacitance="100nF"
-			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-			maxVoltageRating="25V"
-			maxDecouplingTraceLength={15}
-			pcbX={9}
-			pcbY={4}
-		/>
-          <capacitor
-                name="C17"
-                capacitance="100nF"
-                footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-                supplierPartNumbers={{ jlcpcb: ["C77014"] }}
-                maxVoltageRating="25V"
-                maxDecouplingTraceLength={15}
-                pcbX={-5.9+OFFSET_X_LEFT}
-                pcbY={3+OFFSET_Y_UP}
-            />
+            name="C17"
+            capacitance="100nF"
+            footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
+            supplierPartNumbers={{ jlcpcb: ["C77014"] }}
+            maxVoltageRating="25V"
+            maxDecouplingTraceLength={15}
+            pcbX={-5.9+OFFSET_X_LEFT}
+            pcbY={3+OFFSET_Y_UP}
+        />
 
-        
-            <trace name="U1_IOVDD1" from=".U1 > .IOVDD1" to="net.V3V3" />
-			<trace name="U1_IOVDD2" from=".U1 > .IOVDD2" to="net.V3V3" />
-			<trace name="U1_IOVDD3" from=".U1 > .IOVDD3" to="net.V3V3" />
-			<trace name="U1_IOVDD4" from=".U1 > .IOVDD4" to="net.V3V3" />
-			<trace name="U1_IOVDD5" from=".U1 > .IOVDD5" to="net.V3V3" />
-			<trace name="U1_IOVDD6" from=".U1 > .IOVDD6" to="net.V3V3" />
-			<trace name="U1_IOVDD7" from=".U1 > .IOVDD7" to="net.V3V3" />
-			<trace name="U1_IOVDD8" from=".U1 > .IOVDD8" to="net.V3V3" />
-{/* Complete core-voltage distribution after local decoupling routes. */}
-			<trace name="U1_DVDD1" from=".C11 > .pin1" to="net.V1V1" />
-			<trace name="U1_DVDD2" from=".C10 > .pin1" to="net.V1V1" />
-			<trace name="U1_DVDD3" from=".C8 > .pin1" to="net.V1V1" />
-            
-            <trace name="U1_VREG_FB" from=".U1 > .VREG_FB" to=".C7 > .pin1" maxViaCount={0} thickness="0.1mm" />
-		    <trace name="VREG_LX" from=".U1 > .VREG_LX" to=".L1 > .pin2" maxViaCount={0} thickness="0.1mm" />
+
+        <trace name="U1_IOVDD1" from=".U1 > .IOVDD1" to="net.V3V3" />
+        <trace name="U1_IOVDD2" from=".U1 > .IOVDD2" to="net.V3V3" />
+        <trace name="U1_IOVDD3" from=".U1 > .IOVDD3" to="net.V3V3" />
+        <trace name="U1_IOVDD4" from=".U1 > .IOVDD4" to="net.V3V3" />
+        <trace name="U1_IOVDD5" from=".U1 > .IOVDD5" to="net.V3V3" />
+        <trace name="U1_IOVDD6" from=".U1 > .IOVDD6" to="net.V3V3" />
+        <trace name="U1_IOVDD7" from=".U1 > .IOVDD7" to="net.V3V3" />
+        <trace name="U1_IOVDD8" from=".U1 > .IOVDD8" to="net.V3V3" />
+        {/* Complete core-voltage distribution after local decoupling routes. */}
+        <trace name="U1_DVDD1" from=".C11 > .pin1" to="net.V1V1" />
+        <trace name="U1_DVDD2" from=".C10 > .pin1" to="net.V1V1" />
+        <trace name="U1_DVDD3" from=".C8 > .pin1" to="net.V1V1" />
+
+        <trace name="U1_VREG_FB" from=".U1 > .VREG_FB" to=".C7 > .pin1" maxViaCount={0} thickness="0.1mm" />
+        <trace name="VREG_LX" from=".U1 > .VREG_LX" to=".L1 > .pin2" maxViaCount={0} thickness="0.1mm" />
 
         <trace name="XIN" from=".U1 > .XIN" to=".X1 > .pin1" thickness="0.1mm" />
         <trace name="XOUT_MCU" from=".U1 > .XOUT" to=".R2 > .pin1" thickness="0.1mm" />
@@ -410,74 +415,112 @@ export const Motherboard = () => (
         <trace name="X1_GND2" from=".X1 > .pin4" to="net.GND" thickness="0.1mm" />
 
 
-	
-			<trace name="C6_V3V3" from=".C6 > .pin1" to=".U1 > .VREG_VIN" maxViaCount={0} thickness="0.1mm" />
-			<trace name="C6_GND" from=".C6 > .pin2" to="net.GND" thickness="0.1mm" />
-			<trace name="C7_V1V1" from=".C7 > .pin1" to=".L1 > .pin1" maxViaCount={0} thickness="0.1mm" />
-			<trace name="C7_GND" from=".C7 > .pin2" to=".C6 > .pin2" maxViaCount={0} thickness="0.1mm" />
-			<trace name="C8_V1V1" from=".C8 > .pin1" to=".U1 > .DVDD3" thickness="0.1mm" />
-			<trace name="C8_GND" from=".C8 > .pin2" to="net.GND" thickness="0.1mm" />
-			<trace name="C10_V1V1" from=".C10 > .pin1" to=".U1 > .DVDD2" thickness="0.1mm" />
-			<trace name="C10_GND" from=".C10 > .pin2" to="net.GND" thickness="0.1mm" />
-			<trace name="C11_V1V1" from=".C11 > .pin1" to=".U1 > .DVDD1" thickness="0.1mm" />
-			<trace name="C11_GND" from=".C11 > .pin2" to="net.GND" thickness="0.1mm" />
-			<trace name="C12_V3V3" from=".C12 > .pin1" to=".U1 > .USB_OTP_VDD" thickness="0.1mm" />
-			<trace name="C12_GND" from=".C12 > .pin2" to="net.GND" thickness="0.1mm" />
-			<trace name="C13_V3V3" from=".C13 > .pin1" to=".U1 > .IOVDD6" thickness="0.1mm" />
-			<trace name="C13_GND" from=".C13 > .pin2" to="net.GND" thickness="0.1mm" />
-			<trace name="C14_V3V3" from=".C14 > .pin1" to=".U1 > .IOVDD2" thickness="0.1mm" />
-			<trace name="C14_GND" from=".C14 > .pin2" to="net.GND" thickness="0.1mm" />
-			<trace name="C15_V3V3" from=".C15 > .pin1" to=".U1 > .IOVDD5" thickness="0.1mm" />
-			<trace name="C15_GND" from=".C15 > .pin2" to="net.GND" thickness="0.1mm" />
-			<trace name="C16_V3V3" from=".C16 > .pin1" to=".U1 > .IOVDD3" thickness="0.1mm" />
-			<trace name="C16_GND" from=".C16 > .pin2" to="net.GND" thickness="0.1mm" />
-			<trace name="C17_V3V3" from=".C17 > .pin1" to=".U1 > .ADC_AVDD" thickness="0.1mm" />
-			<trace name="C17_GND" from=".C17 > .pin2" to="net.GND" thickness="0.1mm" />
-			<trace name="C18_V3V3" from=".C18 > .pin1" to=".U1 > .IOVDD4" thickness="0.1mm" />
-			<trace name="C18_GND" from=".C18 > .pin2" to="net.GND" thickness="0.1mm" />
 
-	        <trace name="C20_V3V3" from=".C20 > .pin1" to=".U1 > .IOVDD6" thickness="0.1mm" />
-			<trace name="C20_GND" from=".C20 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="C6_V3V3" from=".C6 > .pin1" to=".U1 > .VREG_VIN" maxViaCount={0} thickness="0.1mm" />
+        <trace name="C6_GND" from=".C6 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="C7_V1V1" from=".C7 > .pin1" to=".L1 > .pin1" maxViaCount={0} thickness="0.1mm" />
+        <trace name="C7_GND" from=".C7 > .pin2" to=".C6 > .pin2" maxViaCount={0} thickness="0.1mm" />
+        <trace name="C8_V1V1" from=".C8 > .pin1" to=".U1 > .DVDD3" thickness="0.1mm" />
+        <trace name="C8_GND" from=".C8 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="C10_V1V1" from=".C10 > .pin1" to=".U1 > .DVDD2" thickness="0.1mm" />
+        <trace name="C10_GND" from=".C10 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="C11_V1V1" from=".C11 > .pin1" to=".U1 > .DVDD1" thickness="0.1mm" />
+        <trace name="C11_GND" from=".C11 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="C12_V3V3" from=".C12 > .pin1" to=".U1 > .USB_OTP_VDD" thickness="0.1mm" />
+        <trace name="C12_GND" from=".C12 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="C13_V3V3" from=".C13 > .pin1" to=".U1 > .IOVDD6" thickness="0.1mm" />
+        <trace name="C13_GND" from=".C13 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="C14_V3V3" from=".C14 > .pin1" to=".U1 > .IOVDD2" thickness="0.1mm" />
+        <trace name="C14_GND" from=".C14 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="C15_V3V3" from=".C15 > .pin1" to=".U1 > .IOVDD5" thickness="0.1mm" />
+        <trace name="C15_GND" from=".C15 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="C16_V3V3" from=".C16 > .pin1" to=".U1 > .IOVDD3" thickness="0.1mm" />
+        <trace name="C16_GND" from=".C16 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="C17_V3V3" from=".C17 > .pin1" to=".U1 > .ADC_AVDD" thickness="0.1mm" />
+        <trace name="C17_GND" from=".C17 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="C18_V3V3" from=".C18 > .pin1" to=".U1 > .IOVDD4" thickness="0.1mm" />
+        <trace name="C18_GND" from=".C18 > .pin2" to="net.GND" thickness="0.1mm" />
 
-	        <trace name="C21_V3V3" from=".C21 > .pin1" to=".U1 > .IOVDD2" thickness="0.1mm" />
-			<trace name="C21_GND" from=".C21 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="C20_V3V3" from=".C20 > .pin1" to=".U1 > .IOVDD6" thickness="0.1mm" />
+        <trace name="C20_GND" from=".C20 > .pin2" to="net.GND" thickness="0.1mm" />
 
- 			<trace name="U1_VREG_PGND" from=".U1 > .VREG_PGND" to="net.GND" maxViaCount={0} thickness="0.1mm" />
+        <trace name="C21_V3V3" from=".C21 > .pin1" to=".U1 > .IOVDD2" thickness="0.1mm" />
+        <trace name="C21_GND" from=".C21 > .pin2" to="net.GND" thickness="0.1mm" />
 
-            <trace name="U1_GND" from=".U1 > .GND" to="net.GND" thickness="0.1mm" />
+        <trace name="U1_VREG_PGND" from=".U1 > .VREG_PGND" to="net.GND" maxViaCount={0} thickness="0.1mm" />
 
-    		<trace name="VREG_CORE" from=".L1 > .pin1" to="net.V1V1" />
-			<trace name="U1_VREG_VIN" from=".U1 > .VREG_VIN" to=".C6 > .pin1" maxViaCount={0} thickness="0.1mm" />
-            <trace name="U1_VREG_AVDD" from=".U1 > .VREG_AVDD" to=".C9 > .pin1"/>
-			<trace name="VREG_AVDD_R_IN" from=".R3 > .pin1" to="net.V3V3" />
-            <trace name="VREG_AVDD_R_OUT" from=".R3 > .pin2" to=".U1 > .VREG_AVDD" maxViaCount={0} thickness="0.1mm" />
+        <trace name="U1_GND" from=".U1 > .GND" to="net.GND" thickness="0.1mm" />
 
-			<trace name="VREG_AVDD_C_GND" from=".C9 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="VREG_CORE" from=".L1 > .pin1" to="net.V1V1" />
+        <trace name="U1_VREG_VIN" from=".U1 > .VREG_VIN" to=".C6 > .pin1" maxViaCount={0} thickness="0.1mm" />
+        <trace name="U1_VREG_AVDD" from=".U1 > .VREG_AVDD" to=".C9 > .pin1"/>
+        <trace name="VREG_AVDD_R_IN" from=".R3 > .pin1" to="net.V3V3" />
+        <trace name="VREG_AVDD_R_OUT" from=".R3 > .pin2" to=".U1 > .VREG_AVDD" maxViaCount={0} thickness="0.1mm" />
 
-            <trace name="VREG_AVDD_C_GND" from=".C9 > .pin2" to="net.GND" thickness="0.1mm" />
-			<trace name="U1_QSPI_IOVDD" from=".U1 > .QSPI_IOVDD" to="net.V3V3" />
+        <trace name="VREG_AVDD_C_GND" from=".C9 > .pin2" to="net.GND" thickness="0.1mm" />
 
-            <trace name="U1_IOVDD7" from=".U1 > .IOVDD7" to="net.V3V3" />
-            <trace name="U1_IOVDD8" from=".U1 > .IOVDD8" to="net.V3V3" />
-            <trace name="C20_V3V3" from=".C20 > .pin1" to=".U1 > .IOVDD6" thickness="0.1mm" />
-            <trace name="C20_GND" from=".C20 > .pin2" to="net.GND" thickness="0.1mm" />
-            <trace name="C21_V3V3" from=".C21 > .pin1" to=".U1 > .IOVDD2" thickness="0.1mm" />
-            <trace name="C21_GND" from=".C21 > .pin2" to="net.GND" thickness="0.1mm" />
-            <trace name="U1_VREG_AVDD" from=".U1 > .VREG_AVDD" to=".C9 > .pin1"/>
+        <trace name="VREG_AVDD_C_GND" from=".C9 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="U1_QSPI_IOVDD" from=".U1 > .QSPI_IOVDD" to="net.V3V3" />
+
+        <trace name="U1_IOVDD7" from=".U1 > .IOVDD7" to="net.V3V3" />
+        <trace name="U1_IOVDD8" from=".U1 > .IOVDD8" to="net.V3V3" />
+        <trace name="C20_V3V3" from=".C20 > .pin1" to=".U1 > .IOVDD6" thickness="0.1mm" />
+        <trace name="C20_GND" from=".C20 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="C21_V3V3" from=".C21 > .pin1" to=".U1 > .IOVDD2" thickness="0.1mm" />
+        <trace name="C21_GND" from=".C21 > .pin2" to="net.GND" thickness="0.1mm" />
+        <trace name="U1_VREG_AVDD" from=".U1 > .VREG_AVDD" to=".C9 > .pin1"/>
 
 
 
-                        
-            <trace name="USB_DP_MCU" from=".U1 > .USB_DP" to=".R7 > .pin1" />
-            <trace name="USB_DP_OUTPUT" from=".R7 > .pin2" to="net.USB_DP_OUT" />
-            <trace name="USB_DM_MCU" from=".U1 > .USB_DM" to=".R8 > .pin1" />
-            <trace name="USB_DM_OUTPUT" from=".R8 > .pin2" to="net.USB_DM_OUT" />
+                
+        <trace name="USB_DP_MCU" from=".U1 > .USB_DP" to=".R7 > .pin1" />
+        <trace name="USB_DP_OUTPUT" from=".R7 > .pin2" to="net.USB_DP_OUT" />
+        <trace name="USB_DM_MCU" from=".U1 > .USB_DM" to=".R8 > .pin1" />
+        <trace name="USB_DM_OUTPUT" from=".R8 > .pin2" to="net.USB_DM_OUT" />
         </group>
+
+    </group>
+    {/* end of core mcu stuff */}
+    {/* <capacitor name="C19" 
+        capacitance="10uF" footprint="0603" 
+        supplierPartNumbers={{ jlcpcb: ["C19702"] }}
+        
+        pcbX={-6.8}
+        pcbY={-25.5} />
+    
+
+        <trace name="C19_V3V3" from=".C19 > .pin1" to=".U1 > .IOVDD2" thickness="0.1mm" />
+        <trace name="C19_GND" from=".C19 > .pin2" to="net.GND" thickness="0.1mm" /> */}
+
 
     {/* SD CARD  */}
     {/* USB C data only */}
     {/* USB C power */}
     {/* Buttons */}
+{/*     
+        <SKRPACE010 //button RUN
+        name="U_RUN" 
+        schSheetName="core" 
+        schSectionName="controls"
+        schX={0} schY={-6.5}
+        pcbX={0}
+        pcbY={18} 
+
+        pcbRotation={0}
+        />
+        <SKRPACE010 //button RUN
+        name="U_BOOTSEL"
+        schSheetName="core"
+        schSectionName="controls"
+        schX={-12.56}
+        schY={-6.5}
+        pcbX={0}
+        pcbY={0}
+        pcbRotation={0}
+
+        />
+    <trace from={".U_RUN > .pin1"} to={".U1 > .RUN"}/> */}
+
     {/* powerswitch */}
     {/* LEDs */}
     {/* EINK display connector */}
