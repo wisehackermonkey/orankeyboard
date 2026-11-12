@@ -29,8 +29,8 @@ const OFFSET_Y_UP = 1; //mm
 const OFFSET_Y_DOWN = -1; //mm  
 
 
-const OSSILATOR_OFFSET_X = -2.25;//mm as a group L1,C7,C6
-const OSSILATOR_OFFSET_Y = 0;
+const OSSILATOR_OFFSET_X = 2.9;//mm as a group L1,C7,C6
+const OSSILATOR_OFFSET_Y = 5;
 
 const MCU_OFFSET_X = 0;
 const MCU_OFFSET_Y = 0;
@@ -40,12 +40,16 @@ export const Motherboard = () => (
   <board
   width="95mm"
   height="57mm"
+//   routingDisabled
   >
     {/* setup  */}
     <copperpour
-    // shared ground layer
-    layer={"bottom"}
-    connectsTo="net.GND"
+        // shared ground layer
+        layer="bottom" 
+        connectsTo="net.GND"
+        clearance="0.2mm"
+        boardEdgeMargin="0.3mm"
+        useThermalReliefs
     />
     <net name="V1V1" isPowerNet />
     <net name="GND" isGroundNet />
@@ -62,14 +66,15 @@ export const Motherboard = () => (
 
             <group
                 //voltage regulator group
-                pcbX={2.2}
+                pcbX={OSSILATOR_OFFSET_X}
+                pcbY={OSSILATOR_OFFSET_Y}
             >
                 {/* RP2350 datasheet 6.3.8.1: clear copper immediately below LX and the
 		    inductor on layer 2; retain the other layers for return connectivity. */}
                 <keepout
                     shape="rect"
-                    pcbX={2+OFFSET_X_RIGHT+OSSILATOR_OFFSET_X}
-                    pcbY={4.9+OFFSET_Y_UP+OSSILATOR_OFFSET_Y}
+                    pcbX={0}
+                    pcbY={1.7}
                     width="3.2mm"
                     height="5mm"
                     layers={["bottom"]}
@@ -82,8 +87,8 @@ export const Motherboard = () => (
                 footprint="res_p1.999996mm_pw0.999998mm_ph1.5999968mm"
                 supplierPartNumbers={{ jlcpcb: ["C42411119"] }}
                 manufacturerPartNumber="AOTA-B201610S3R3-101-T"
-                pcbX={2+OFFSET_X_RIGHT+OSSILATOR_OFFSET_X}
-                pcbY={3.7+OFFSET_Y_UP+OSSILATOR_OFFSET_Y+1.4+1.4+1}
+                pcbX={0}
+                pcbY={1.4+1.4+.5}
                 />
                 <capacitor
                     name="C6"
@@ -93,8 +98,8 @@ export const Motherboard = () => (
                     supplierPartNumbers={{ jlcpcb: ["C82453"] }}
                     maxVoltageRating="6.3V"
                     maxDecouplingTraceLength={15}
-                    pcbX={2+OFFSET_X_RIGHT+OSSILATOR_OFFSET_X}
-                    pcbY={3.7+.5+OFFSET_Y_UP+OSSILATOR_OFFSET_Y}
+                    pcbX={0}
+                    pcbY={0}
                 />
                 <capacitor
                     name="C7"
@@ -103,8 +108,8 @@ export const Motherboard = () => (
                     supplierPartNumbers={{ jlcpcb: ["C82453"] }}
                     maxVoltageRating="6.3V"
                     maxDecouplingTraceLength={15}
-                    pcbX={2+OFFSET_X_RIGHT+OSSILATOR_OFFSET_X}
-                    pcbY={3.7+.5+OFFSET_Y_UP+OSSILATOR_OFFSET_Y+1.4}
+                    pcbX={0}
+                    pcbY={0+1.4}
                 />
             </group>
             {/* 12MHz crystal ossilator for the raspbery pi 2350B    */}
@@ -214,7 +219,7 @@ export const Motherboard = () => (
 			maxVoltageRating="25V"
 			maxDecouplingTraceLength={15}
 			pcbX={5.8+OFFSET_X_RIGHT}
-			pcbY={-0.7+OFFSET_Y_DOWN}
+			pcbY={OFFSET_Y_DOWN}
 		/>
 		<capacitor
 			name="C12"
@@ -314,7 +319,9 @@ export const Motherboard = () => (
 			<trace name="U1_DVDD1" from=".C11 > .pin1" to="net.V1V1" />
 			<trace name="U1_DVDD2" from=".C10 > .pin1" to="net.V1V1" />
 			<trace name="U1_DVDD3" from=".C8 > .pin1" to="net.V1V1" />
-			<trace name="U1_VREG_FB" from=".U1 > .VREG_FB" to=".C7 > .pin1" maxViaCount={0} thickness="0.1mm" />
+            
+            <trace name="U1_VREG_FB" from=".U1 > .VREG_FB" to=".C7 > .pin1" maxViaCount={0} thickness="0.1mm" />
+		    <trace name="VREG_LX" from=".U1 > .VREG_LX" to=".L1 > .pin2" maxViaCount={0} thickness="0.1mm" />
 
 			<trace name="VREG_CORE" from=".L1 > .pin1" to="net.V1V1" />
 			{/* <trace name="VREG_AVDD_R_IN" from=".R3 > .pin1" to="net.V3V3" />
