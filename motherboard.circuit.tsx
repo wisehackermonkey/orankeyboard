@@ -23,20 +23,27 @@
 
 //raspberry pi brain chip, no need for flash because it has 2mb of onboard flash
 import { RP2354B } from "imports/RP2354B";
+
 //12mghz christal ossilator
 import { ABM8_272_T3 } from "imports/ABM8_272_T3";
 
 //button
 import {SKRPACE010} from "imports/SKRPACE010"
 
-
 //sd card
 import {TYPE_C_16PIN_2MD_073} from "imports/TYPE_C_16PIN_2MD_073";
+
 // sd card push twice and click kind the good ones
 import {TF_01A} from "imports/TF_01A"
 
+// 3.3V regulator
+//https://jlcpcb.com/partdetail/C23380830
+//0.11 usd as of 20261113
+import { AP2112K_3_3TRG1 } from "imports/AP2112K_3_3TRG1";
+
 //slide type power switch 
 import {MSK12C02} from "imports/MSK12C02"
+
 //display connector JST GH 1.25mm pitch 
 //https://jlcpcb.com/partdetail/XUNPU-WAFER_GH1_259PWB/C3029384
 import { WAFER_GH1_25_9PWB } from "imports/WAFER_GH1_25_9PWB";
@@ -59,7 +66,7 @@ const OSILATOR_OFFSET_Y = -9;
 const MCU_OFFSET_X = 0;
 const MCU_OFFSET_Y = 0;
 
-const USB_GROUP_OFFSET_X = 2.5;
+const USB_GROUP_OFFSET_X = 2;
 const USB_GROUP_OFFSET_Y = 7.5;
 
 
@@ -68,6 +75,10 @@ const WIDTH = 57;//mm
 const HIGHT = 95;//mm
 const HORIZONTAL_EDGE = WIDTH/2;
 const VIRTICAL_EDGE = HIGHT/2;
+
+const PWR_R_PITCH = 1;//mm
+const PWR_R_Y_OFFSET = -4;//mm
+const PWR_R_HORIZONTAL_OFFSET = 0;//mm
 
 
 const HOLE_OFFSET = 3;//mm
@@ -496,6 +507,46 @@ export const Motherboard = () => (
 
     </group>
     {/* end of core mcu stuff */}
+
+    <resistor name="R_RUN" resistance="10k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25744"] }} 
+    pcbX={0} 
+    pcbY={0} 
+    pcbRotation={0} />
+
+    <resistor name="R_PWR_LED" resistance="1k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C11702"] }} 
+    pcbX={0} 
+    pcbY={0} 
+    pcbRotation={0} />
+
+    {/* Power supply 5v to 3.3v */}
+    <group
+    pcbX={HORIZONTAL_EDGE-10}
+    pcbY={VIRTICAL_EDGE-13}
+    >
+        <AP2112K_3_3TRG1
+        name="U_3v3"
+        pcbX={0} 
+        pcbY={0}
+        pcbRotation={90}
+        />
+
+        <resistor name="R_LDO_EN" resistance="100k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25741"] }}
+        pcbX={PWR_R_PITCH*-2-PWR_R_HORIZONTAL_OFFSET} 
+        pcbY={PWR_R_Y_OFFSET} 
+        pcbRotation={90} />
+        {/* Explicit local limits include the short pad escape and ground-plane via.
+            The original net-only regulator capacitors had no decoupling limit. */}
+        <capacitor name="C_LDO_IN" capacitance="4.7uF" maxDecouplingTraceLength={2.5} footprint="0402" supplierPartNumbers={{ jlcpcb: ["C23733"] }}
+          pcbX={PWR_R_PITCH*0-PWR_R_HORIZONTAL_OFFSET} 
+          pcbY={PWR_R_Y_OFFSET} 
+          pcbRotation={90} />
+        <capacitor name="C_LDO_OUT" capacitance="4.7uF" maxDecouplingTraceLength={2.5} footprint="0402" supplierPartNumbers={{ jlcpcb: ["C23733"] }}  
+         pcbX={PWR_R_PITCH*2-PWR_R_HORIZONTAL_OFFSET} 
+         pcbY={PWR_R_Y_OFFSET} 
+         pcbRotation={90} />
+    
+    </group>
+
     {/* <capacitor name="C19" 
         capacitance="10uF" footprint="0603" 
         supplierPartNumbers={{ jlcpcb: ["C19702"] }}
@@ -516,13 +567,31 @@ export const Motherboard = () => (
     pcbRotation={180}
     />
     {/* USB C data only */}
-    <TYPE_C_16PIN_2MD_073
-    name="J_USB_C_DATA"
-    
-    pcbX={-20+3}
-    pcbY={VIRTICAL_EDGE-5}
+    <group
+        pcbX={-20+3}
+        pcbY={VIRTICAL_EDGE-5}
+    >
+        
+        <TYPE_C_16PIN_2MD_073
+        name="J_USB_C_DATA"
+        
+        pcbX={0}
+        pcbY={0}
         pcbRotation={180}
-    />
+        />
+
+        
+        <resistor name="R_CC1" resistance="5.1k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25905"] }}  
+        pcbX={-3} 
+        pcbY={-5} 
+        pcbRotation={90} />
+
+        <resistor name="R_CC2" resistance="5.1k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25905"] }}
+        pcbX={3} 
+        pcbY={-5} 
+        pcbRotation={90} />
+
+    </group>
 
     {/* USB C power */}
     <TYPE_C_16PIN_2MD_073
