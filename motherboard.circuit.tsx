@@ -48,6 +48,10 @@ import {MSK12C02} from "imports/MSK12C02"
 //https://jlcpcb.com/partdetail/XUNPU-WAFER_GH1_259PWB/C3029384
 import { WAFER_GH1_25_9PWB } from "imports/WAFER_GH1_25_9PWB";
 
+//led power 
+// https://jlcpcb.com/partdetail/C965799
+import { XL_1608SURC_06 } from "imports/XL_1608SURC_06";
+
 const OFFSET_X_LEFT = -1; //mm left
 const OFFSET_X_RIGHT = 1; //mm right
 
@@ -566,6 +570,9 @@ export const Motherboard = () => (
     pcbY={VIRTICAL_EDGE-(15.6)+(15.6/2)}
     pcbRotation={180}
     />
+
+
+
     {/* USB C data only */}
     <group
         pcbX={-20+3}
@@ -684,6 +691,12 @@ export const Motherboard = () => (
         pcbY={-VIRTICAL_EDGE+2*HOLE_OFFSET}
     />
     {/* LEDs */}
+    <XL_1608SURC_06 //power LED
+        name="LED_PWR"
+         pcbX={0}
+    pcbY={0}
+    pcbRotation={0}
+    />
     {/* EINK display connector */}
     <WAFER_GH1_25_9PWB 
     name="J_DISP"
