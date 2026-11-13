@@ -554,6 +554,15 @@ export const Motherboard = () => (
 
         />
     <trace from={".U_RUN > .pin1"} to={".U1 > .RUN"}/> */}
+
+    
+    {/* powerswitch */}
+    <MSK12C02 
+        name="SW_PWR"
+        pcbX={HORIZONTAL_EDGE-2.8-1.3}
+        pcbY={VERTICAL_EDGE-8-5}
+        pcbRotation={90}
+    />
     {/* board holes 3mm*/}
     <hole
         //top right
@@ -580,13 +589,6 @@ export const Motherboard = () => (
         pcbY={-VERTICAL_EDGE+HOLE_OFFSET}
     />
     
-    {/* powerswitch */}
-    <MSK12C02 
-        name="SW_PWR"
-        pcbX={HORIZONTAL_EDGE}
-        pcbY={VERTICAL_EDGE}
-        pcbRotation={90}
-    />
     {/* LEDs */}
     {/* EINK display connector */}
 
