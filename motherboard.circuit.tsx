@@ -64,7 +64,7 @@ const USB_GROUP_OFFSET_Y = 7.5;
 const WIDTH = 57;//mm
 const HIGHT = 95;//mm
 const HORIZONTAL_EDGE = WIDTH/2;
-const VERTICAL_EDGE = HIGHT/2;
+const VIRTICAL_EDGE = HIGHT/2;
 
 
 const HOLE_OFFSET = 3;//mm
@@ -509,7 +509,7 @@ export const Motherboard = () => (
     <TF_01A
     name="SD"
     pcbX={0}
-    pcbY={VERTICAL_EDGE-(15.6)+(15.6/2)}
+    pcbY={VIRTICAL_EDGE-(15.6)+(15.6/2)}
     pcbRotation={180}
     />
     {/* USB C data only */}
@@ -517,7 +517,7 @@ export const Motherboard = () => (
     name="J_USB_C_DATA"
     
     pcbX={-20+3}
-    pcbY={VERTICAL_EDGE-5}
+    pcbY={VIRTICAL_EDGE-5}
         pcbRotation={180}
     />
 
@@ -526,7 +526,7 @@ export const Motherboard = () => (
     name="J_USB_C_PWR"
     
     pcbX={20-3}
-    pcbY={VERTICAL_EDGE-5 }
+    pcbY={VIRTICAL_EDGE-5 }
     pcbRotation={180}
     />
     
@@ -560,7 +560,7 @@ export const Motherboard = () => (
     <MSK12C02 
         name="SW_PWR"
         pcbX={HORIZONTAL_EDGE-2.8-1.3}
-        pcbY={VERTICAL_EDGE-8-5}
+        pcbY={VIRTICAL_EDGE-8-5}
         pcbRotation={90}
     />
     {/* board holes 3mm*/}
@@ -568,27 +568,49 @@ export const Motherboard = () => (
         //top right
         diameter={"3mm"}
         pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
-        pcbY={VERTICAL_EDGE-HOLE_OFFSET}
+        pcbY={VIRTICAL_EDGE-HOLE_OFFSET}
     />
     <hole
         //top left
         diameter={"3mm"}
         pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
-        pcbY={VERTICAL_EDGE-HOLE_OFFSET}
+        pcbY={VIRTICAL_EDGE-HOLE_OFFSET}
     />
     <hole
         //bottom left
         diameter={"3mm"}
         pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
-        pcbY={-VERTICAL_EDGE+HOLE_OFFSET}
+        pcbY={-VIRTICAL_EDGE+HOLE_OFFSET}
     />
     <hole
         // bottom right  
         diameter={"3mm"}
         pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
-        pcbY={-VERTICAL_EDGE+HOLE_OFFSET}
+        pcbY={-VIRTICAL_EDGE+HOLE_OFFSET}
     />
-    
+    {/* locating holes not for screws */}
+    <hole 
+     diameter={"1mm"}
+        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
+        pcbY={VIRTICAL_EDGE-2*HOLE_OFFSET}
+    />
+    <hole 
+     diameter={"1mm"}
+        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
+        pcbY={VIRTICAL_EDGE-2*HOLE_OFFSET}
+    />
+
+
+    <hole 
+     diameter={"1mm"}
+        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
+        pcbY={-VIRTICAL_EDGE+2*HOLE_OFFSET}
+    />
+    <hole 
+     diameter={"1mm"}
+        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
+        pcbY={-VIRTICAL_EDGE+2*HOLE_OFFSET}
+    />
     {/* LEDs */}
     {/* EINK display connector */}
 
