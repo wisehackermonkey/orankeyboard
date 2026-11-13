@@ -23,7 +23,7 @@ const footprinterPinLabels = {
 
 export const MSK12C02 = (props: ChipProps<typeof pinLabels>) => {
   return (
-    <chip
+    <switch 
       pinLabels={footprinterPinLabels}
       pinAttributes={pinAttributes}
       supplierPartNumbers={{

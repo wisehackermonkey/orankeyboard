@@ -37,6 +37,9 @@ import {TF_01A} from "imports/TF_01A"
 
 //slide type power switch 
 import {MSK12C02} from "imports/MSK12C02"
+//display connector JST GH 1.25mm pitch 
+//https://jlcpcb.com/partdetail/XUNPU-WAFER_GH1_259PWB/C3029384
+import { WAFER_GH1_25_9PWB } from "imports/WAFER_GH1_25_9PWB";
 
 const OFFSET_X_LEFT = -1; //mm left
 const OFFSET_X_RIGHT = 1; //mm right
@@ -613,6 +616,12 @@ export const Motherboard = () => (
     />
     {/* LEDs */}
     {/* EINK display connector */}
+    <WAFER_GH1_25_9PWB 
+    name="J_DISP"
+    pcbX={0}
+    pcbY={-VIRTICAL_EDGE+5.4}
+    pcbRotation={0}
+    />
 
   </board>
 )
