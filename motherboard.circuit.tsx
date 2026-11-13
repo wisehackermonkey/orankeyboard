@@ -6,6 +6,7 @@
     // make module of the design 
 
 // power switch
+//MSK12C02.tsx
 // display connector
 // led power led (red)
 // led 1,2,3 
@@ -33,6 +34,10 @@ import {SKRPACE010} from "imports/SKRPACE010"
 import {TYPE_C_16PIN_2MD_073} from "imports/TYPE_C_16PIN_2MD_073";
 // sd card push twice and click kind the good ones
 import {TF_01A} from "imports/TF_01A"
+
+//slide type power switch 
+import {MSK12C02} from "imports/MSK12C02"
+
 const OFFSET_X_LEFT = -1; //mm left
 const OFFSET_X_RIGHT = 1; //mm right
 
@@ -61,6 +66,8 @@ const HIGHT = 95;//mm
 const HORIZONTAL_EDGE = WIDTH/2;
 const VERTICAL_EDGE = HIGHT/2;
 
+
+const HOLE_OFFSET = 3;//mm
 export const Motherboard = () => (
   <board
     width={`${WIDTH}mm`}
@@ -509,7 +516,7 @@ export const Motherboard = () => (
     <TYPE_C_16PIN_2MD_073
     name="J_USB_C_DATA"
     
-    pcbX={-20}
+    pcbX={-20+3}
     pcbY={VERTICAL_EDGE-5}
         pcbRotation={180}
     />
@@ -518,9 +525,9 @@ export const Motherboard = () => (
     <TYPE_C_16PIN_2MD_073
     name="J_USB_C_PWR"
     
-    pcbX={HORIZONTAL_EDGE-5}
-    pcbY={0}
-    pcbRotation={90}
+    pcbX={20-3}
+    pcbY={VERTICAL_EDGE-5 }
+    pcbRotation={180}
     />
     
     {/* Buttons */}
@@ -547,8 +554,39 @@ export const Motherboard = () => (
 
         />
     <trace from={".U_RUN > .pin1"} to={".U1 > .RUN"}/> */}
-
+    {/* board holes 3mm*/}
+    <hole
+        //top right
+        diameter={"3mm"}
+        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
+        pcbY={VERTICAL_EDGE-HOLE_OFFSET}
+    />
+    <hole
+        //top left
+        diameter={"3mm"}
+        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
+        pcbY={VERTICAL_EDGE-HOLE_OFFSET}
+    />
+    <hole
+        //bottom left
+        diameter={"3mm"}
+        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
+        pcbY={-VERTICAL_EDGE+HOLE_OFFSET}
+    />
+    <hole
+        // bottom right  
+        diameter={"3mm"}
+        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
+        pcbY={-VERTICAL_EDGE+HOLE_OFFSET}
+    />
+    
     {/* powerswitch */}
+    <MSK12C02 
+        name="SW_PWR"
+        pcbX={HORIZONTAL_EDGE}
+        pcbY={VERTICAL_EDGE}
+        pcbRotation={90}
+    />
     {/* LEDs */}
     {/* EINK display connector */}
 
