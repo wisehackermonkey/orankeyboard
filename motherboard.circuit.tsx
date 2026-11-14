@@ -98,6 +98,8 @@ export const Motherboard = () => (
     minTraceWidth="0.1mm"
     defaultTraceWidth="0.15mm"
     //   routingDisabled
+    
+    minViaHoleDiameter={"0.4mm"}
   >
 
     <group
