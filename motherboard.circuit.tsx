@@ -85,6 +85,11 @@ const PWR_R_Y_OFFSET = -4;//mm
 const PWR_R_HORIZONTAL_OFFSET = 0;//mm
 
 
+const PWR_LED_PITCH = 3;//mm
+
+const BTN_PITCH = 10;//mm
+const BTN_X_OFFSET = -3;//mm 
+const BTN_Y_OFFSET = 10;//mm
 const HOLE_OFFSET = 3;//mm
 export const Motherboard = () => (
   <board
@@ -512,16 +517,9 @@ export const Motherboard = () => (
     </group>
     {/* end of core mcu stuff */}
 
-    <resistor name="R_RUN" resistance="10k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25744"] }} 
-    pcbX={0} 
-    pcbY={0} 
-    pcbRotation={0} />
+    
 
-    <resistor name="R_PWR_LED" resistance="1k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C11702"] }} 
-    pcbX={0} 
-    pcbY={0} 
-    pcbRotation={0} />
-
+  
     {/* Power supply 5v to 3.3v */}
     <group
     pcbX={HORIZONTAL_EDGE-10}
@@ -548,7 +546,8 @@ export const Motherboard = () => (
          pcbX={PWR_R_PITCH*2-PWR_R_HORIZONTAL_OFFSET} 
          pcbY={PWR_R_Y_OFFSET} 
          pcbRotation={90} />
-    
+
+        <trace from={".U_3V3 > .VIN"} to={".J_USB_C_PWR > .VBUS1"} />
     </group>
 
     {/* <capacitor name="C19" 
@@ -610,29 +609,47 @@ export const Motherboard = () => (
     />
     
     {/* Buttons */}
-{/*     
-        <SKRPACE010 //button RUN
-        name="U_RUN" 
-        schSheetName="core" 
-        schSectionName="controls"
-        schX={0} schY={-6.5}
-        pcbX={0}
-        pcbY={18} 
-
+    <group
+        name="SW_BTNS"
+        pcbX={HORIZONTAL_EDGE+BTN_X_OFFSET}
+        pcbY={BTN_Y_OFFSET} 
         pcbRotation={0}
+    >
+        <SKRPACE010 //button RUN
+            name="U_BOOTSEL"
+            pcbX={0}
+            pcbY={BTN_PITCH*1}
+            pcbRotation={0}
+        />
+        <hole 
+            diameter={"1mm"}
+            pcbX={0}
+            pcbY={BTN_PITCH*.5}
         />
         <SKRPACE010 //button RUN
-        name="U_BOOTSEL"
-        schSheetName="core"
-        schSectionName="controls"
-        schX={-12.56}
-        schY={-6.5}
-        pcbX={0}
-        pcbY={0}
-        pcbRotation={0}
-
+            name="U_RUN" 
+            pcbX={0}
+            pcbY={BTN_PITCH*0} 
+            pcbRotation={0}
         />
-    <trace from={".U_RUN > .pin1"} to={".U1 > .RUN"}/> */}
+        <resistor name="R_RUN" resistance="10k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25744"] }} 
+        pcbX={BTN_PITCH*-.5} 
+        pcbY={BTN_PITCH*0} 
+        pcbRotation={0} 
+        />
+      <hole 
+            diameter={"1mm"}
+            pcbX={0}
+            pcbY={BTN_PITCH*-.5}
+        />
+        <SKRPACE010 //button 1 unprogrammed button
+            name="U_BTN1"
+            pcbX={0}
+            pcbY={BTN_PITCH*-1}
+            pcbRotation={0}
+        />
+    </group>
+    {/* <trace from={".U_RUN > .pin1"} to={".U1 > .RUN"}/>  */}
 
     
     {/* powerswitch */}
@@ -691,12 +708,27 @@ export const Motherboard = () => (
         pcbY={-VIRTICAL_EDGE+2*HOLE_OFFSET}
     />
     {/* LEDs */}
-    <XL_1608SURC_06 //power LED
-        name="LED_PWR"
-         pcbX={0}
-    pcbY={0}
-    pcbRotation={0}
-    />
+    <group
+        pcbX={HORIZONTAL_EDGE-3}
+        pcbY={VIRTICAL_EDGE-22}
+        pcbRotation={0}
+    > 
+
+        <XL_1608SURC_06 //power LED
+            name="LED_PWR"
+            pcbX={0}
+            pcbY={PWR_LED_PITCH*0}
+            pcbRotation={0}
+        />
+
+        <resistor name="R_PWR_LED" 
+            resistance="1k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C11702"] }} 
+            pcbX={PWR_LED_PITCH*-1} 
+            pcbY={PWR_LED_PITCH*0} 
+            pcbRotation={0} 
+        />
+
+    </group>
     {/* EINK display connector */}
     <WAFER_GH1_25_9PWB 
     name="J_DISP"
