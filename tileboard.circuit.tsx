@@ -14,8 +14,16 @@ export default () => (
    height={"57mm"} 
    title="tileboard" layers={2}
   
-
+    minViaHoleDiameter={"0.4mm"}
   >
+
+    <keepout
+      width={"1mm"}
+      height={"1mm"}
+      pcbX={"24.4mm"}
+      pcbY={"19.8mm"}
+      shape="rect"
+    />
 <silkscreentext
     text="ORANS KEYBOARD V2 20261108"
     pcbX={-9}
