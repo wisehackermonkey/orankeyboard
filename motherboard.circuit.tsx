@@ -709,6 +709,11 @@ export const Motherboard = () => (
         pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
         pcbY={-VIRTICAL_EDGE+2*HOLE_OFFSET}
     />
+    {/* keyboard mounting holes  */}
+    <hole pcbX={9.5} pcbY={-28} diameter="3mm" />
+    <hole pcbX={-9.5} pcbY={-28} diameter="3mm" />
+    <hole pcbX={9.5} pcbY={29} diameter="3mm" />
+    <hole pcbX={-9.5} pcbY={29} diameter="3mm" />
     {/* LEDs */}
     <group
         pcbX={HORIZONTAL_EDGE-3}
