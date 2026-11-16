@@ -73,7 +73,7 @@ const MCU_OFFSET_Y = 0;//mm
 const USB_GROUP_OFFSET_X = 2;//mm
 const USB_GROUP_OFFSET_Y = 7.5;//mm
 
-const USB_C_WALLTHICKNESS_STICKOUT_OFFSET = 1;//mm
+const USB_C_WALLTHICKNESS_STICKOUT_OFFSET = 0;//mm
 
 const WIDTH = 57;//mm
 const HIGHT = 95;//mm
@@ -575,7 +575,7 @@ export const Motherboard = () => (
     <group
 
         pcbX={-20+6}
-        pcbY={VIRTICAL_EDGE-(15.6)+(15.6/2)}
+        pcbY={VIRTICAL_EDGE-(15.6)+(15.6/2)-2+.5+.30+USB_C_WALLTHICKNESS_STICKOUT_OFFSET}
         pcbRotation={0}
     >
         <TF_01A
