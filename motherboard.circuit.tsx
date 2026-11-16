@@ -553,8 +553,8 @@ export const Motherboard = () => (
          pcbY={PWR_R_Y_OFFSET} 
          pcbRotation={90} />
 
-        <trace from={"U_3v3.VIN"} to={"J_USB_C_PWR.VBUS1"} />
-        <trace from={"U_3v3.GND"} to={"net.GND"} />
+        <trace name="U_3v3_TO_USB5V" from={"U_3v3.VIN"} to={"J_USB_C_PWR.VBUS1"} />
+        <trace name="U_3v3_TO_GND"   from={"U_3v3.GND"} to={"net.GND"} />
         
         
     </group>
@@ -674,7 +674,7 @@ export const Motherboard = () => (
         pcbRotation={0}
     >
         <SKRPACE010 //button RUN
-            name="U_BOOTSEL"
+            name="SW_BOOTSEL"
             pcbX={0}
             pcbY={BTN_PITCH*1}
             pcbRotation={0}
@@ -685,7 +685,7 @@ export const Motherboard = () => (
             pcbY={BTN_PITCH*.5}
         />
         <SKRPACE010 //button RUN
-            name="U_RUN" 
+            name="SW_RUN" 
             pcbX={0}
             pcbY={BTN_PITCH*0} 
             pcbRotation={0}
@@ -701,7 +701,7 @@ export const Motherboard = () => (
             pcbY={BTN_PITCH*-.5}
         />
         <SKRPACE010 //button 1 unprogrammed button
-            name="U_BTN1"
+            name="SW_BTN1"
             pcbX={0}
             pcbY={BTN_PITCH*-1}
             pcbRotation={0}
