@@ -60,20 +60,20 @@ const OFFSET_Y_DOWN = -1; //mm
 
 
 const VOLT_REG_OFFSET_X = 2.9;//mm as a group L1,C7,C6
-const VOLT_REG_OFFSET_Y = 6;
+const VOLT_REG_OFFSET_Y = 6;//mm
 
 
 const OSILATOR_OFFSET_X = 0;//mm as a group X1, r2,c3,c4,c10,c18
-const OSILATOR_OFFSET_Y = -9;
+const OSILATOR_OFFSET_Y = -9;//mm
 
 
-const MCU_OFFSET_X = 0;
-const MCU_OFFSET_Y = 0;
+const MCU_OFFSET_X = 0;//mm
+const MCU_OFFSET_Y = 0;//mm
 
-const USB_GROUP_OFFSET_X = 2;
-const USB_GROUP_OFFSET_Y = 7.5;
+const USB_GROUP_OFFSET_X = 2;//mm
+const USB_GROUP_OFFSET_Y = 7.5;//mm
 
-
+const USB_C_WALLTHICKNESS_STICKOUT_OFFSET = 1;//mm
 
 const WIDTH = 57;//mm
 const HIGHT = 95;//mm
@@ -554,7 +554,7 @@ export const Motherboard = () => (
          pcbRotation={90} />
 
         <trace name="U_3v3_TO_USB5V" from={"U_3v3.VIN"} to={"J_USB_C_PWR.VBUS1"} />
-        <trace name="U_3v3_TO_GND"   from={"U_3v3.GND"} to={"net.GND"} />
+        <trace name="U_3v3_TO_GND" from={"U_3v3.GND"} to={"net.GND"} />
         
         
     </group>
@@ -573,7 +573,8 @@ export const Motherboard = () => (
 
     {/* SD CARD  */}
     <group
-        pcbX={0}
+
+        pcbX={-20+6}
         pcbY={VIRTICAL_EDGE-(15.6)+(15.6/2)}
         pcbRotation={0}
     >
@@ -588,9 +589,9 @@ export const Motherboard = () => (
             resistance="10k"
             footprint="0603"
             supplierPartNumbers={{ jlcpcb: ["C25804"] }}
-            pcbX={-3}
-            pcbY={-10}
-            pcbRotation={90}
+            pcbX={-5}
+            pcbY={-8-2}
+            pcbRotation={0}
 
             />
             <capacitor
@@ -598,9 +599,9 @@ export const Motherboard = () => (
             capacitance="100nF"
             footprint="0402"
             supplierPartNumbers={{ jlcpcb: ["C1525"] }}
-            pcbX={3}
-            pcbY={-10}
-            pcbRotation={90}
+            pcbX={-5}
+            pcbY={-8}
+            pcbRotation={0}
 
             />
     </group>
@@ -632,8 +633,9 @@ export const Motherboard = () => (
 
     {/* USB C data only */}
     <group
-        pcbX={-20+3}
-        pcbY={VIRTICAL_EDGE-5}
+        pcbX={3.5} 
+        pcbY={VIRTICAL_EDGE-5+USB_C_WALLTHICKNESS_STICKOUT_OFFSET}
+        pcbRotation={0}
     >
         
         <TYPE_C_16PIN_2MD_073
@@ -662,7 +664,7 @@ export const Motherboard = () => (
     name="J_USB_C_PWR"
     
     pcbX={20-3}
-    pcbY={VIRTICAL_EDGE-5 }
+    pcbY={VIRTICAL_EDGE-5 +USB_C_WALLTHICKNESS_STICKOUT_OFFSET}
     pcbRotation={180}
     />
     
@@ -718,6 +720,7 @@ export const Motherboard = () => (
         pcbRotation={90}
     />
     {/* board holes 3mm*/}
+     
     <hole
         //top right
         diameter={"3mm"}
