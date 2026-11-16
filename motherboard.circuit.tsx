@@ -122,7 +122,11 @@ export const Motherboard = () => (
     <net name="GND" isGroundNet />
     <net name="VBUS" isPowerNet nominalTraceWidth="0.3mm" />
     <net name="V3V3" isPowerNet />
-
+    <net name="SD_CS" />
+    <net name="SD_CD" />
+    <net name="SD_MOSI" />
+    <net name="SD_MISO" />
+    
     {/* mcu */}
     <RP2354B
     name="U1"
@@ -549,7 +553,10 @@ export const Motherboard = () => (
          pcbY={PWR_R_Y_OFFSET} 
          pcbRotation={90} />
 
-        <trace from={".U_3V3 > .VIN"} to={".J_USB_C_PWR > .VBUS1"} />
+        <trace from={"U_3v3.VIN"} to={"J_USB_C_PWR.VBUS1"} />
+        <trace from={"U_3v3.GND"} to={"net.GND"} />
+        
+        
     </group>
 
     {/* <capacitor name="C19" 
@@ -565,12 +572,61 @@ export const Motherboard = () => (
 
 
     {/* SD CARD  */}
-    <TF_01A
-    name="SD"
-    pcbX={0}
-    pcbY={VIRTICAL_EDGE-(15.6)+(15.6/2)}
-    pcbRotation={180}
+    <group
+        pcbX={0}
+        pcbY={VIRTICAL_EDGE-(15.6)+(15.6/2)}
+        pcbRotation={0}
+    >
+        <TF_01A
+            name="J_SD"
+            pcbX={0}
+            pcbY={0}
+            pcbRotation={180}
+        />
+        <resistor
+            name="R_SD_CD"
+            resistance="10k"
+            footprint="0603"
+            supplierPartNumbers={{ jlcpcb: ["C25804"] }}
+            pcbX={-3}
+            pcbY={-10}
+            pcbRotation={90}
+
+            />
+            <capacitor
+            name="C_SD"
+            capacitance="100nF"
+            footprint="0402"
+            supplierPartNumbers={{ jlcpcb: ["C1525"] }}
+            pcbX={3}
+            pcbY={-10}
+            pcbRotation={90}
+
+            />
+    </group>
+   
+    <trace from="J_SD.VDD" to="net.V3V3" />
+    <trace from="J_SD.VSS" to="net.GND" />
+    <trace from="J_SD.GND1" to="net.GND" />
+    <trace from="J_SD.GND2" to="net.GND" />
+    <trace from="J_SD.GND3" to="net.GND" />
+    <trace from="J_SD.GND4" to="net.GND" />
+    <trace from="J_SD.CDDAT3_CS" to="net.SD_CS" />
+    <trace from="J_SD.CMD_DI" to="net.SD_MOSI" />
+    <trace from="J_SD.CLK_SCLK" to="net.SD_SCLK" />
+    <trace from="J_SD.DAT0_D0" to="net.SD_MISO" />
+    <trace from="U1.GPIO17" to="net.SD_CS" />
+    <trace from="U1.GPIO19" to="net.SD_MOSI" />
+    <trace from="U1.GPIO18" to="net.SD_SCLK" />
+    <trace from="U1.GPIO16" to="net.SD_MISO" />
+    {/* card detect (CD) with 10k pull-up */}
+    <trace from="J_SD.CD" to="net.SD_CD" />
+    <trace from="R_SD_CD.pin1" to="net.V3V3" />
+    <trace from="R_SD_CD.pin2" to="net.SD_CD" />
+    <trace from="U1.GPIO20" to="net.SD_CD" 
     />
+    <trace from="C_SD.pin1" to="net.V3V3" />
+    <trace from="C_SD.pin2" to="net.GND" />
 
 
 
