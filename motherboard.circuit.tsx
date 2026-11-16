@@ -73,7 +73,7 @@ const MCU_OFFSET_Y = 0;//mm
 const USB_GROUP_OFFSET_X = 2;//mm
 const USB_GROUP_OFFSET_Y = 7.5;//mm
 
-const USB_C_WALLTHICKNESS_STICKOUT_OFFSET = 0;//mm
+const USB_C_WALLTHICKNESS_STICKOUT_OFFSET = 1;//mm
 
 const WIDTH = 57;//mm
 const HIGHT = 95;//mm
