@@ -44,7 +44,7 @@ import { AP2112K_3_3TRG1 } from "imports/AP2112K_3_3TRG1";
 //slide type power switch 
 import {MSK12C02} from "imports/MSK12C02"
 
-//display connector JST GH 1.25mm pitch 
+//display connector for eink display JST GH 1.25mm pitch 
 //https://jlcpcb.com/partdetail/XUNPU-WAFER_GH1_259PWB/C3029384
 import { WAFER_GH1_25_9PWB } from "imports/WAFER_GH1_25_9PWB";
 
@@ -796,13 +796,61 @@ export const Motherboard = () => (
 
     </group>
     {/* EINK display connector */}
-    <WAFER_GH1_25_9PWB 
-    name="J_DISP"
-    pcbX={0}
-    pcbY={-VIRTICAL_EDGE+5.4}
-    pcbRotation={0}
-    />
 
+    <group
+        pcbX={0}
+        pcbY={-VIRTICAL_EDGE+5.4}
+        pcbRotation={0}
+    >
+        <WAFER_GH1_25_9PWB 
+            name="J_DISP"
+            pcbX={0}
+            pcbY={0}
+            pcbRotation={0}
+        />
+        <capacitor name="C22" 
+            //power smoothing cap between vcc and ground
+            capacitance="10uF" 
+            footprint="0603" 
+            supplierPartNumbers={{ jlcpcb: ["C19702"] }}
+            
+            pcbX={4.5}
+            pcbY={4} 
+            pcbRotation={180}
+
+        />
+        <trace name="C_DISPLAY_POWER_SPIKE_TO_VCC" from={"C22.pin1"} to={"J_DISP.VCC"}/>
+        <trace name="C_DISPLAY_POWER_SPIKE_TO_GND" from={"C22.pin2"} to={"J_DISP.GND"}/>
+    </group>
+    
+  
+    
+    {/* connecting display to MCU microcontroller 
+    https://www.waveshare.com/wiki/5.79inch_e-Paper_Module_Manual
+    | e-Paper | ## SPI                | example      | notes                                                    |
+    | ------- | --------------------- | ------------ | -------------------------------------------------------- |
+    | Board   | RP2354B               | Raspberry Pi |                                                          |
+    | PWR     | U1.GPIO27             | 18           | GPIO24            unused spi gpio only                 |
+    | BUSY    | U1.GPIO26 (SPI1 SCK	) | 24           | GPIO26  unused spi gpio only                             |
+    | RST     | U1.GPIO25 (SPI1 CSn)  | 17           | GPIO25 unused spi gpio only                              |
+    | DC      | U1.GPIO24 (SPI1 RX)   | 25           | GPIO24unused spi gpio only                               |
+    | CS      | U1.GPIO21 (SPI0 CSn)  | CE0          | spi                                                      |
+    | CLK     | U1.GPIO22 (SPI0 SCK)  | SCLK         | spi                                                      |
+    | DIN     | U1.GPIO23 (SPI0 TX)   | MOSI         | spi |
+    | GND     | net.GND               | GND          |                                                          |
+    | VCC     | IOVDD4 3.3V PIN29     | 3.3V         | att bottom of board, wait this can just go to net.3V3    |
+    */}
+    <trace name="J_DISPLAY_PWR_TO_U1"  from={"J_DISP.PWR"}  to={"U1.GPIO27"}/>
+    <trace name="J_DISPLAY_BUSY_TO_U1" from={"J_DISP.BUSY"} to={"U1.GPIO26"}/>
+    <trace name="J_DISPLAY_RST_TO_U1"  from={"J_DISP.RST"}  to={"U1.GPIO25"}/>
+    <trace name="J_DISPLAY_DC_TO_U1"   from={"J_DISP.DC"}   to={"U1.GPIO24"}/>
+    <trace name="J_DISPLAY_CS_TO_U1"   from={"J_DISP.CS"}   to={"U1.GPIO21"}/>
+    <trace name="J_DISPLAY_CLK_TO_U1"  from={"J_DISP.CLK"}  to={"U1.GPIO22"}/>
+    <trace name="J_DISPLAY_DIN_TO_U1"  from={"J_DISP.DIN"}  to={"U1.GPIO23"}/>
+    <trace name="J_DISPLAY_TO_GND"     from={"J_DISP.GND"}  to={"net.GND"}/>
+    <trace name="J_DISPLAY_TO_VCC_V3V3"from={"J_DISP.VCC"} to={"U1.IOVDD4"} //3v3
+    />
+    
   </board>
 )
 
