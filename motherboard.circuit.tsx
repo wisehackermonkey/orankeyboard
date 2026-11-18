@@ -101,7 +101,6 @@ export const Motherboard = () => (
     //   routingDisabled
     
     minViaHoleDiameter={"0.4mm"}
-    borderRadius={"3mm"}
   >
 
     <group
