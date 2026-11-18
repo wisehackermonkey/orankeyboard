@@ -1,5 +1,6 @@
 //motherboard.circuit.tsx
-// need sd card
+// has
+// sd card
 // usb c data
 // usb c power
 // rp2450B
@@ -100,6 +101,7 @@ export const Motherboard = () => (
     //   routingDisabled
     
     minViaHoleDiameter={"0.4mm"}
+    borderRadius={"3mm"}
   >
 
     <group
@@ -604,8 +606,8 @@ export const Motherboard = () => (
             pcbRotation={0}
 
             />
+    
     </group>
-   
     <trace from="J_SD.VDD" to="net.V3V3" />
     <trace from="J_SD.VSS" to="net.GND" />
     <trace from="J_SD.GND1" to="net.GND" />
@@ -624,10 +626,16 @@ export const Motherboard = () => (
     <trace from="J_SD.CD" to="net.SD_CD" />
     <trace from="R_SD_CD.pin1" to="net.V3V3" />
     <trace from="R_SD_CD.pin2" to="net.SD_CD" />
-    <trace from="U1.GPIO20" to="net.SD_CD" 
-    />
+    <trace from="U1.GPIO20" to="net.SD_CD" />
     <trace from="C_SD.pin1" to="net.V3V3" />
     <trace from="C_SD.pin2" to="net.GND" />
+   
+  
+
+
+
+
+
 
 
 
@@ -659,6 +667,10 @@ export const Motherboard = () => (
 
     </group>
 
+
+
+
+
     {/* USB C power */}
     <TYPE_C_16PIN_2MD_073
     name="J_USB_C_PWR"
@@ -668,6 +680,11 @@ export const Motherboard = () => (
     pcbRotation={180}
     />
     
+
+
+
+
+
     {/* Buttons */}
     <group
         name="SW_BTNS"
@@ -719,60 +736,7 @@ export const Motherboard = () => (
         pcbY={VIRTICAL_EDGE-8-5}
         pcbRotation={90}
     />
-    {/* board holes 3mm*/}
-     
-    <hole
-        //top right
-        diameter={"3mm"}
-        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
-        pcbY={VIRTICAL_EDGE-HOLE_OFFSET}
-    />
-    <hole
-        //top left
-        diameter={"3mm"}
-        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
-        pcbY={VIRTICAL_EDGE-HOLE_OFFSET}
-    />
-    <hole
-        //bottom left
-        diameter={"3mm"}
-        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
-        pcbY={-VIRTICAL_EDGE+HOLE_OFFSET}
-    />
-    <hole
-        // bottom right  
-        diameter={"3mm"}
-        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
-        pcbY={-VIRTICAL_EDGE+HOLE_OFFSET}
-    />
-    {/* locating holes not for screws */}
-    <hole 
-     diameter={"1mm"}
-        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
-        pcbY={VIRTICAL_EDGE-2*HOLE_OFFSET}
-    />
-    <hole 
-     diameter={"1mm"}
-        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
-        pcbY={VIRTICAL_EDGE-2*HOLE_OFFSET}
-    />
-
-
-    <hole 
-     diameter={"1mm"}
-        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
-        pcbY={-VIRTICAL_EDGE+2*HOLE_OFFSET}
-    />
-    <hole 
-     diameter={"1mm"}
-        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
-        pcbY={-VIRTICAL_EDGE+2*HOLE_OFFSET}
-    />
-    {/* keyboard mounting holes  */}
-    <hole pcbX={9.5} pcbY={-28} diameter="3mm" />
-    <hole pcbX={-9.5} pcbY={-28} diameter="3mm" />
-    <hole pcbX={9.5} pcbY={29} diameter="3mm" />
-    <hole pcbX={-9.5} pcbY={29} diameter="3mm" />
+    
     {/* LEDs */}
     <group
         pcbX={HORIZONTAL_EDGE-3}
@@ -850,7 +814,85 @@ export const Motherboard = () => (
     <trace name="J_DISPLAY_TO_GND"     from={"J_DISP.GND"}  to={"net.GND"}/>
     <trace name="J_DISPLAY_TO_VCC_V3V3"from={"J_DISP.VCC"} to={"U1.IOVDD4"} //3v3
     />
-    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    {/* board holes 3mm*/}
+     
+    <hole
+        //top right
+        diameter={"3mm"}
+        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
+        pcbY={VIRTICAL_EDGE-HOLE_OFFSET}
+    />
+    <hole
+        //top left
+        diameter={"3mm"}
+        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
+        pcbY={VIRTICAL_EDGE-HOLE_OFFSET}
+    />
+    <hole
+        //bottom left
+        diameter={"3mm"}
+        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
+        pcbY={-VIRTICAL_EDGE+HOLE_OFFSET}
+    />
+    <hole
+        // bottom right  
+        diameter={"3mm"}
+        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
+        pcbY={-VIRTICAL_EDGE+HOLE_OFFSET}
+    />
+    {/* locating holes not for screws */}
+    <hole 
+     diameter={"1mm"}
+        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
+        pcbY={VIRTICAL_EDGE-2*HOLE_OFFSET}
+    />
+    <hole 
+     diameter={"1mm"}
+        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
+        pcbY={VIRTICAL_EDGE-2*HOLE_OFFSET}
+    />
+
+
+    <hole 
+     diameter={"1mm"}
+        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
+        pcbY={-VIRTICAL_EDGE+2*HOLE_OFFSET}
+    />
+    <hole 
+     diameter={"1mm"}
+        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
+        pcbY={-VIRTICAL_EDGE+2*HOLE_OFFSET}
+    />
+    {/* keyboard mounting holes  */}
+    <hole pcbX={9.5} pcbY={-28} diameter="3mm" />
+    <hole pcbX={-9.5} pcbY={-28} diameter="3mm" />
+    <hole pcbX={9.5} pcbY={29} diameter="3mm" />
+    <hole pcbX={-9.5} pcbY={29} diameter="3mm" />
   </board>
 )
 
