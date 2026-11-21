@@ -122,3 +122,10 @@ npx tsci export index.circuit.tsx -f pcb-svg -o my-pcb-layout.svg
    BUSY first.
 5. The panel itself is not a footprint: `J_DISP` is the header. Add standoffs or
    mounting holes for the panel before cutting an enclosure.
+
+
+
+# how to render out stl box files
+```
+openscad -o casefiles/case_bottom.stl casefiles/case_bottom.scad
+```

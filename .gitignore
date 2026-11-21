@@ -33,5 +33,6 @@ arduino/sketch/libraries/*
 !arduino/sketch/libraries/TFT_eSPI/User_Setup.h
 boardfiles/
 casefiles/BOSL2
+casefiles/jl_scad
 casefiles/master.zip.1
 casefiles/master.zip
