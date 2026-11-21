@@ -99,7 +99,7 @@ export const Motherboard = () => (
     minTraceWidth="0.1mm"
     defaultTraceWidth="0.15mm"
     //   routingDisabled
-    
+    thickness={"1.6mm"}
     minViaHoleDiameter={"0.4mm"}
   >
 

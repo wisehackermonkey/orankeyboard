@@ -15,6 +15,7 @@ export default () => (
    title="tileboard" layers={2}
   
     minViaHoleDiameter={"0.4mm"}
+    thickness={"1.6mm"}
   >
 
     <keepout
