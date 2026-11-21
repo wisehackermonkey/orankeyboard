@@ -697,8 +697,11 @@ export const Motherboard = () => (
             pcbY={BTN_PITCH*1}
             pcbRotation={0}
         />
-        <hole 
-            diameter={"1mm"}
+        <platedhole
+            shape="circle"
+            holeDiameter="1mm"
+            outerDiameter="1.3mm"
+            portHints={[]}
             pcbX={0}
             pcbY={BTN_PITCH*.5}
         />
@@ -713,8 +716,11 @@ export const Motherboard = () => (
         pcbY={BTN_PITCH*0} 
         pcbRotation={0} 
         />
-      <hole 
-            diameter={"1mm"}
+        <platedhole
+            shape="circle"
+            holeDiameter="1mm"
+            outerDiameter="1.3mm"
+            portHints={[]}
             pcbX={0}
             pcbY={BTN_PITCH*-.5}
         />
@@ -840,58 +846,29 @@ export const Motherboard = () => (
 
     {/* board holes 3mm*/}
      
-    <hole
-        //top right
-        diameter={"3mm"}
-        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
-        pcbY={VIRTICAL_EDGE-HOLE_OFFSET}
-    />
-    <hole
-        //top left
-        diameter={"3mm"}
-        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
-        pcbY={VIRTICAL_EDGE-HOLE_OFFSET}
-    />
-    <hole
-        //bottom left
-        diameter={"3mm"}
-        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
-        pcbY={-VIRTICAL_EDGE+HOLE_OFFSET}
-    />
-    <hole
-        // bottom right  
-        diameter={"3mm"}
-        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
-        pcbY={-VIRTICAL_EDGE+HOLE_OFFSET}
-    />
+    <platedhole shape="circle" holeDiameter="3mm" outerDiameter="3.3mm" portHints={[]}
+    pcbX={HORIZONTAL_EDGE-HOLE_OFFSET} pcbY={VIRTICAL_EDGE-HOLE_OFFSET} />   {/* top right */}
+<platedhole shape="circle" holeDiameter="3mm" outerDiameter="3.3mm" portHints={[]}
+    pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET} pcbY={VIRTICAL_EDGE-HOLE_OFFSET} />  {/* top left */}
+<platedhole shape="circle" holeDiameter="3mm" outerDiameter="3.3mm" portHints={[]}
+    pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET} pcbY={-VIRTICAL_EDGE+HOLE_OFFSET} /> {/* bottom left */}
+<platedhole shape="circle" holeDiameter="3mm" outerDiameter="3.3mm" portHints={[]}
+    pcbX={HORIZONTAL_EDGE-HOLE_OFFSET} pcbY={-VIRTICAL_EDGE+HOLE_OFFSET} />  {/* bottom right */}
+
     {/* locating holes not for screws */}
-    <hole 
-     diameter={"1mm"}
-        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
-        pcbY={VIRTICAL_EDGE-2*HOLE_OFFSET}
-    />
-    <hole 
-     diameter={"1mm"}
-        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
-        pcbY={VIRTICAL_EDGE-2*HOLE_OFFSET}
-    />
-
-
-    <hole 
-     diameter={"1mm"}
-        pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET}
-        pcbY={-VIRTICAL_EDGE+2*HOLE_OFFSET}
-    />
-    <hole 
-     diameter={"1mm"}
-        pcbX={HORIZONTAL_EDGE-HOLE_OFFSET}
-        pcbY={-VIRTICAL_EDGE+2*HOLE_OFFSET}
-    />
+    <platedhole shape="circle" holeDiameter="1mm" outerDiameter="1.3mm" portHints={[]}
+    pcbX={HORIZONTAL_EDGE-HOLE_OFFSET} pcbY={VIRTICAL_EDGE-2*HOLE_OFFSET} />
+<platedhole shape="circle" holeDiameter="1mm" outerDiameter="1.3mm" portHints={[]}
+    pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET} pcbY={VIRTICAL_EDGE-2*HOLE_OFFSET} />
+<platedhole shape="circle" holeDiameter="1mm" outerDiameter="1.3mm" portHints={[]}
+    pcbX={-HORIZONTAL_EDGE+HOLE_OFFSET} pcbY={-VIRTICAL_EDGE+2*HOLE_OFFSET} />
+<platedhole shape="circle" holeDiameter="1mm" outerDiameter="1.3mm" portHints={[]}
+    pcbX={HORIZONTAL_EDGE-HOLE_OFFSET} pcbY={-VIRTICAL_EDGE+2*HOLE_OFFSET} />
     {/* keyboard mounting holes  */}
-    <hole pcbX={9.5} pcbY={-28} diameter="3mm" />
-    <hole pcbX={-9.5} pcbY={-28} diameter="3mm" />
-    <hole pcbX={9.5} pcbY={29} diameter="3mm" />
-    <hole pcbX={-9.5} pcbY={29} diameter="3mm" />
+<platedhole shape="circle" holeDiameter="3mm" outerDiameter="3.3mm" portHints={[]} pcbX={9.5}  pcbY={-28} />
+<platedhole shape="circle" holeDiameter="3mm" outerDiameter="3.3mm" portHints={[]} pcbX={-9.5} pcbY={-28} />
+<platedhole shape="circle" holeDiameter="3mm" outerDiameter="3.3mm" portHints={[]} pcbX={9.5}  pcbY={29} />
+<platedhole shape="circle" holeDiameter="3mm" outerDiameter="3.3mm" portHints={[]} pcbX={-9.5} pcbY={29} />
   </board>
 )
 

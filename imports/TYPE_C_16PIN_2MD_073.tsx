@@ -34,8 +34,23 @@ export const TYPE_C_16PIN_2MD_073 = (props: ChipProps<typeof pinLabels>) => {
 }}
       manufacturerPartNumber="TYPE-C 16PIN 2MD(073)"
       footprint={<footprint>
-        <hole pcbX="-2.889885mm" pcbY="1.05492555mm" diameter="0.700024mm" />
-<hole pcbX="2.890139mm" pcbY="1.05492555mm" diameter="0.700024mm" />
+
+<platedhole
+  shape="circle"
+  pcbX="-2.889885mm"
+  pcbY="1.05492555mm"
+  holeDiameter="0.7mm"
+  outerDiameter="1mm"
+  portHints={[]}
+/>
+<platedhole
+  shape="circle"
+  pcbX="2.890139mm"
+  pcbY="1.05492555mm"
+  holeDiameter="0.7mm"
+  outerDiameter="1mm"
+  portHints={[]}
+/>
 <platedhole  portHints={["pin13"]} pcbX="-4.324985mm" pcbY="1.57511755mm" holeWidth="0.5999988mm" holeHeight="1.2999974mm" outerWidth="1.0999978mm" outerHeight="1.8999962mm" shape="pill" />
 <platedhole  portHints={["pin14"]} pcbX="4.324985mm" pcbY="1.57511755mm" holeWidth="0.5999988mm" holeHeight="1.2999974mm" outerWidth="1.0999978mm" outerHeight="1.8999962mm" shape="pill" />
 <platedhole  portHints={["pin13"]} pcbX="-4.324985mm" pcbY="-2.62502645mm" holeWidth="0.5999988mm" holeHeight="0.999998mm" outerWidth="1.1999976mm" outerHeight="1.5999968mm" shape="pill" />

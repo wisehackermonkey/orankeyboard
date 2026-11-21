@@ -50,10 +50,10 @@ export default () => (
     padMargin="0.45mm"
     useThermalReliefs
   />
-    <hole pcbX={-28} pcbY={9.5} diameter="3mm" />
-    <hole pcbX={-28} pcbY={-9.5} diameter="3mm" />
-    <hole pcbX={29} pcbY={9.5} diameter="3mm" />
-    <hole pcbX={29} pcbY={-9.5} diameter="3mm" />
+    <platedhole shape="circle" pcbX={-28} pcbY={9.5} holeDiameter="3mm" outerDiameter="3.2mm" portHints={[]} />
+    <platedhole shape="circle" pcbX={-28} pcbY={-9.5} holeDiameter="3mm" outerDiameter="3.2mm" portHints={[]} />
+    <platedhole shape="circle" pcbX={29} pcbY={9.5} holeDiameter="3mm" outerDiameter="3.2mm" portHints={[]} />
+    <platedhole shape="circle" pcbX={29} pcbY={-9.5} holeDiameter="3mm" outerDiameter="3.2mm" portHints={[]} />
     <pinheader
       name="J_CENTER"
       pinCount={8}

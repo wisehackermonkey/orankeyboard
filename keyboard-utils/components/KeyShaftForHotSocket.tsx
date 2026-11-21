@@ -25,18 +25,21 @@ export const KeyShaftForHotSocket = (props: Props) => {
     
       <footprint>
           
-          <hole
-            pcbX="0.6349999999999909mm"
-            pcbY="-3.1149987999999666mm"
-            diameter="4.1999916mm"
-          />
-      <keepout
-      shape="circle"
-      pcbX="0.6349999999999909mm"
-      pcbY="-3.1149987999999666mm"
-      radius="2.5mm"
-      layer={"bottom"}
-      />
+        <platedhole
+          shape="circle"
+          pcbX="0.635mm"
+          pcbY="-3.115mm"
+          holeDiameter="4.2mm"
+          outerDiameter="4.4mm"
+          portHints={[]}
+        />
+        <keepout
+        shape="circle"
+        pcbX="0.6349999999999909mm"
+        pcbY="-3.1149987999999666mm"
+        radius="2.5mm"
+        layer={"bottom"}
+        />
 
         <keepout
     shape="circle"

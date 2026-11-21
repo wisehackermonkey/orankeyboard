@@ -20,16 +20,22 @@ export const KeyHotSocket = (props: Props) => {
       pcbRotation={180}
       footprint={
         <footprint>
-          <hole
-            pcbX="3.1749999999999545mm"
-            pcbY="-1.2699999999999818mm"
-            diameter="3mm"
-          />
-          <hole
-            pcbX="-3.1749999999999545mm"
-            pcbY="1.2700000000000955mm"
-            diameter="3mm"
-          />
+         <platedhole
+          shape="circle"
+          pcbX="3.175mm"
+          pcbY="-1.27mm"
+          holeDiameter="3mm"
+          outerDiameter="3.2mm"
+          portHints={[]}
+        />
+        <platedhole
+          shape="circle"
+          pcbX="-3.175mm"
+          pcbY="1.27mm"
+          holeDiameter="3mm"
+          outerDiameter="3.2mm"
+          portHints={[]}
+        />
 
           <smtpad
             portHints={["2"]}

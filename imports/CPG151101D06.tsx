@@ -19,7 +19,15 @@ export const CPG151101D06 = (props: PushButtonProps<typeof pinLabels>) => {
 }}
       manufacturerPartNumber="CPG151101D06"
       footprint={<footprint>
-        <hole pcbX="0mm" pcbY="-0.000127mm" diameter="3.999992mm" />
+        
+        <platedhole
+  shape="circle"
+  pcbX="0mm"
+  pcbY="-0.000127mm"
+  holeDiameter="4mm"
+  outerDiameter="4.3mm"
+  portHints={[]}
+/>
 <platedhole  portHints={["pin1"]} pcbX="-3.800094mm" pcbY="2.539873mm" outerDiameter="1.7999964mm" holeDiameter="1.1000232mm" shape="circle" />
 <platedhole  portHints={["pin2"]} pcbX="2.54mm" pcbY="5.079873mm" outerDiameter="1.7999964mm" holeDiameter="1.1000232mm" shape="circle" />
 <silkscreenrect pcbX="0mm" pcbY="0mm" width="13.999972mm" height="15.599918mm" strokeWidth="0.254mm" />
