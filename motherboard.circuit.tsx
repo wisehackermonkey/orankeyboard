@@ -763,6 +763,11 @@ export const Motherboard = () => (
             pcbRotation={0} 
         />
 
+        <trace name="led_power_to_resistor_GND" from="LED_PWR.neg" to="net.GND" />
+        <trace name="led_power_to_voltage_reg" from="LED_PWR.pos" to="R_PWR_LED.pos" />
+        <trace name="led_1k_resistor_to_3v3_supply_from_reg" from="R_PWR_LED.neg" to="net.V3V3" />
+
+
     </group>
     {/* EINK display connector */}
 
