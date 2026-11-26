@@ -53,7 +53,7 @@ import { WAFER_GH1_25_9PWB } from "imports/WAFER_GH1_25_9PWB";
 // https://jlcpcb.com/partdetail/C965799
 import { XL_1608SURC_06 } from "imports/XL_1608SURC_06";
 
-const OFFSET_X_LEFT = -1; //mm left
+const OFFSET_X_LEFT = -2; //mm left
 const OFFSET_X_RIGHT = 1; //mm right
 
 const OFFSET_Y_UP = 1; //mm  
@@ -155,6 +155,7 @@ export const Motherboard = () => (
                 height="5mm"
                 layers={["bottom"]}
             />
+            
             <inductor
             //voltage regulator group
             name="L1"
@@ -214,7 +215,23 @@ export const Motherboard = () => (
 		/>
 	
         </group>    
+        <keepout
+                shape="rect"
+                pcbX={-3}
+                pcbY={3.3}
+                width=".3mm"
+                height=".3mm"
+                layers={["top"]}
+            />
 
+        <keepout
+        shape="rect"
+        pcbX={-3.41}
+        pcbY={-5.6}
+        width=".3mm"
+        height=".3mm"
+        layers={["top"]}
+    />
         <group //12MHz crystal ossilator for the raspbery pi 2350B 0,-12.4+
             pcbX={OSILATOR_OFFSET_X}
             pcbY={OSILATOR_OFFSET_Y}
@@ -559,7 +576,7 @@ export const Motherboard = () => (
          pcbY={PWR_R_Y_OFFSET} 
          pcbRotation={90} />
 
-        <trace name="U_3v3_TO_USB5V" from={"U_3v3.VIN"} to={"J_USB_C_PWR.VBUS1"} />
+         
         <trace name="U_3v3_TO_GND" from={"U_3v3.GND"} to={"net.GND"} />
         
         
@@ -641,44 +658,14 @@ export const Motherboard = () => (
 
 
 
-
-
-    {/* USB C data only */}
-    <group
-        pcbX={3.5} 
-        pcbY={VIRTICAL_EDGE-5+USB_C_WALLTHICKNESS_STICKOUT_OFFSET}
-        pcbRotation={0}
-    >
-        
-        <TYPE_C_16PIN_2MD_073
-        name="J_USB_C_DATA"
-        
-        pcbX={0}
-        pcbY={0}
-        pcbRotation={180}
-        />
-
-        
-        <resistor name="R_CC1" resistance="5.1k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25905"] }}  
-        pcbX={-3} 
-        pcbY={-5} 
-        pcbRotation={90} />
-
-        <resistor name="R_CC2" resistance="5.1k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25905"] }}
-        pcbX={3} 
-        pcbY={-5} 
-        pcbRotation={90} />
-
-    </group>
-
-
+ 
 
 
 
     {/* USB C power */}
     <group
-        pcbX={20-3}
-        pcbY={VIRTICAL_EDGE-5 +USB_C_WALLTHICKNESS_STICKOUT_OFFSET}
+        pcbX={3.5} 
+        pcbY={VIRTICAL_EDGE-5+USB_C_WALLTHICKNESS_STICKOUT_OFFSET}
         pcbRotation={0}
     >
 
@@ -707,69 +694,11 @@ export const Motherboard = () => (
             pcbRotation={90}
          />
   </group>
-
-{/* D+ - both USB-C orientations */}
-<trace name="USB_DATA_DP1"
-  from="J_USB_C_DATA.Dp1"
-  to="net.USB_DP_OUT"
-/>
-<trace name="USB_DATA_DP2"
-  from="J_USB_C_DATA.Dp2"
-  to="net.USB_DP_OUT"
-/>
-
-{/* D- - both USB-C orientations */}
-<trace name="USB_DATA_DN1"
-  from="J_USB_C_DATA.Dn1"
-  to="net.USB_DM_OUT"
-/>
-<trace name="USB_DATA_DN2"
-  from="J_USB_C_DATA.Dn2"
-  to="net.USB_DM_OUT"
-/>
-
-{/* CC pull-down resistors: USB device configuration */}
-<trace name="USB_DATA_CC1"
-  from="J_USB_C_DATA.CC1"
-  to="R_CC1.pin1"
-/>
-<trace name="USB_DATA_CC1_GND"
-  from="R_CC1.pin2"
-  to="net.GND"
-/>
-
-<trace name="USB_DATA_CC2"
-  from="J_USB_C_DATA.CC2"
-  to="R_CC2.pin1"
-/>
-<trace name="USB_DATA_CC2_GND"
-  from="R_CC2.pin2"
-  to="net.GND"
-/>
-
-{/* Ground */}
-<trace name="USB_DATA_GND1"
-  from="J_USB_C_DATA.GND1"
-  to="net.GND"
-/>
-<trace name="USB_DATA_GND2"
-  from="J_USB_C_DATA.GND2"
-  to="net.GND"
-/>
-
-
-<trace name="U_3v3_TO_USB5V"
-  from="U_3v3.VIN"
-  to="J_USB_C_PWR.VBUS1"
-/>
-
+ 
 
 {/* USB-C POWER */}
 
-<trace name="USB_PWR_VBUS2"
-  from="J_USB_C_PWR.VBUS2"
-  to="U_3v3.VIN"
-/>
+
 
 <trace name="USB_PWR_GND1"
   from="J_USB_C_PWR.GND1"
@@ -801,7 +730,31 @@ export const Motherboard = () => (
   to="net.GND"
 />
 
+{/* USB-C POWER connector data lines */}
 
+<trace
+  name="USB_PWR_DP1"
+  from="J_USB_C_PWR.Dp1"
+  to="net.USB_DP_OUT"
+/>
+
+<trace
+  name="USB_PWR_DP2"
+  from="J_USB_C_PWR.Dp2"
+  to="net.USB_DP_OUT"
+/>
+
+<trace
+  name="USB_PWR_DM1"
+  from="J_USB_C_PWR.Dn1"
+  to="net.USB_DM_OUT"
+/>
+
+<trace
+  name="USB_PWR_DM2"
+  from="J_USB_C_PWR.Dn2"
+  to="net.USB_DM_OUT"
+/>  
 
 {/* LDO POWER CONNECTIONS */}
 
@@ -860,6 +813,16 @@ export const Motherboard = () => (
             pcbY={BTN_PITCH*1}
             pcbRotation={0}
         />
+        <resistor
+            name="R_BOOTSEL"
+            resistance="1kohm"
+            footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
+            supplierPartNumbers={{ jlcpcb: ["C106235"] }}
+            tolerance="1%"
+            pcbX={BTN_PITCH * -0.5}
+            pcbY={BTN_PITCH * 1}
+            pcbRotation={0}
+        />
         <hole 
             diameter={"1mm"}
             pcbX={0}
@@ -871,12 +834,17 @@ export const Motherboard = () => (
             pcbY={BTN_PITCH*0} 
             pcbRotation={0}
         />
-        <resistor name="R_RUN" resistance="10k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25744"] }} 
-        pcbX={BTN_PITCH*-.5} 
-        pcbY={BTN_PITCH*0} 
-        pcbRotation={0} 
+        <resistor
+            name="R_RUN"
+            resistance="1kohm"
+            footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
+            supplierPartNumbers={{ jlcpcb: ["C106235"] }}
+            tolerance="1%"
+            pcbX={BTN_PITCH * -0.5}
+            pcbY={BTN_PITCH * 0}
+            pcbRotation={0}
         />
-      <hole 
+        <hole 
             diameter={"1mm"}
             pcbX={0}
             pcbY={BTN_PITCH*-.5}
@@ -887,17 +855,110 @@ export const Motherboard = () => (
             pcbY={BTN_PITCH*-1}
             pcbRotation={0}
         />
+        <resistor
+            name="R_SW_BTN1"
+            resistance="1kohm"
+            footprint="res_p0.8656mm_pw0.5657mm_ph0.54mm"
+            supplierPartNumbers={{ jlcpcb: ["C106235"] }}
+            tolerance="1%"
+            pcbX={BTN_PITCH * -0.5}
+            pcbY={BTN_PITCH * -1}
+            pcbRotation={180}
+        />
+
+        {/* SW_BTN1 button: GPIO28  -> button -> 1k -> GND */}
+
+        <trace
+        name="BTN1_GPIO39"
+        from="U1.GPIO39"
+        to="SW_BTN1.pin1"
+        />
+
+        <trace
+        name="BTN1_TO_RESISTOR"
+        from="SW_BTN1.pin2"
+        to="R_SW_BTN1.pin1"
+        />
+
+        <trace
+        name="BTN1_RESISTOR_GND"
+        from="R_SW_BTN1.pin2"
+        to="net.GND"
+        />
+
+        {/* RUN button: RUN -> button -> 1k -> GND */}
+        <trace
+        name="RUN_TO_BUTTON"
+        from="U1.RUN"
+        to="SW_RUN.pin1"
+        />
+
+        <trace
+        name="RUN_BUTTON_TO_RESISTOR"
+        from="SW_RUN.pin2"
+        to="R_RUN.pin1"
+        />
+
+        <trace
+        name="RUN_RESISTOR_TO_GND"
+        from="R_RUN.pin2"
+        to="net.GND"
+        />
+
+        {/* BOOTSEL: QSPI_SS -> 1k -> button -> GND */}
+        <trace
+        name="BOOTSEL_QSPI_SS"
+        from="U1.QSPI_SS"
+        to="R_BOOTSEL.pin1"
+        />
+
+        <trace
+        name="BOOTSEL_RESISTOR_TO_BUTTON"
+        from="R_BOOTSEL.pin2"
+        to="SW_BOOTSEL.pin1"
+        />
+
+        <trace
+        name="BOOTSEL_BUTTON_TO_GND"
+        from="SW_BOOTSEL.pin2"
+        to="net.GND"
+        />
     </group>
     {/* <trace from={".U_RUN > .pin1"} to={".U1 > .RUN"}/>  */}
 
     
     {/* powerswitch */}
-    <MSK12C02 
-        name="SW_PWR"
+    <group
         pcbX={HORIZONTAL_EDGE-2.8-1.3}
         pcbY={VIRTICAL_EDGE-8-5}
         pcbRotation={90}
-    />
+    >
+        <MSK12C02 
+            name="SW_PWR"
+            pcbX={0}
+            pcbY={0}
+            pcbRotation={0}
+        />
+
+        {/* Power switch */}
+        <trace
+        name="USB_VBUS_TO_POWER_SWITCH"
+        from="J_USB_C_PWR.VBUS1"
+        to="SW_PWR.pin2"
+        />
+
+        <trace
+        name="USB_VBUS2_TO_POWER_SWITCH"
+        from="J_USB_C_PWR.VBUS2"
+        to="SW_PWR.pin2"
+        />
+
+        <trace
+        name="POWER_SWITCH_TO_LDO"
+        from="SW_PWR.pin3"
+        to="U_3v3.VIN"
+        />
+    </group>
     
     {/* LEDs */}
     <group
@@ -921,7 +982,7 @@ export const Motherboard = () => (
         />
 
     </group>
-    
+
     <trace name="led_power_to_resistor_GND" from="LED_PWR.neg" to="net.GND" />
     <trace name="led_power_to_voltage_reg" from="LED_PWR.pos" to="R_PWR_LED.pos" />
     <trace name="led_1k_resistor_to_3v3_supply_from_reg" from="R_PWR_LED.neg" to="net.V3V3" />
@@ -951,6 +1012,14 @@ export const Motherboard = () => (
             pcbRotation={180}
 
         />
+        <keepout
+                shape="rect"
+                pcbX={-2}
+                pcbY={-1}
+                width=".3mm"
+                height="3mm"
+                layers={["top"]}
+            />
         <trace name="C_DISPLAY_POWER_SPIKE_TO_VCC" from={"C22.pin1"} to={"J_DISP.VCC"}/>
         <trace name="C_DISPLAY_POWER_SPIKE_TO_GND" from={"C22.pin2"} to={"J_DISP.GND"}/>
     </group>
