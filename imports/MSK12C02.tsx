@@ -16,9 +16,10 @@ const pinAttributes = {
 
 const footprinterPinLabels = {
   ...pinLabels,
-  "pin4": [...pinLabels["pin4"], "pin5"],
-  "pin4": [...pinLabels["pin4"], "pin6"],
-  "pin4": [...pinLabels["pin4"], "pin7"],
+  "pin1": [...pinLabels["pin1"], "pin1"],
+  "pin2": [...pinLabels["pin2"], "pin2"],
+  "pin3": [...pinLabels["pin3"], "pin3"],
+  "pin4": [...pinLabels["pin4"], "pin4"],
 } as const
 
 export const MSK12C02 = (props: ChipProps<typeof pinLabels>) => {

@@ -82,7 +82,7 @@ const HORIZONTAL_EDGE = WIDTH/2;
 const VIRTICAL_EDGE = HIGHT/2;
 
 const PWR_R_PITCH = 1;//mm
-const PWR_R_Y_OFFSET = -4;//mm
+const PWR_R_Y_OFFSET = -3;//mm
 const PWR_R_HORIZONTAL_OFFSET = 0;//mm
 
 
@@ -127,7 +127,10 @@ export const Motherboard = () => (
     <net name="SD_CD" />
     <net name="SD_MOSI" />
     <net name="SD_MISO" />
-    
+    <net name="SD_SCLK" />
+    <net name="USB_DP_OUT" />
+    <net name="USB_DM_OUT" />
+
     {/* mcu */}
     <RP2354B
     name="U1"
@@ -378,6 +381,8 @@ export const Motherboard = () => (
 			pcbX={-7.5}
 			pcbY={-9}
 		/>
+
+        <trace name="c18_connect_pos_to_V1V1_net" from={"C22.pos"} to="net.V1V1"/>
         </group>
 
         
@@ -530,7 +535,7 @@ export const Motherboard = () => (
     {/* Power supply 5v to 3.3v */}
     <group
     pcbX={HORIZONTAL_EDGE-10}
-    pcbY={VIRTICAL_EDGE-13}
+    pcbY={VIRTICAL_EDGE-13-2}
     >
         <AP2112K_3_3TRG1
         name="U_3v3"
@@ -538,18 +543,18 @@ export const Motherboard = () => (
         pcbY={0}
         pcbRotation={90}
         />
-
+            <capacitor name="C_LDO_IN" capacitance="4.7uF" maxDecouplingTraceLength={5} footprint="0402" supplierPartNumbers={{ jlcpcb: ["C23733"] }}
+          pcbX={1} 
+          pcbY={3} 
+          pcbRotation={270} />
         <resistor name="R_LDO_EN" resistance="100k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25741"] }}
         pcbX={PWR_R_PITCH*-2-PWR_R_HORIZONTAL_OFFSET} 
         pcbY={PWR_R_Y_OFFSET} 
         pcbRotation={90} />
         {/* Explicit local limits include the short pad escape and ground-plane via.
             The original net-only regulator capacitors had no decoupling limit. */}
-        <capacitor name="C_LDO_IN" capacitance="4.7uF" maxDecouplingTraceLength={2.5} footprint="0402" supplierPartNumbers={{ jlcpcb: ["C23733"] }}
-          pcbX={PWR_R_PITCH*0-PWR_R_HORIZONTAL_OFFSET} 
-          pcbY={PWR_R_Y_OFFSET} 
-          pcbRotation={90} />
-        <capacitor name="C_LDO_OUT" capacitance="4.7uF" maxDecouplingTraceLength={2.5} footprint="0402" supplierPartNumbers={{ jlcpcb: ["C23733"] }}  
+        
+        <capacitor name="C_LDO_OUT" capacitance="4.7uF" maxDecouplingTraceLength={5} footprint="0402" supplierPartNumbers={{ jlcpcb: ["C23733"] }}  
          pcbX={PWR_R_PITCH*2-PWR_R_HORIZONTAL_OFFSET} 
          pcbY={PWR_R_Y_OFFSET} 
          pcbRotation={90} />
@@ -671,19 +676,177 @@ export const Motherboard = () => (
 
 
     {/* USB C power */}
-    <TYPE_C_16PIN_2MD_073
-    name="J_USB_C_PWR"
-    
-    pcbX={20-3}
-    pcbY={VIRTICAL_EDGE-5 +USB_C_WALLTHICKNESS_STICKOUT_OFFSET}
-    pcbRotation={180}
-    />
-    
+    <group
+        pcbX={20-3}
+        pcbY={VIRTICAL_EDGE-5 +USB_C_WALLTHICKNESS_STICKOUT_OFFSET}
+        pcbRotation={0}
+    >
+
+        <TYPE_C_16PIN_2MD_073
+            name="J_USB_C_PWR"
+            pcbX={0}
+            pcbY={0}
+            pcbRotation={180}
+        />
+
+        <resistor
+            name="R_CC1_PWR"
+            resistance="5.1k"
+            footprint="0402"
+            pcbX={-3} 
+            pcbY={-5} 
+            pcbRotation={90} 
+        />
+
+        <resistor
+            name="R_CC2_PWR"
+            resistance="5.1k"
+            footprint="0402"
+            pcbX={3} 
+            pcbY={-5} 
+            pcbRotation={90}
+         />
+  </group>
+
+{/* D+ - both USB-C orientations */}
+<trace name="USB_DATA_DP1"
+  from="J_USB_C_DATA.Dp1"
+  to="net.USB_DP_OUT"
+/>
+<trace name="USB_DATA_DP2"
+  from="J_USB_C_DATA.Dp2"
+  to="net.USB_DP_OUT"
+/>
+
+{/* D- - both USB-C orientations */}
+<trace name="USB_DATA_DN1"
+  from="J_USB_C_DATA.Dn1"
+  to="net.USB_DM_OUT"
+/>
+<trace name="USB_DATA_DN2"
+  from="J_USB_C_DATA.Dn2"
+  to="net.USB_DM_OUT"
+/>
+
+{/* CC pull-down resistors: USB device configuration */}
+<trace name="USB_DATA_CC1"
+  from="J_USB_C_DATA.CC1"
+  to="R_CC1.pin1"
+/>
+<trace name="USB_DATA_CC1_GND"
+  from="R_CC1.pin2"
+  to="net.GND"
+/>
+
+<trace name="USB_DATA_CC2"
+  from="J_USB_C_DATA.CC2"
+  to="R_CC2.pin1"
+/>
+<trace name="USB_DATA_CC2_GND"
+  from="R_CC2.pin2"
+  to="net.GND"
+/>
+
+{/* Ground */}
+<trace name="USB_DATA_GND1"
+  from="J_USB_C_DATA.GND1"
+  to="net.GND"
+/>
+<trace name="USB_DATA_GND2"
+  from="J_USB_C_DATA.GND2"
+  to="net.GND"
+/>
+
+
+<trace name="U_3v3_TO_USB5V"
+  from="U_3v3.VIN"
+  to="J_USB_C_PWR.VBUS1"
+/>
+
+
+{/* USB-C POWER */}
+
+<trace name="USB_PWR_VBUS2"
+  from="J_USB_C_PWR.VBUS2"
+  to="U_3v3.VIN"
+/>
+
+<trace name="USB_PWR_GND1"
+  from="J_USB_C_PWR.GND1"
+  to="net.GND"
+/>
+
+<trace name="USB_PWR_GND2"
+  from="J_USB_C_PWR.GND2"
+  to="net.GND"
+/>
+
+<trace name="USB_PWR_CC1"
+  from="J_USB_C_PWR.CC1"
+  to="R_CC1_PWR.pin1"
+/>
+
+<trace name="USB_PWR_CC1_GND"
+  from="R_CC1_PWR.pin2"
+  to="net.GND"
+/>
+
+<trace name="USB_PWR_CC2"
+  from="J_USB_C_PWR.CC2"
+  to="R_CC2_PWR.pin1"
+/>
+
+<trace name="USB_PWR_CC2_GND"
+  from="R_CC2_PWR.pin2"
+  to="net.GND"
+/>
 
 
 
+{/* LDO POWER CONNECTIONS */}
 
+<trace name="LDO_VOUT"
+  from="U_3v3.VOUT"
+  to="net.V3V3"
+/>
 
+<trace name="LDO_GND"
+  from="U_3v3.GND"
+  to="net.GND"
+/>
+
+{/* Enable pull-up */}
+<trace name="LDO_EN_PULLUP"
+  from="R_LDO_EN.pin1"
+  to="U_3v3.VIN"
+/>
+
+<trace name="LDO_EN"
+  from="R_LDO_EN.pin2"
+  to="U_3v3.EN"
+/>
+
+{/* Input capacitor */}
+<trace name="LDO_INPUT_CAP_VBUS"
+  from="C_LDO_IN.pin1"
+  to="U_3v3.VIN"
+/>
+
+<trace name="LDO_INPUT_CAP_GND"
+  from="C_LDO_IN.pin2"
+  to="net.GND"
+/>
+
+{/* Output capacitor */}
+<trace name="LDO_OUTPUT_CAP_V3V3"
+  from="C_LDO_OUT.pin1"
+  to="U_3v3.VOUT"
+/>
+
+<trace name="LDO_OUTPUT_CAP_GND"
+  from="C_LDO_OUT.pin2"
+  to="net.GND"
+/>
     {/* Buttons */}
     <group
         name="SW_BTNS"
@@ -758,6 +921,12 @@ export const Motherboard = () => (
         />
 
     </group>
+    
+    <trace name="led_power_to_resistor_GND" from="LED_PWR.neg" to="net.GND" />
+    <trace name="led_power_to_voltage_reg" from="LED_PWR.pos" to="R_PWR_LED.pos" />
+    <trace name="led_1k_resistor_to_3v3_supply_from_reg" from="R_PWR_LED.neg" to="net.V3V3" />
+
+
     {/* EINK display connector */}
 
     <group
