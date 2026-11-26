@@ -172,7 +172,7 @@ export const Motherboard = () => (
                 capacitance="4.7uF"
                 // Murata GRM15 reflow lands: a=0.5, b=0.4, c=0.54 mm (spec p27).
                 footprint="res_p0.9mm_pw0.4mm_ph0.54mm"
-                supplierPartNumbers={{ jlcpcb: ["C82453"] }}
+                supplierPartNumbers={{ jlcpcb: ["C723999"] }}
                 maxVoltageRating="6.3V"
                 maxDecouplingTraceLength={15}
                 pcbX={0}
@@ -182,7 +182,7 @@ export const Motherboard = () => (
                 name="C7"
                 capacitance="4.7uF"
                 footprint="res_p0.9mm_pw0.4mm_ph0.54mm"
-                supplierPartNumbers={{ jlcpcb: ["C82453"] }}
+                supplierPartNumbers={{ jlcpcb: ["C723999"] }}
                 maxVoltageRating="6.3V"
                 maxDecouplingTraceLength={15}
                 pcbX={0}
@@ -206,7 +206,7 @@ export const Motherboard = () => (
 			name="C9"
 			capacitance="4.7uF"
 			footprint="res_p0.8402mm_pw0.5mm_ph0.54mm"
-			supplierPartNumbers={{ jlcpcb: ["C82453"] }}
+			supplierPartNumbers={{ jlcpcb: ["C723999"] }}
 			maxVoltageRating="6.3V"
 			maxDecouplingTraceLength={15}
 			pcbX={1.8*2}
