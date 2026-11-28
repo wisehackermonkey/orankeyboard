@@ -4,6 +4,8 @@ import type { KLELayout } from "./KLELayout"
 // From: https://www.keyboard-layout-editor.com/#/
 
 export const layouts: Record<
+  | "oranboard"
+  | "tileboard"
   | "default60"
   | "ansi104"
   | "iso105"
@@ -24,6 +26,20 @@ export const layouts: Record<
     [{w:2.25},"Shift","Z","X","C","V","B","N","M","<\n,",">\n.","?\n/",{w:2.75},"Shift"],
     [{w:1.25},"Ctrl",{w:1.25},"Win",{w:1.25},"Alt",{a:7,w:6.25},"",{a:4,w:1.25},"Alt",{w:1.25},"Win",{w:1.25},"Menu",{w:1.25},"Ctrl"]
   ],
+  oranboard:
+   [["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","screenshot",{"x":0.25},"mute",{"n":true},"volumeup","volumedown",{"x":0.25},"⏪",{"n":true},"⏯️","⏩"],
+[{"y":0.25,"w":2},"insert","1","2","3","4","5","6","7","8","9","0","interrobang",{"x":0.25},"7","8","9",{"x":0.25},"\n(","\n)",{"h":2},"delete"],
+[{"w":2},"delete","~","`","{",{"a":5},"}",{"a":4},"<",">","[","]","-","+","underscore",{"x":0.25},"4",{"n":true},"5","6",{"x":0.25},"*","/"],
+[{"w":2},"backspace","!","@","#","$","%","^","&","*","(",")","|",{"x":0.25},"1","2","3",{"x":0.25,"h":2},"+","-",{"h":2},"enter"],
+[{"w":2},"tab","Q","W","E","R","T","Y","U","I","O","P",":",{"x":0.25,"w":2},"0","period",{"x":1.25},"equals"],
+[{"w":2},"shift","A","S","D",{"n":true},"F","G","H",{"n":true},"J","K","L","?",";"],
+[{"w":2,"n":true},"Ctrl","Z","X","C","V","B","N","M","comma","","slash","backslash",{"x":0.25,"h":2},"arrowleft","arrowup",{"h":2},"arrowright",{"x":0.25,"h":2},"start",{"a":5},"scrollup",{"a":4,"h":2},"end"],
+["Esc","Win","Alt",{"w":6.25},"space","'","\"",{"w":1.75},"enter",{"x":1.25,"n":true},"arrowdown",{"x":2.25,"a":5,"n":true},"scrolldown"]],
+tileboard: 
+ [
+["1","2","3","4","5"],
+["6","7","8","9","10"],
+["11","12","13","14","15"]],
   ansi104: [
     ["Esc",{x:1},"F1","F2","F3","F4",{x:0.5},"F5","F6","F7","F8",{x:0.5},"F9","F10","F11","F12",{x:0.25},"PrtSc","Scroll Lock","Pause\nBreak"],
     [{y:0.5},"~\n`","!\n1","@\n2","#\n3","$\n4","%\n5","^\n6","&\n7","*\n8","(\n9",")\n0","_\n-","+\n=",{w:2},"Backspace",{x:0.25},"Insert","Home","PgUp",{x:0.25},"Num Lock","/","*","-"],

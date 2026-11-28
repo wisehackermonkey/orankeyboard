@@ -16,6 +16,27 @@ export const A_1N4148WS = (props: ChipProps<typeof pinLabels>) => {
       manufacturerPartNumber="A_1N4148WS"
       footprint={
         <footprint>
+          <testpoint
+          name={`${props.name}_1`}
+          footprintVariant="pad"
+          padShape="circle"
+          padDiameter="1mm"
+          layer="bottom"
+          pcbX={"3mm"}
+          pcbY={"0mm"}
+          />
+
+          <testpoint
+          name={`${props.name}_2`}
+          footprintVariant="pad"
+          padShape="circle"
+          padDiameter="1mm"
+          layer="bottom"
+          pcbX={"-3mm"}
+          pcbY={"0mm"}
+          />
+          <trace from={`${props.name}_1`} to={`${props.name}.C`}/>
+          <trace from={`${props.name}_2`} to={`${props.name}.A`}/>
           <smtpad
             portHints={["pin1"]}
             pcbX="-1.1725910000000113mm"

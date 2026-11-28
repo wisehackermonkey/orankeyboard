@@ -1,0 +1,12 @@
+{
+    "parameterSets": {
+        "j": {
+            "$box_hieght": "20",
+            "$box_length": "95",
+            "$box_width": "57",
+            "$pcb_shell_offset": "1.15"
+        }
+    },
+    "parameterSets": "",
+    "fileFormatVersion": "1"
+}
