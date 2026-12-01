@@ -17,7 +17,7 @@ export default () => (
     minViaHoleDiameter={"0.4mm"}
     thickness={"1.6mm"}
   >
-
+  <autoroutingphase />
     <keepout
       width={"1mm"}
       height={"1mm"}
@@ -26,7 +26,7 @@ export default () => (
       shape="rect"
     />
 <silkscreentext
-    text="ORANS KEYBOARD V2 20261108"
+    text="ORANS KEYBOARD V2.1 20261201"
     pcbX={-9}
     pcbY={0 }
     pcbRotation={90}
@@ -93,7 +93,7 @@ export default () => (
       pinLabels={[ "COL1", "COL2", "COL3", "COL4", "COL5"]}
        
       pcbX={0}
-      pcbY={27.4}
+      pcbY={27.4-0.68}
       schSectionName="J_center_top_connector"
    connections={{
        COL1: "J_CENTER.COL1",
@@ -114,7 +114,7 @@ export default () => (
       pinLabels={[ "COL1", "COL2", "COL3", "COL4", "COL5"]}
        
       pcbX={0}
-      pcbY={-27}
+      pcbY={-27+0.28}
       schSectionName="J_BOTTOM"
    connections={{
        COL1: "J_CENTER.COL1",
@@ -137,7 +137,7 @@ export default () => (
       showSilkscreenPinLabels
       pinLabels={[  "ROW1", "ROW2", "ROW3"]}
       
-      pcbX={-46}
+      pcbX={-46+0.28}
       pcbY={-6.7}
       pcbRotation={270}
       schSectionName="J_RIGHT"
@@ -158,7 +158,7 @@ export default () => (
         showSilkscreenPinLabels
         pinLabels={["ROW1", "ROW2", "ROW3"]}
 
-        pcbX={46}
+        pcbX={46-0.28}
         pcbY={-6.7}
         pcbRotation={90}
         schSectionName="J_LEFT"
@@ -178,6 +178,7 @@ export default () => (
       pcbRotation={270}
       layer={"bottom"}
     /> */}
+    
     <KeyMatrix
       layout={layouts.tileboard}
       colToMicroPin={[
