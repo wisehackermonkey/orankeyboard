@@ -101,6 +101,7 @@ export const Motherboard = () => (
     //   routingDisabled
     thickness={"1.6mm"}
     minViaHoleDiameter={"0.4mm"}
+    preflightRoutingCheckPolicy="conservative"
   >
 
     <group
